@@ -1,0 +1,250 @@
+export type Source = { url: string; kind: string; title?: string | null; retrieved_at: string }
+export type Fact = { id: number | null; kind: string; value: string; detail?: string | null; sources: Source[] }
+
+export type ProfileFact = {
+  id?: number
+  kind: 'education' | 'employer' | 'project' | 'skill' | 'interest' | 'city' | 'headline'
+  value: string
+  excerpt?: string | null
+  section?: string | null
+  origin: 'cv' | 'manual' | 'answer'
+}
+export type Answers = {
+  target_roles: string[]
+  target_sectors: string[]
+  stages: string[]
+  city: string
+  headline: string
+  interests: string[]
+}
+export type Profile = {
+  exists: boolean
+  name: string
+  email: string
+  answers: Answers
+  facts: ProfileFact[]
+  has_cv: boolean
+  updated_at: string | null
+}
+export type Proposal = {
+  facts: ProfileFact[]
+  sections_found: string[]
+  sections_missing: string[]
+  scanned: boolean
+  message: string
+}
+
+export type PersonRow = {
+  rank: number
+  id: number
+  name: string
+  role: string
+  company: { name: string; slug: string }
+  sectors: string[]
+  stage: string | null
+  education: string[]
+  employers: string[]
+  career_fit: number
+  shared_background: number
+  rank_score: number
+  below_floor: boolean
+  top_reason: string
+  known_signals: number
+  total_signals: number
+  evidence_count: number
+  status: string | null
+  draft_id: number | null
+}
+export type Signal = {
+  key: string
+  label: string
+  state: 'match' | 'no_match' | 'unknown'
+  points: number
+  max_points: number
+  reason: string
+  user_evidence: { kind: string; value: string; excerpt?: string | null } | null
+  founder_evidence: { kind: string; value: string; detail?: string | null; sources: Source[] } | null
+}
+export type Angle = {
+  id: string
+  kind: 'shared' | 'career' | 'company_interest'
+  label: string
+  strength: number
+  user_evidence: Signal['user_evidence']
+  founder_evidence: Signal['founder_evidence']
+}
+export type Dossier = {
+  id: number
+  name: string
+  role: string
+  company: { id: number; slug: string; name: string; website: string; why_selected: string; facts: Fact[] }
+  facts: Fact[]
+  score: {
+    career_fit: number
+    shared_background: number
+    rank_score: number
+    below_floor: boolean
+    top_reason: string
+    known_signals: number
+    total_signals: number
+    career: Signal[]
+    shared: Signal[]
+  }
+  angles: Angle[]
+  email: { label: string; redacted: string | null; summary: Record<string, unknown> }
+  outreach: { status: string; follow_up_on: string | null; notes: string } | null
+  draft_id: number | null
+  evidence_count: number
+}
+export type Delivery = {
+  id: number
+  draft_id?: number
+  transport: string
+  delivered_to: string
+  intended_for?: string
+  status: string
+  error: string | null
+  raw_message?: string | null
+  at: string
+  duplicate?: boolean
+}
+export type Draft = {
+  id: number
+  person: { id: number; name: string; role: string; company: string }
+  angle: Angle
+  variant: number
+  subject: string
+  body: string
+  facts_used: { sentence: string; facts: { side: 'you' | 'them'; kind: string; value: string; excerpt?: string | null; sources?: Source[] }[] }[]
+  generator: string
+  edited: boolean
+  created_at: string
+  updated_at: string
+  status: string | null
+  deliveries: Delivery[]
+}
+export type OutreachRow = {
+  person_id: number
+  status: string
+  follow_up_on: string | null
+  notes: string
+  updated_at: string
+  name: string
+  role: string
+  company: string
+  draft_id: number | null
+}
+export type Pipeline = {
+  simulated: boolean
+  funnel: Record<'drafted' | 'sent' | 'replied' | 'call_booked', number>
+  follow_ups_due: OutreachRow[]
+  people: OutreachRow[]
+}
+export type Coverage = {
+  companies: number
+  founders: number
+  facts: number
+  sources: number
+  sources_by_kind: Record<string, number>
+  sectors: Record<string, number>
+  companies_with: Record<string, number>
+  founders_with: Record<string, number>
+  email_discovery: { researched: number; by_label: Record<string, number> }
+}
+export type Company = {
+  id: number
+  slug: string
+  name: string
+  website: string
+  why_selected: string
+  facts: Fact[]
+  people: { id: number; name: string; role: string; facts: Fact[] }[]
+}
+export type Health = { db: string; transport: string; test_inbox: string; smtp_configured: boolean; llm: string }
+
+export class ApiError extends Error {
+  status: number
+  constructor(status: number, message: string) {
+    super(message)
+    this.status = status
+  }
+}
+
+async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const init: RequestInit = { method, headers: {} }
+  if (body instanceof FormData) init.body = body
+  else if (body !== undefined) {
+    init.body = JSON.stringify(body)
+    init.headers = { 'Content-Type': 'application/json' }
+  }
+  let res: Response
+  try {
+    res = await fetch(`/api${path}`, init)
+  } catch {
+    throw new ApiError(0, "Can't reach the backend. Is it running on port 8000?")
+  }
+  if (!res.ok) {
+    let message = `${res.status} ${res.statusText}`
+    try {
+      const data = await res.json()
+      if (typeof data.detail === 'string') message = data.detail
+      else if (Array.isArray(data.detail)) message = data.detail.map((d: { msg: string }) => d.msg).join('; ')
+    } catch {
+      /* not JSON */
+    }
+    throw new ApiError(res.status, message)
+  }
+  return res.json() as Promise<T>
+}
+
+export const api = {
+  health: () => request<Health>('GET', '/health'),
+  profile: () => request<Profile>('GET', '/profile'),
+  uploadCv: (file: File) => {
+    const form = new FormData()
+    form.append('file', file)
+    return request<Proposal>('POST', '/profile/cv', form)
+  },
+  pasteProfile: (text: string) => request<Proposal>('POST', '/profile/text', { text }),
+  saveProfile: (p: { name: string; email: string; answers: Answers; facts: ProfileFact[] }) =>
+    request<Profile>('PUT', '/profile', p),
+  resetProfile: () => request<{ reset: boolean }>('DELETE', '/profile'),
+  people: (params: Record<string, string>) =>
+    request<{ alpha: number; profile_facts: number; people: PersonRow[] }>(
+      'GET',
+      `/people?${new URLSearchParams(params)}`,
+    ),
+  dossier: (id: number, alpha?: number) =>
+    request<Dossier>('GET', `/people/${id}${alpha !== undefined ? `?alpha=${alpha}` : ''}`),
+  createDraft: (person_id: number, angle_id?: string, replace = false, confirm_overwrite_edits = false) =>
+    request<Draft>('POST', '/drafts', { person_id, angle_id, replace, confirm_overwrite_edits }),
+  bulkDrafts: (person_ids: number[]) =>
+    request<{ created: number[]; skipped: number[] }>('POST', '/drafts/bulk', { person_ids }),
+  drafts: () => request<Draft[]>('GET', '/drafts'),
+  draft: (id: number) => request<Draft>('GET', `/drafts/${id}`),
+  editDraft: (id: number, subject: string, body: string) => request<Draft>('PATCH', `/drafts/${id}`, { subject, body }),
+  regenerate: (id: number, angle_id?: string, confirm_overwrite_edits = false) =>
+    request<Draft>('POST', `/drafts/${id}/regenerate`, { angle_id, confirm_overwrite_edits }),
+  testSend: (id: number, idempotency_key: string) =>
+    request<Delivery>('POST', `/drafts/${id}/test-send`, { idempotency_key }),
+  outbox: () => request<Delivery[]>('GET', '/outbox'),
+  outreach: () => request<Pipeline>('GET', '/outreach'),
+  setStatus: (pid: number, to: string) => request<{ status: string }>('POST', `/outreach/${pid}/status`, { to }),
+  editOutreach: (pid: number, patch: { notes?: string; follow_up_on?: string | null }) =>
+    request<OutreachRow>('PATCH', `/outreach/${pid}`, patch),
+  events: (pid: number) => request<{ kind: string; detail: string; at: string }[]>('GET', `/events?person_id=${pid}`),
+  transitions: () => request<Record<string, string[]>>('GET', '/transitions'),
+  coverage: () => request<Coverage>('GET', '/data/coverage'),
+  companies: () => request<Company[]>('GET', '/companies'),
+  settings: () => request<{ alpha: number }>('GET', '/settings'),
+  saveSettings: (alpha: number) => request<{ alpha: number }>('PUT', '/settings', { alpha }),
+}
+
+export const STATUS_LABEL: Record<string, string> = {
+  drafted: 'Drafted',
+  sent: 'Sent (simulated)',
+  replied: 'Replied (simulated)',
+  call_booked: 'Call booked',
+  closed: 'Closed',
+  no_reply: 'No reply',
+}
