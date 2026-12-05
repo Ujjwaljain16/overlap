@@ -58,7 +58,8 @@ def _copy_shared_from_public(conn):
 
 def make_client(tmp_path, **overrides):
     db = overrides.pop("db_path", None) or _postgres_test_db() or tmp_path / "t.db"
-    base = {"db_path": db, "mail_transport": "capture", "test_inbox": TEST_INBOX, "llm_provider": "none"}
+    base = {"db_path": db, "mail_transport": "capture", "test_inbox": TEST_INBOX, "llm_provider": "none",
+            "auth_mode": "none"}
     settings = dataclasses.replace(load_settings(), **{**base, **overrides})
     return TestClient(create_app(settings))
 
