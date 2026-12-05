@@ -48,7 +48,7 @@ The first start creates `backend/data/overlap.db` (gitignored) from `backend/dat
 curated/imported data: `python -m pipeline.build --seed` (upserts companies, people and facts; leaves the user's
 profile, drafts and outreach alone).
 
-Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (133 on SQLite; the Postgres isolation test is skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
+Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (139 on SQLite; the Postgres isolation test is skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
 From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
 
 The API tests and the two-account isolation test can also run against Postgres: set `TEST_DATABASE_URL` (same
@@ -60,8 +60,9 @@ emptied before each test, so they never touch the real `public` tables.
 | Variable | Default | Purpose |
 |---|---|---|
 | `TEST_INBOX` | you@example.com | The only address the app ever sends to |
-| `MAIL_TRANSPORT` | capture | `capture` (stored in the app's outbox) or `smtp` |
-| `SMTP_HOST/PORT/USER/PASSWORD/FROM` | gmail, 465 | Real test sends in local runs |
+| `MAIL_TRANSPORT` | capture | `capture` (stored in the app's outbox), `smtp` (local), or `brevo` (hosted) |
+| `SMTP_HOST/PORT/USER/PASSWORD` | gmail, 465 | Real test sends in local runs |
+| `MAIL_FROM` (or `SMTP_FROM`), `BREVO_API_KEY` | — | From address (a Brevo-verified sender for `brevo`) and the Brevo key |
 | `LLM_PROVIDER` | `groq` if `GROQ_API_KEY` is set, else `none` | `groq`, `ollama` or `none` (template only) |
 | `GROQ_API_KEY` | — | Groq key (free tier). Only in `.env` / host env |
 | `LLM_MODEL`, `LLM_BASE_URL`, `LLM_TIMEOUT_S` | `openai/gpt-oss-20b`, Groq URL, 30 | Overrides |
@@ -73,7 +74,8 @@ emptied before each test, so they never touch the real `public` tables.
 | `AUTH_MODE` | none | `none` (one local user) or `supabase` (signed-in users; requires `DB_BACKEND=postgres`) |
 | `SUPABASE_URL`, `SUPABASE_ANON_KEY` | — | Project URL and public anon key; the key is used only for the server-side user lookup |
 | frontend `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE` | — | In `frontend/.env.local` (see `frontend/.env.example`); unset = local app, no sign-in |
-| `OVERLAP_DB`, `CORS_ORIGIN` | data/overlap.db, localhost:5173 | |
+| `OVERLAP_DB` | data/overlap.db | SQLite file |
+| `CORS_ORIGIN` | localhost:5173, 127.0.0.1:5173 | Comma-separated sites allowed to call the API (add the hosted frontend) |
 
 ## What exists (state at the last commit)
 
@@ -197,6 +199,9 @@ understated until the labels are extended (label first, then look at the ranking
   `GET <SUPABASE_URL>/auth/v1/user` with the user's token and uses the email only if `email_confirmed_at` is set
   and the id matches. Demo sessions, unconfirmed emails, lookup errors and network failures keep the email in
   the outbox (transport forced to `capture`), and the reason is shown. Never a token claim, never a founder.
+- **Transports** (`app/mailer.py`): `capture`, `smtp`, and `brevo` (`POST https://api.brevo.com/v3/smtp/email`
+  with the `api-key` header; 201/202 = delivered, 4xx = failed with Brevo's message, a lost reply or 5xx =
+  unknown, never retried). Render's free tier blocks ports 25/465/587, so hosted sends must use `brevo`.
 
 ### Sending and outreach
 Recipient decided server-side (see Sign-in); `[TEST]` subject, intended-recipient header and note; transports
@@ -227,8 +232,13 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
    manual linking on (for "Save with Google"), and the hosted URL in redirect URLs once deployed.
    The project's MCP server is configured in `.mcp.json` but needs `/mcp` → Authenticate in a terminal.
 3. ~~Google OAuth client~~ done and added to Supabase Auth.
-4. **Hosting:** static host (Vercel or Cloudflare Pages) and API host (Render or Koyeb).
-5. **Brevo** (or Resend) account with a verified sender: Render's free tier blocks outbound SMTP.
+4. **Hosting:** API on Render from `render.yaml` (New → Blueprint; Singapore, free plan, Python 3.11.9; enter
+   the `sync: false` secrets in the dashboard). Frontend on Vercel or Cloudflare Pages: root `frontend`, build
+   `npm run build`, output `dist`, env `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE` = the
+   Render URL. Then put the frontend URL in Render's `CORS_ORIGIN` and in Supabase's redirect URLs.
+   Free web services sleep after 15 idle minutes and take about a minute to wake.
+5. **Brevo** account with a verified sender and an API key (both in Brevo's account settings):
+   `BREVO_API_KEY` and `MAIL_FROM` go in Render's dashboard, never in git.
 6. **Cloudflare account** for Workers AI embeddings (bge-small).
 7. Demo video, the Methodology Google Doc (9 headings), the Tally submission, repo visibility / reviewer access.
 
@@ -253,10 +263,12 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
    sign-in works in a browser (lands back in the app). Still to click through: demo session, save demo with
    Google, test send to a confirmed email (records the recipient; real delivery waits for Brevo), two browsers
    isolated.
-8. **Sending + quotas:** Brevo HTTPS transport behind `deliver()`, per-user and global daily caps, per-user AI
+8. **Sending + quotas:** ~~Brevo HTTPS transport~~ done (tests mock the API; no real send yet). Left: per-user
+   and global daily caps, per-user AI
    quotas (lower for anonymous), per-user AI caches keyed by model/prompt/schema versions, delete-account
    clears everything.
-9. **Deploy:** backend Dockerfile, frontend build with the API base URL, CORS, GitHub Actions (ruff, pytest,
+9. **Deploy:** ~~Render blueprint~~ and ~~multi-site CORS~~ done (a clean `pip install -r requirements.txt` +
+   the blueprint's start command was run locally against Supabase). Left: the actual deploy, GitHub Actions (ruff, pytest,
    tsc, oxlint, build), keep-alive ping, smoke script against the public URL.
 10. **Copy that becomes untrue when hosted:** the landing page says "Runs on your laptop. No accounts, no API
     keys" and the FAQ says the CV "stays on your machine"; the get-started page says "Everything stays on this
