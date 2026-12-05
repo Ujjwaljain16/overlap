@@ -1,0 +1,1507 @@
+{
+ "attribution": "Facts curated by Overlap from the cited pages. Funding-round facts via Arthaive (CC BY-SA 4.0). Discovery via Startup Portfolios API.",
+ "companies": [
+  {
+   "slug": "appsmith",
+   "name": "Appsmith",
+   "website": "https://www.appsmith.com",
+   "why_selected": "Open-source internal-tool builder used by developers worldwide; fully remote, strong full-stack (Java + React) product with a large public codebase.",
+   "discovered_via": "manual (official-site experiment E2)",
+   "sources": {
+    "about": {
+     "url": "https://www.appsmith.com/about-us",
+     "kind": "official_site",
+     "title": "About Us - Appsmith",
+     "retrieved_at": "2026-12-05"
+    },
+    "team": {
+     "url": "https://www.appsmith.com/team",
+     "kind": "official_site",
+     "title": "People at Appsmith",
+     "retrieved_at": "2026-12-05"
+    },
+    "careers": {
+     "url": "https://www.appsmith.com/careers",
+     "kind": "careers",
+     "title": "Careers - Appsmith",
+     "retrieved_at": "2026-12-05"
+    },
+    "gh": {
+     "url": "https://github.com/appsmithorg/appsmith",
+     "kind": "official_site",
+     "title": "Appsmith on GitHub (linked from the site)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Open-source low-code platform for building internal tools, admin panels and AI apps",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "low-code",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "internal tools",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "open_source",
+     "value": "yes",
+     "detail": "41k+ GitHub stars shown on the site",
+     "sources": [
+      "gh",
+      "about"
+     ]
+    },
+    {
+     "kind": "remote",
+     "value": "fully remote",
+     "detail": "80+ people across 20+ countries",
+     "sources": [
+      "team"
+     ]
+    },
+    {
+     "kind": "careers",
+     "value": "careers page with open roles",
+     "sources": [
+      "careers"
+     ]
+    },
+    {
+     "kind": "hiring_note",
+     "value": "Looks for technical talent with challenging projects, kindness and good taste",
+     "detail": "CEO quote on careers page",
+     "sources": [
+      "careers"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "abhishek-nayak",
+     "name": "Abhishek Nayak",
+     "role": "Co-founder & CEO",
+     "sources": [
+      "team",
+      "careers"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "arpit-mohan",
+     "name": "Arpit Mohan",
+     "role": "Co-founder & CTO",
+     "sources": [
+      "team"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "nikhil-nandagopal",
+     "name": "Nikhil Nandagopal",
+     "role": "Co-founder & CPO",
+     "sources": [
+      "team"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "bolna",
+   "name": "Bolna AI",
+   "website": "https://bolna.ai",
+   "why_selected": "Early-stage Bengaluru voice-AI infrastructure (YC F25, seed 2026): real-time speech + LLM orchestration, a CTO who scaled systems at Zomato, 1mg, BrowserStack and Atlassian.",
+   "discovered_via": "Startup Portfolios API (YC, India) + Arthaive funding records",
+   "sources": {
+    "home": {
+     "url": "https://www.bolna.ai/",
+     "kind": "official_site",
+     "title": "Bolna AI home",
+     "retrieved_at": "2026-12-05"
+    },
+    "story": {
+     "url": "https://www.bolna.ai/customer-stories/rocket-learning",
+     "kind": "official_site",
+     "title": "Customer story: Rocket Learning",
+     "retrieved_at": "2026-12-05"
+    },
+    "yc": {
+     "url": "https://www.ycombinator.com/companies/bolna-ai",
+     "kind": "directory",
+     "title": "YC company page (via Startup Portfolios API snapshot)",
+     "retrieved_at": "2026-12-04"
+    },
+    "round": {
+     "url": "https://entrackr.com/snippets/voice-ai-startup-bolna-raises-63-mn-in-seed-round-led-by-general-catalyst-11017620",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2026-01-21"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Voice-AI agent platform: orchestration of speech recognition, LLMs and text-to-speech for phone calls at scale",
+     "sources": [
+      "home",
+      "yc"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "voice ai",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "apis",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "YC Fall 2025; seed round Jan 2026",
+     "sources": [
+      "yc",
+      "round"
+     ]
+    },
+    {
+     "kind": "talking_point",
+     "value": "Rocket Learning ran 500,000 orientation calls in one week on Bolna, tuned to rural dialects",
+     "sources": [
+      "story"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "maitreya-wagh",
+     "name": "Maitreya Wagh",
+     "role": "Co-founder & CEO",
+     "sources": [
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "background",
+       "value": "engineer turned consultant turned AI founder",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "sports",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "travel",
+       "sources": [
+        "yc"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "prateek-sachan",
+     "name": "Prateek Sachan",
+     "role": "Co-founder & CTO",
+     "sources": [
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Zomato",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Tata 1mg",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "BrowserStack",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Atlassian",
+       "sources": [
+        "yc"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cashfree",
+   "name": "Cashfree Payments",
+   "website": "https://www.cashfree.com",
+   "why_selected": "Bengaluru payments and identity infrastructure behind many Indian brands; growth-stage (Series C, 2025) with full-stack roles; a contrast to the early-stage picks.",
+   "discovered_via": "Startup Portfolios API (YC, India) + Arthaive funding records",
+   "sources": {
+    "about": {
+     "url": "https://www.cashfree.com/about-us",
+     "kind": "official_site",
+     "title": "About Us | Cashfree Payments",
+     "retrieved_at": "2026-12-05"
+    },
+    "careers": {
+     "url": "https://www.cashfree.com/careers/",
+     "kind": "careers",
+     "title": "Careers | Cashfree Payments",
+     "retrieved_at": "2026-12-05"
+    },
+    "yc": {
+     "url": "https://www.ycombinator.com/companies/cashfree-payments",
+     "kind": "directory",
+     "title": "YC company page (via Startup Portfolios API snapshot)",
+     "retrieved_at": "2026-12-04"
+    },
+    "round": {
+     "url": "https://entrackr.com/news/cashfree-payments-raises-53-mn-led-by-krafton-8690967",
+     "kind": "press",
+     "title": "Funding round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2025-02-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Payments, payouts and identity-verification APIs for Indian businesses",
+     "sources": [
+      "about",
+      "yc"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "apis",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "yc",
+      "careers"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series C, Feb 2025",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "careers",
+     "value": "careers page lists full-stack roles",
+     "sources": [
+      "careers"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "engineering",
+     "sources": [
+      "careers"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "akash-sinha",
+     "name": "Akash Sinha",
+     "role": "Co-founder & CEO",
+     "sources": [
+      "about",
+      "yc"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "reeju-datta",
+     "name": "Reeju Datta",
+     "role": "Co-founder",
+     "sources": [
+      "about",
+      "yc"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "clueso",
+   "name": "Clueso",
+   "website": "https://clueso.io",
+   "why_selected": "Fast-growing Bengaluru AI video and documentation product (YC W23, $10M Series A Oct 2026); young IIT Madras founding team that ships AI features monthly.",
+   "discovered_via": "Startup Portfolios API (YC, India)",
+   "sources": {
+    "about": {
+     "url": "https://www.clueso.io/about",
+     "kind": "official_site",
+     "title": "About Clueso",
+     "retrieved_at": "2026-12-05"
+    },
+    "blog": {
+     "url": "https://www.clueso.io/blog",
+     "kind": "eng_blog",
+     "title": "Clueso blog",
+     "retrieved_at": "2026-12-05"
+    },
+    "yc": {
+     "url": "https://www.ycombinator.com/companies/clueso",
+     "kind": "directory",
+     "title": "YC company page (via Startup Portfolios API snapshot)",
+     "retrieved_at": "2026-12-04"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI platform that turns screen recordings into polished product videos and documentation",
+     "sources": [
+      "about",
+      "yc"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "generative video",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "blog"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "founded",
+     "value": "2023",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Series A ($10M), Oct 2026",
+     "sources": [
+      "blog"
+     ]
+    },
+    {
+     "kind": "talking_point",
+     "value": "Launched Clueso AI v2, an AI video editor with humans in control of creative decisions (Nov 2026)",
+     "sources": [
+      "blog"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "akash-anand",
+     "name": "Akash Anand",
+     "role": "Co-founder & CEO",
+     "sources": [
+      "about",
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "community",
+       "value": "IIT Madras",
+       "detail": "the founders met at IIT Madras (his degree is not stated)",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "neel-balar",
+     "name": "Neel Balar",
+     "role": "Co-founder & CBO",
+     "sources": [
+      "about",
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Madras",
+       "detail": "Engineering Design and Data Science",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "hyperloop",
+       "detail": "led a student Hyperloop team",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "background",
+       "value": "built a consumer note-taking app to 20K+ users in college",
+       "sources": [
+        "yc"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "prajwal-prakash",
+     "name": "Prajwal Prakash",
+     "role": "Co-founder & CTO",
+     "sources": [
+      "about",
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Madras",
+       "detail": "Computer Science, 2022",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Adobe",
+       "detail": "intern, Adobe AI",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "city",
+       "value": "Bengaluru",
+       "detail": "describes himself as a Bangalorean",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "stand-up comedy",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "quantum machine learning",
+       "sources": [
+        "yc"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "codeparrot",
+   "name": "CodeParrot AI",
+   "website": "https://codeparrot.ai",
+   "why_selected": "Early-stage Bengaluru AI devtool (YC W23) that turns designs into frontend code; two-founder team with strong engineering backgrounds; direct fit for full-stack/frontend + AI interns.",
+   "discovered_via": "Startup Portfolios API (YC, India)",
+   "sources": {
+    "home": {
+     "url": "https://codeparrot.ai/",
+     "kind": "official_site",
+     "title": "CodeParrot AI home",
+     "retrieved_at": "2026-12-05"
+    },
+    "yc": {
+     "url": "https://www.ycombinator.com/companies/codeparrot-ai",
+     "kind": "directory",
+     "title": "YC company page (via Startup Portfolios API snapshot)",
+     "retrieved_at": "2026-12-04"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI tool that helps developers build UI faster, generating frontend code",
+     "sources": [
+      "yc",
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "frontend",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "code generation",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "YC Winter 2023",
+     "sources": [
+      "yc"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "royal-jain",
+     "name": "Royal Jain",
+     "role": "Co-founder & CEO",
+     "sources": [
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "detail": "Computer Science",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "DeepAffects",
+       "detail": "founding engineer (voice analytics, acquired by RingCentral)",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "background",
+       "value": "previously CTO of a startup acquired by an edtech unicorn",
+       "sources": [
+        "yc"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "vedant-agarwala",
+     "name": "Vedant Agarwala",
+     "role": "Co-founder",
+     "sources": [
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Apna",
+       "detail": "led backend and mobile teams",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "previous_venture",
+       "value": "Instano",
+       "detail": "quick-commerce startup, acqui-hired",
+       "sources": [
+        "yc"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "decentro",
+   "name": "Decentro",
+   "website": "https://decentro.tech",
+   "why_selected": "Bengaluru API platform for banking and payments integrations (YC S20): API-first fintech infrastructure where backend interns work on KYC, payments and lending APIs.",
+   "discovered_via": "Startup Portfolios API (YC, India)",
+   "sources": {
+    "about": {
+     "url": "https://decentro.tech/about",
+     "kind": "official_site",
+     "title": "About Decentro",
+     "retrieved_at": "2026-12-05"
+    },
+    "blog": {
+     "url": "https://decentro.tech/blog/",
+     "kind": "eng_blog",
+     "title": "Decentro blog",
+     "retrieved_at": "2026-12-05"
+    },
+    "yc": {
+     "url": "https://www.ycombinator.com/companies/decentro",
+     "kind": "directory",
+     "title": "YC company page (via Startup Portfolios API snapshot)",
+     "retrieved_at": "2026-12-04"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "API platform for banking integrations: KYC, payments, collections and lending APIs",
+     "sources": [
+      "yc",
+      "about"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "apis",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "kyc",
+     "sources": [
+      "blog"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "talking_point",
+     "value": "CEO writes the 'Life at Decentro' posts on the company blog (Dec 2025)",
+     "sources": [
+      "blog"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "rohit-taneja",
+     "name": "Rohit Taneja",
+     "role": "Co-founder & CEO",
+     "sources": [
+      "about",
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Sony",
+       "detail": "Sony Japan",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "previous_venture",
+       "value": "Mypoolin",
+       "detail": "founded and sold to Wibmo, then PayU",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "pratik-daudkhane",
+     "name": "Pratik Daudkhane",
+     "role": "Co-founder",
+     "sources": [
+      "about"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Guild Capital",
+       "detail": "venture capital",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "TresVista",
+       "detail": "analyst",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "drdroid",
+   "name": "DrDroid",
+   "website": "https://drdroid.io",
+   "why_selected": "Early-stage Bengaluru devtools (YC W23): AI agent for production debugging and on-call across logs, Kubernetes and cloud; small team where an SRE/backend-minded intern ships real work.",
+   "discovered_via": "Startup Portfolios API (YC, India)",
+   "sources": {
+    "about": {
+     "url": "https://drdroid.io/about-us",
+     "kind": "official_site",
+     "title": "About DrDroid",
+     "retrieved_at": "2026-12-05"
+    },
+    "home": {
+     "url": "https://drdroid.io/",
+     "kind": "official_site",
+     "title": "DrDroid home",
+     "retrieved_at": "2026-12-05"
+    },
+    "yc": {
+     "url": "https://www.ycombinator.com/companies/drdroid",
+     "kind": "directory",
+     "title": "YC company page (via Startup Portfolios API snapshot)",
+     "retrieved_at": "2026-12-04"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI assistant for production incidents: investigates alerts across logs, dashboards and infrastructure, from Slack",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "observability",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "devops",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "kubernetes",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "ai agents",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "yc"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "YC Winter 2023",
+     "sources": [
+      "yc"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "siddarth-jain",
+     "name": "Siddarth Jain",
+     "role": "Co-founder & CEO",
+     "sources": [
+      "about",
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "detail": "Electrical Engineering",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Accel",
+       "detail": "investor",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Shadowfax",
+       "detail": "data scientist, chief of staff",
+       "sources": [
+        "yc"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "dipesh-mittal",
+     "name": "Dipesh Mittal",
+     "role": "Co-founder",
+     "sources": [
+      "about",
+      "yc"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Shadowfax",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "PayPal",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Labstreet",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "science fiction",
+       "sources": [
+        "yc"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "cycling",
+       "sources": [
+        "yc"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sarvam",
+   "name": "Sarvam AI",
+   "website": "https://www.sarvam.ai",
+   "why_selected": "Bengaluru full-stack AI lab building Indian-language foundation models and APIs; hires backend, platform and frontend engineers; work an applied-AI intern can point to.",
+   "discovered_via": "manual (official-site experiment E2)",
+   "sources": {
+    "about": {
+     "url": "https://www.sarvam.ai/about-us",
+     "kind": "official_site",
+     "title": "About us | Sarvam AI",
+     "retrieved_at": "2026-12-05"
+    },
+    "careers": {
+     "url": "https://www.sarvam.ai/careers",
+     "kind": "careers",
+     "title": "Careers | Sarvam AI",
+     "retrieved_at": "2026-12-05"
+    },
+    "home": {
+     "url": "https://www.sarvam.ai/",
+     "kind": "official_site",
+     "title": "Sarvam AI home",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Full-stack sovereign AI platform: Indian-language LLMs, speech-to-text, text-to-speech, translation and document AI APIs",
+     "sources": [
+      "about",
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "speech",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "indian languages",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "founded",
+     "value": "2023",
+     "detail": "August 2023",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "detail": "Indiranagar office address on site",
+     "sources": [
+      "about"
+     ]
+    },
+    {
+     "kind": "careers",
+     "value": "backend, frontend, platform and software engineer roles listed",
+     "sources": [
+      "careers"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "engineering",
+     "sources": [
+      "careers"
+     ]
+    },
+    {
+     "kind": "talking_point",
+     "value": "Released a 105B-parameter model checkpoint, announced on its site",
+     "sources": [
+      "home"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "vivek-raghavan",
+     "name": "Vivek Raghavan",
+     "role": "Co-founder",
+     "sources": [
+      "about"
+     ],
+     "facts": [
+      {
+       "kind": "background",
+       "value": "built India's digital public infrastructure",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "degree",
+       "value": "PhD",
+       "detail": "listed as Dr.",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "pratyush-kumar",
+     "name": "Pratyush Kumar",
+     "role": "Co-founder",
+     "sources": [
+      "about"
+     ],
+     "facts": [
+      {
+       "kind": "background",
+       "value": "led open-source AI efforts across Indian languages",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "degree",
+       "value": "PhD",
+       "detail": "listed as Dr.",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "signoz",
+   "name": "SigNoz",
+   "website": "https://signoz.io",
+   "why_selected": "Open-source observability built on OpenTelemetry: deep backend and distributed-systems work, small founder-led team, public codebase a candidate can learn before reaching out.",
+   "discovered_via": "manual (official-site experiment E2)",
+   "sources": {
+    "about": {
+     "url": "https://signoz.io/about-us/",
+     "kind": "official_site",
+     "title": "About us | SigNoz",
+     "retrieved_at": "2026-12-05"
+    },
+    "home": {
+     "url": "https://signoz.io/",
+     "kind": "official_site",
+     "title": "SigNoz home",
+     "retrieved_at": "2026-12-05"
+    },
+    "gh": {
+     "url": "https://github.com/SigNoz/signoz",
+     "kind": "official_site",
+     "title": "SigNoz on GitHub (linked from the site)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Open-source observability platform (logs, metrics, traces) built on OpenTelemetry",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "observability",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "opentelemetry",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "open_source",
+     "value": "yes",
+     "detail": "public repo linked from the site",
+     "sources": [
+      "gh"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "pranay-prateek",
+     "name": "Pranay Prateek",
+     "role": "Co-founder & CEO",
+     "sources": [
+      "about"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Microsoft",
+       "detail": "led product teams",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "image recognition",
+       "detail": "biometric and image recognition",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "philosophy",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "ankit-nayan",
+     "name": "Ankit Nayan",
+     "role": "Co-founder & CTO",
+     "sources": [
+      "about"
+     ],
+     "facts": [
+      {
+       "kind": "interest",
+       "value": "distributed systems",
+       "detail": "microservices and distributed systems",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "badminton",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "truefoundry",
+   "name": "TrueFoundry",
+   "website": "https://www.truefoundry.com",
+   "why_selected": "Enterprise AI infrastructure (AI gateway, model deployment on Kubernetes) founded by ex-Meta ML and infra engineers; hires backend and platform engineers; ideal for AI-infra interns.",
+   "discovered_via": "manual (official-site experiment E2)",
+   "sources": {
+    "about": {
+     "url": "https://www.truefoundry.com/about",
+     "kind": "official_site",
+     "title": "About | TrueFoundry",
+     "retrieved_at": "2026-12-05"
+    },
+    "careers": {
+     "url": "https://www.truefoundry.com/careers",
+     "kind": "careers",
+     "title": "Careers | TrueFoundry",
+     "retrieved_at": "2026-12-05"
+    },
+    "home": {
+     "url": "https://www.truefoundry.com/",
+     "kind": "official_site",
+     "title": "TrueFoundry home",
+     "retrieved_at": "2026-12-05"
+    },
+    "blog": {
+     "url": "https://www.truefoundry.com/blog",
+     "kind": "eng_blog",
+     "title": "TrueFoundry blog",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Enterprise AI platform: AI gateway, LLM and agent deployment, model serving on your own cloud (Kubernetes)",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "ai infrastructure",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "kubernetes",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "careers",
+     "value": "backend and platform engineer roles listed",
+     "sources": [
+      "careers"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "engineering",
+     "sources": [
+      "careers"
+     ]
+    },
+    {
+     "kind": "talking_point",
+     "value": "CEO's conversation with CVS Health on running agentic AI at 6 trillion tokens a month (Nov 2026)",
+     "sources": [
+      "blog"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "nikunj-bajaj",
+     "name": "Nikunj Bajaj",
+     "role": "Co-founder & CEO",
+     "sources": [
+      "about",
+      "careers"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "UC Berkeley",
+       "detail": "Master's in Computer Science",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Meta",
+       "detail": "led ML for a flagship Facebook conversational-AI product",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "abhishek-choudhary",
+     "name": "Abhishek Choudhary",
+     "role": "Co-founder & CTO",
+     "sources": [
+      "about",
+      "careers"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Meta",
+       "detail": "Senior Staff Engineer, infrastructure",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "music",
+       "sources": [
+        "about"
+       ]
+      },
+      {
+       "kind": "interest",
+       "value": "travel",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "anuraag-gutgutia",
+     "name": "Anuraag Gutgutia",
+     "role": "Co-founder & COO",
+     "sources": [
+      "about",
+      "careers"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "WorldQuant",
+       "detail": "VP, Portfolio Management",
+       "sources": [
+        "about"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
