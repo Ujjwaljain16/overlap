@@ -1,0 +1,280 @@
+"""Founder email discovery: evidence, not guesses dressed up as facts.
+
+Usage (from backend/):  python -m pipeline.emails [--cold]
+
+For each company it reads a handful of the company's own pages (home, about, team, contact, careers, privacy,
+security.txt), collects addresses on the company's domain, and checks the domain's MX records. Each founder then
+gets the best evidence level we can honestly claim:
+
+  published          the founder's own address appears on an official page (link + retrieval date)
+  pattern_supported  another founder's published address reveals the company's naming convention
+  domain_ok          the domain receives mail (MX), but this mailbox is a guess
+  no_mail_routing    the domain has no MX records
+  unknown            the domain couldn't be checked
+
+No email is sent and no mailbox is probed over SMTP. Individual addresses stay in the local, gitignored database;
+the repo gets aggregates and redacted examples (docs/EMAIL_REPORT.md).
+
+--cold ignores the page cache (pages go to a throwaway folder) so the run measures real request counts and time.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+import sys
+import tempfile
+import time
+import unicodedata
+from collections import Counter
+from dataclasses import dataclass, field
+from datetime import UTC, datetime
+from pathlib import Path
+from urllib.parse import urljoin, urlparse
+
+import dns.exception
+import dns.resolver
+
+from app.config import load_settings
+from app.db import connect, init_db, now, transaction
+from app.net import BlockedByRobots, Fetcher, FetchError, html_to_text
+
+PAGE_PATHS = ["/", "/about", "/about-us", "/team", "/company", "/contact", "/contact-us", "/careers",
+              "/privacy", "/privacy-policy", "/.well-known/security.txt"]
+LINK_HINTS = ("contact", "about", "team", "privacy", "career", "jobs", "company")
+MAX_PAGES = 14
+
+ROLE_LOCALS = {
+    "hello", "hi", "hey", "contact", "info", "support", "help", "care", "sales", "team", "careers", "jobs", "hr",
+    "hiring", "talent", "recruit", "recruiting", "press", "media", "pr", "marketing", "partners", "partnerships",
+    "founders", "founder", "security", "privacy", "legal", "grievance", "compliance", "billing", "accounts",
+    "finance", "admin", "noreply", "no-reply", "dpo", "abuse", "investors", "community", "feedback", "ops",
+    "business", "enquiries", "enquiry", "queries", "office", "nodal", "escalation", "dev", "developers", "api",
+}
+# Conventions tried for a founder, most common first. The order is a prior, not a measurement; the report
+# shows which conventions this sample actually confirmed.
+PATTERNS = ["first", "first.last", "firstlast", "f.last", "flast", "first_last", "last", "firstl", "last.first"]
+
+EMAIL_RE = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,24}")
+OBFUSCATED_RE = re.compile(r"([A-Za-z0-9._%+-]+)\s*[\[(]\s*at\s*[\])]\s*([A-Za-z0-9-]+)\s*[\[(]\s*dot\s*[\])]\s*"
+                           r"([A-Za-z]{2,24})", re.I)
+CFEMAIL_RE = re.compile(r'data-cfemail="([0-9a-fA-F]+)"')
+ASSET_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".svg", ".webp", ".css", ".js")
+
+
+def ascii_lower(text: str) -> str:
+    return unicodedata.normalize("NFKD", text).encode("ascii", "ignore").decode().lower()
+
+
+def name_parts(name: str) -> tuple[str, str]:
+    tokens = [t for t in re.split(r"[^a-z]+", ascii_lower(name)) if t]
+    return (tokens[0], tokens[-1]) if len(tokens) > 1 else (tokens[0] if tokens else "", "")
+
+
+def local_for(pattern: str, first: str, last: str) -> str | None:
+    if not first or (not last and pattern != "first"):
+        return None
+    return {"first": first, "first.last": f"{first}.{last}", "firstlast": f"{first}{last}",
+            "f.last": f"{first[0]}.{last}", "flast": f"{first[0]}{last}", "first_last": f"{first}_{last}",
+            "last": last, "firstl": f"{first}{last[0]}", "last.first": f"{last}.{first}"}[pattern]
+
+
+def match_pattern(local: str, name: str) -> str | None:
+    first, last = name_parts(name)
+    for p in PATTERNS:
+        if local_for(p, first, last) == local:
+            return p
+    return None
+
+
+def decode_cfemail(hexstr: str) -> str:
+    key = int(hexstr[:2], 16)
+    return "".join(chr(int(hexstr[i:i + 2], 16) ^ key) for i in range(2, len(hexstr), 2))
+
+
+def extract_addresses(html: str) -> set[str]:
+    found = {m.group(0) for m in EMAIL_RE.finditer(html)}
+    found |= {decode_cfemail(h) for h in CFEMAIL_RE.findall(html)}
+    found |= {f"{a}@{b}.{c}" for a, b, c in OBFUSCATED_RE.findall(html)}
+    return {a.lower().strip(".") for a in found if not a.lower().endswith(ASSET_SUFFIXES)}
+
+
+def domain_of(website: str) -> str:
+    return (urlparse(website).hostname or "").removeprefix("www.")
+
+
+def on_domain(address: str, domain: str) -> bool:
+    host = address.rsplit("@", 1)[-1]
+    return host == domain or host.endswith("." + domain)
+
+
+def redact(address: str) -> str:
+    local, domain = address.split("@", 1)
+    return f"{local[0]}{'•' * 3}@{domain}"
+
+
+def mail_provider(hosts: list[str]) -> str:
+    joined = " ".join(hosts).lower()
+    for needle, label in (("google", "Google Workspace"), ("outlook", "Microsoft 365"), ("zoho", "Zoho"),
+                          ("secureserver", "GoDaddy"), ("mimecast", "Mimecast"), ("proofpoint", "Proofpoint")):
+        if needle in joined:
+            return label
+    return "other" if hosts else "none"
+
+
+def check_mx(domain: str) -> tuple[str, list[str]]:
+    try:
+        answers = dns.resolver.resolve(domain, "MX", lifetime=8)
+        hosts = sorted(str(r.exchange).rstrip(".") for r in answers)
+        return ("ok" if hosts else "none"), hosts
+    except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer):
+        return "none", []
+    except (dns.resolver.NoNameservers, dns.exception.Timeout):
+        return "unknown", []
+
+
+@dataclass
+class CompanyRun:
+    slug: str
+    domain: str
+    pages_ok: list[dict] = field(default_factory=list)
+    pages_skipped: list[dict] = field(default_factory=list)
+    addresses: dict[str, dict] = field(default_factory=dict)  # address -> {url, retrieved_at}
+    mx: str = "unknown"
+    mx_hosts: list[str] = field(default_factory=list)
+
+
+def scan_company(fetcher: Fetcher, slug: str, website: str) -> CompanyRun:
+    run = CompanyRun(slug, domain_of(website))
+    base = website.rstrip("/")
+    queue = [base + p for p in PAGE_PATHS]
+    seen: set[str] = set()
+    while queue and len(run.pages_ok) < MAX_PAGES:
+        url = queue.pop(0)
+        if url in seen:
+            continue
+        seen.add(url)
+        try:
+            page = fetcher.get(url)
+        except BlockedByRobots:
+            run.pages_skipped.append({"url": url, "reason": "robots.txt"})
+            continue
+        except FetchError as exc:
+            run.pages_skipped.append({"url": url, "reason": str(exc)[:80]})
+            continue
+        if page.status != 200:
+            run.pages_skipped.append({"url": url, "reason": f"HTTP {page.status}"})
+            continue
+        run.pages_ok.append({"url": page.final_url, "retrieved_at": page.retrieved_at})
+        for address in extract_addresses(page.text):
+            if on_domain(address, run.domain):
+                run.addresses.setdefault(address, {"url": page.final_url, "retrieved_at": page.retrieved_at})
+        if url == base + "/":
+            _, links, _ = html_to_text(page.text)
+            for href, text in links:
+                full = urljoin(url, href or "").split("#")[0].rstrip("/")
+                same = domain_of(full) == run.domain
+                if same and any(h in (full + " " + text).lower() for h in LINK_HINTS):
+                    queue.append(full)
+    run.mx, run.mx_hosts = check_mx(run.domain)
+    return run
+
+
+def classify(run: CompanyRun, founders: list[dict]) -> list[dict]:
+    """Return per-founder results: best level, candidates with evidence, and which convention was seen."""
+    published: dict[int, tuple[str, dict, str]] = {}
+    convention = None
+    for address, where in run.addresses.items():
+        local = address.split("@")[0]
+        for f in founders:
+            p = match_pattern(local, f["name"])
+            if p:
+                published[f["id"]] = (address, where, p)
+                convention = convention or p
+    results = []
+    for f in founders:
+        first, last = name_parts(f["name"])
+        candidates = []
+        if f["id"] in published:
+            address, where, p = published[f["id"]]
+            candidates.append({"address": address, "published": "yes", "pattern": "published", "rank": 0,
+                               "evidence": {"source": where, "convention": p}})
+            level = "published"
+        else:
+            order = ([convention] if convention else []) + [p for p in PATTERNS if p != convention]
+            for rank, p in enumerate(order):
+                local = local_for(p, first, last)
+                if local:
+                    supported = p == convention
+                    candidates.append({"address": f"{local}@{run.domain}", "published": "no",
+                                       "pattern": "supported" if supported else "guess", "rank": rank,
+                                       "evidence": {"convention": p, "from": "co-founder's published address"
+                                                    if supported else "common founder convention (unverified)"}})
+            level = ("pattern_supported" if convention else
+                     {"ok": "domain_ok", "none": "no_mail_routing"}.get(run.mx, "unknown"))
+        results.append({"person_id": f["id"], "name": f["name"], "level": level, "candidates": candidates,
+                        "convention": published.get(f["id"], (None, None, None))[2]})
+    return results
+
+
+def store(conn: sqlite3.Connection, run: CompanyRun, results: list[dict]) -> None:
+    checked = now()
+    with transaction(conn):
+        for r in results:
+            conn.execute("DELETE FROM email_findings WHERE person_id = ?", (r["person_id"],))
+            for c in r["candidates"]:
+                conn.execute(
+                    "INSERT INTO email_findings(person_id, address, published, pattern, domain_mx, mailbox, rank, "
+                    "evidence, checked_at) VALUES (?, ?, ?, ?, ?, 'not_checked', ?, ?, ?)",
+                    (r["person_id"], c["address"], c["published"], c["pattern"], run.mx, c["rank"],
+                     _json({**c["evidence"], "mx_provider": mail_provider(run.mx_hosts)}), checked))
+            best = r["candidates"][0] if r["candidates"] else None
+            conn.execute(
+                "INSERT INTO email_summaries(person_id, best_label, redacted, summary) VALUES (?, ?, ?, ?) "
+                "ON CONFLICT(person_id) DO UPDATE SET best_label = excluded.best_label, "
+                "redacted = excluded.redacted, summary = excluded.summary",
+                (r["person_id"], r["level"], redact(best["address"]) if best else None,
+                 _json({"domain": run.domain, "mx": run.mx, "mx_provider": mail_provider(run.mx_hosts),
+                        "pages_checked": len(run.pages_ok), "checked_at": checked,
+                        "source": best["evidence"].get("source") if best else None})))
+
+
+def _json(obj: object) -> str:
+    return json.dumps(obj, ensure_ascii=False)
+
+
+def main(argv: list[str]) -> None:
+    cold = "--cold" in argv
+    settings = load_settings()
+    conn = connect(settings.db_path)
+    init_db(conn)
+    companies = conn.execute("SELECT id, slug, website FROM companies ORDER BY slug").fetchall()
+    tmp = tempfile.TemporaryDirectory() if cold else None
+    started = time.perf_counter()
+    runs, all_results = [], []
+    fetcher_kwargs = {"cache_dir": Path(tmp.name), "use_cache": False} if tmp else {}
+    with Fetcher(**fetcher_kwargs) as fetcher:
+        for c in companies:
+            founders = [dict(r) for r in conn.execute("SELECT id, name FROM people WHERE company_id = ?", (c["id"],))]
+            t0 = time.perf_counter()
+            run = scan_company(fetcher, c["slug"], c["website"])
+            results = classify(run, founders)
+            store(conn, run, results)
+            runs.append((run, results, time.perf_counter() - t0))
+            all_results += results
+            print(f"{c['slug']:<12} pages {len(run.pages_ok):>2} skipped {len(run.pages_skipped):>2} "
+                  f"addresses {len(run.addresses):>2} mx {run.mx:<7} {mail_provider(run.mx_hosts):<17} "
+                  f"{Counter(r['level'] for r in results)}")
+        requests = fetcher.requests_made
+    elapsed = time.perf_counter() - started
+    if tmp:
+        tmp.cleanup()
+    from pipeline.email_report import write_report
+    path = write_report(runs, all_results, requests=requests, elapsed=elapsed, cold=cold,
+                        ran_at=datetime.now(UTC).isoformat(timespec="seconds"))
+    print(f"\n{len(all_results)} founders, {requests} HTTP requests, {elapsed:.0f}s. Report: {path}")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])
