@@ -50,9 +50,17 @@ cd ../../.. && python -I docs/experiments/measure_datasets.py
       Plain CSS, hash routes, no extra deps. `npm run build` + `npm run lint` clean (lint: 6 style warnings).
       Clicked through all 5 screens in a real browser on 5 Dec (paste CV -> save -> rank -> dossier -> draft ->
       edit -> test send captured to test inbox only -> status drafted/sent/replied -> timeline).
-- [ ] **NEXT:** Expand dataset 10 -> 25 (lean on B2B SaaS from `backend/data/shortlist.csv`), then README
-- [ ] Dataset 25 -> ~40
-- [ ] README, METHODOLOGY.md, WALKTHROUGH.md, screenshots, demo video (user)
+- [x] Working single-user app tagged `v2-local` (keep it runnable until the hosted version passes E2E)
+- [x] AI emails (`app/llm.py`, `app/grounded.py`): Groq GPT-OSS 20B by default when `GROQ_API_KEY` is set,
+      Ollama optional, template fallback. Fact-cited JSON output, claim checker, one retry. `ai_calls` logs model,
+      latency and tokens only. Drafts are labelled AI / template / edited. Tests: `tests/test_grounded.py`
+- [x] Founder email discovery (`python -m pipeline.emails [--cold]`): official pages + naming conventions + MX,
+      no SMTP probing, nothing sent. Writes `docs/EMAIL_REPORT.md` (aggregates, redacted). Tests: `tests/test_emails.py`
+- [ ] **NEXT:** real Groq run once the key is in `.env` → E7 in EXPERIMENTS (pass rate, fallbacks, latency, tokens,
+      hand check of 30 emails, 20B vs 120B)
+- [ ] Embeddings (Workers AI bge-small) + semantic-fit signal (E8); LLM CV extraction (E9)
+- [ ] Postgres + RLS, auth, deploy (PLAN_V3 §9 steps 4–6)
+- [ ] Dataset 10 -> 25, then README, METHODOLOGY.md, WALKTHROUGH.md, screenshots, demo video (user)
 
 ## Running the app (two terminals)
 ```powershell
@@ -71,9 +79,9 @@ The first start creates `backend/data/overlap.db` from `data/startups.json`. Mai
 `GET drafts/{id}/eml`, `GET outbox`, `GET outreach`, `POST outreach/{pid}/status {to}`, `PATCH outreach/{pid}`,
 `GET events?person_id=`, `GET transitions`, `GET data/coverage`, `GET companies`, `GET|PUT settings`, `GET health`.
 
-## On hold (user's instruction)
-- **Founder email discovery / email dataset: do NOT build yet.** The user has their own plan for it. The schema
-  already has `email_findings` / `email_summaries`; leave them unused until told otherwise.
+## Email discovery rules
+- Individual addresses stay in the local DB (gitignored). The repo only gets aggregates and redacted examples.
+- No SMTP probing of real mailboxes and nothing is ever sent to a founder.
 
 ## Notes for whoever continues
 - Every fact needs a source URL + retrieved date. Unknown stays absent. Never invent founder facts. Store derived
