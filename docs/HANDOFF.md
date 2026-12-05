@@ -2,7 +2,8 @@
 
 This repo is built incrementally and pushed after every step. If you are a person or an AI agent picking this up:
 
-1. Read `docs/PLAN.md`: the **frozen** plan. §19–20 override earlier sections. Don't re-plan; build.
+1. Read `docs/PLAN_V3.md` first: the production plan (hosted, multi-user, Supabase). It overrides `docs/PLAN.md`
+   on deployment, auth, data layer and sending. `docs/PLAN.md` §19–20 still hold for everything else.
 2. Read `docs/EXPERIMENTS.md`: what was measured and decided about data sources (E1–E6).
 3. Continue from the first unchecked item under **Status**. After each meaningful step: run the tests, update
    this file, commit (small commits, explicit file staging, **no AI attribution / Co-Authored-By lines**), push.
