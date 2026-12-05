@@ -1,0 +1,80 @@
+{
+ "slug": "stack-finance",
+ "name": "Stack Finance",
+ "website": "https://stackfinance.co",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Seed 2020-08 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://stackfinance.co",
+   "kind": "official_site",
+   "title": "Stack Finance website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://sosv.com/company/stack-finance",
+   "kind": "directory",
+   "title": "Orbit Startups - MOX 10 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2020/08/funding-fintech-startup-stack-finance-seed-capital-sosv-angellist",
+   "kind": "press",
+   "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2020-08-18"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "India's first smart app to track and manage your money",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Seed round, 2020-08",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "tushar-vyas-stack-finance",
+   "name": "Tushar Vyas",
+   "role": "Director",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "smriti-tomar-stack-finance",
+   "name": "Smriti Tomar",
+   "role": "CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

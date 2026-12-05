@@ -1,0 +1,88 @@
+{
+ "slug": "hacker-earth",
+ "name": "Hacker Earth",
+ "website": "https://www.hackerearth.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, devtools, saas · Series B 2020-09 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.hackerearth.com",
+   "kind": "official_site",
+   "title": "Hacker Earth website",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/with-over-4-mn-developers-hackerearth-aims-to-tap-remote-tech-talent-demand",
+   "kind": "press",
+   "title": "Series B round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2020-09-12"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Developer of an artificial intelligence-powered assessment platform intended to help large enterprises evaluate developers based on specific skills. The…",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "devtools",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "Series B round, 2020-09",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "sachin-gupta-hacker-earth",
+   "name": "Sachin Gupta",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "vivek-prakash-hacker-earth",
+   "name": "Vivek Prakash",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  }
+ ]
+}

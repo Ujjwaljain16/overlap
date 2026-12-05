@@ -1,0 +1,89 @@
+{
+ "slug": "waybill",
+ "name": "Waybill",
+ "website": "https://www.waybill.to",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · YC Summer 2026 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.waybill.to",
+   "kind": "official_site",
+   "title": "Waybill website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/waybill",
+   "kind": "directory",
+   "title": "YC Summer 2026 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Agentic procurement & inventory for deep tech teams.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "rishi-laddha-waybill",
+   "name": "Rishi Laddha",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "Plaksha University",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tushar-goyal-waybill",
+   "name": "Tushar Goyal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "Plaksha University",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

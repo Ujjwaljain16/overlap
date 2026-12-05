@@ -1,0 +1,96 @@
+{
+ "slug": "cone",
+ "name": "Cone",
+ "website": "https://www.getcone.io",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: saas · YC Summer 2022 · Hyderabad",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.getcone.io",
+   "kind": "official_site",
+   "title": "Cone website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/cone",
+   "kind": "directory",
+   "title": "YC Summer 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Work operating system for professional service businesses",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Hyderabad",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "jahangir-mohammed-cone",
+   "name": "Jahangir Mohammed",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "Stony Brook University",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "bharath-kumar-reddy-cone",
+   "name": "Bharath Kumar Reddy",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Madras",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "employer",
+     "value": "Rialtic",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+{
+ "slug": "jovian",
+ "name": "Jovian",
+ "website": "https://www.jovian.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, devtools · Not Disclosed 2019-06 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.jovian.com",
+   "kind": "official_site",
+   "title": "Jovian website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/jovian",
+   "kind": "directory",
+   "title": "YC Summer 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2019/06/funding-data-science-startup-jovian",
+   "kind": "press",
+   "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2019-06-20"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Online University for Tech Professionals",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "devtools",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "aakash-n-s-jovian",
+   "name": "Aakash N S",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "siddhant-ujjain-jovian",
+   "name": "Siddhant Ujjain",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

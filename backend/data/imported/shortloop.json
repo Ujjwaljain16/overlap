@@ -1,0 +1,126 @@
+{
+ "slug": "shortloop",
+ "name": "ShortLoop",
+ "website": "https://shortloop.dev",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, devtools, saas · YC Winter 2023 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://shortloop.dev",
+   "kind": "official_site",
+   "title": "ShortLoop website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/shortloop",
+   "kind": "directory",
+   "title": "YC Winter 2023 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Phone AI that Captures Every Dealership Revenue Opportunity",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "devtools",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "llm",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "vishnu-vinjam-shortloop",
+   "name": "Vishnu Vinjam",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "employer",
+     "value": "Cultfit",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sumit-mulchandani-shortloop",
+   "name": "Sumit Mulchandani",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "VIT Vellore",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "deepak-thakur-shortloop",
+   "name": "Deepak Thakur",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

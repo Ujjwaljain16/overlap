@@ -1,0 +1,109 @@
+{
+ "slug": "cardboard",
+ "name": "Cardboard",
+ "website": "https://cardboard.ai",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · YC Winter 2026 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://cardboard.ai",
+   "kind": "official_site",
+   "title": "Cardboard website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/cardboard",
+   "kind": "directory",
+   "title": "YC Winter 2026 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "AI video editor (raw footage into finished videos)",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "generative video",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "saksham-aggarwal-cardboard",
+   "name": "Saksham Aggarwal",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "BITS Pilani",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "employer",
+     "value": "Iterate AI",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "employer",
+     "value": "PYOR",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ishan-sharma-cardboard",
+   "name": "Ishan Sharma",
+   "role": "Founder/CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

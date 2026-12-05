@@ -1,0 +1,108 @@
+{
+ "slug": "stellapps",
+ "name": "Stellapps",
+ "website": "https://www.stellapps.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, saas · Series C 2024-10 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.stellapps.com",
+   "kind": "official_site",
+   "title": "Stellapps website",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/2024/10/dairy-tech-firm-stellapps-raises-26-mn-to-accelerate-moomark-business",
+   "kind": "press",
+   "title": "Series C round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2024-10-21"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Operator of a dairy technology company intended to improve productivity, and quality and ensure end-to-end traceability across the dairy supply chain. The…",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "late",
+   "detail": "Series C round, 2024-10",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "ranjith-mukundan-stellapps",
+   "name": "Ranjith Mukundan",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "yawar-usmani-stellapps",
+   "name": "Yawar Usmani",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "praveen-nale-stellapps",
+   "name": "Praveen Nale",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "ravishankar-shiroor-stellapps",
+   "name": "Ravishankar Shiroor",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "venkatesh-seshasayee-stellapps",
+   "name": "Venkatesh Seshasayee",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "slug": "ramain",
+ "name": "RamAIn",
+ "website": "https://ramain.ai",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · YC Winter 2026 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://ramain.ai",
+   "kind": "official_site",
+   "title": "RamAIn website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/ramain",
+   "kind": "directory",
+   "title": "YC Winter 2026 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "RamAIn - AI Employees with a computer to perform business tasks just…",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "shourya-vir-jain-ramain",
+   "name": "Shourya Vir Jain",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Delhi",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "employer",
+     "value": "McKinsey & Company",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vansh-ramani-ramain",
+   "name": "Vansh Ramani",
+   "role": "Founder/CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Delhi",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

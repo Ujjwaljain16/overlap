@@ -1,0 +1,94 @@
+{
+ "slug": "razorpay",
+ "name": "Razorpay",
+ "website": "https://razorpay.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Series F 2021-12 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://razorpay.com",
+   "kind": "official_site",
+   "title": "Razorpay website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/razorpay",
+   "kind": "directory",
+   "title": "YC Winter 2015 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/razorpay-raises-375-mn-at-7-5-bn-valuation-plans-expansion-through-acquisitions",
+   "kind": "press",
+   "title": "Series F round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-12-20"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "India's only full-stack financial solutions company for businesses.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "payments",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "harshil-mathur-razorpay",
+   "name": "Harshil Mathur",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "shashank-kumar-razorpay",
+   "name": "Shashank Kumar",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

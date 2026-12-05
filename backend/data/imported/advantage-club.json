@@ -1,0 +1,88 @@
+{
+ "slug": "advantage-club",
+ "name": "Advantage Club",
+ "website": "https://www.advantageclub.co",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: saas · Seed 2024-12 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.advantageclub.co",
+   "kind": "official_site",
+   "title": "Advantage Club website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/advantage-club",
+   "kind": "directory",
+   "title": "YC Summer 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/snippets/axilor-ventures-leads-4-mn-round-in-advantageclubai-7664689",
+   "kind": "press",
+   "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2024-12-02"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Global platform for employee engagement with rewards&flexible benefits",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Seed round, 2024-12",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "sourabh-deorah-advantage-club",
+   "name": "Sourabh Deorah",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "employer",
+     "value": "Amazon",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "smiti-bhatt-deorah-advantage-club",
+   "name": "Smiti Bhatt Deorah",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

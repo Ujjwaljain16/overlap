@@ -1,0 +1,90 @@
+{
+ "slug": "clinikk",
+ "name": "Clinikk",
+ "website": "https://www.clinikk.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: devtools, fintech · Series A 2023-01 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.clinikk.com",
+   "kind": "official_site",
+   "title": "Clinikk website",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/2023/01/exclusive-clinikk-begins-series-a-round-from-existing-backer",
+   "kind": "press",
+   "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2023-01-09"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Developer of a digital healthcare platform designed to make quality medical care accessible and affordable to neo-middle-class Indians. The company's platform…",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "devtools",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "home"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "Series A round, 2023-01",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "suraj-baliga-clinikk",
+   "name": "Suraj Baliga",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "bhavjot-kaur-clinikk",
+   "name": "Bhavjot Kaur",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "investor-relations-clinikk-not-needed-clinikk",
+   "name": "Investor Relations Clinikk Not needed",
+   "role": "Founder",
+   "sources": [
+    "home"
+   ],
+   "facts": []
+  }
+ ]
+}

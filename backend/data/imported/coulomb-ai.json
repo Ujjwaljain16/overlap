@@ -1,0 +1,109 @@
+{
+ "slug": "coulomb-ai",
+ "name": "Coulomb AI",
+ "website": "https://coulomb.ai",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, devtools, saas · YC Summer 2021 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://coulomb.ai",
+   "kind": "official_site",
+   "title": "Coulomb AI website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/coulomb-ai",
+   "kind": "directory",
+   "title": "YC Summer 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Battery Observability Platform for Electric Vehicles",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "devtools",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "observability",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "khushboo-shrivastava-coulomb-ai",
+   "name": "Khushboo Shrivastava",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "santanu-mondal-coulomb-ai",
+   "name": "Santanu Mondal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Bombay",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

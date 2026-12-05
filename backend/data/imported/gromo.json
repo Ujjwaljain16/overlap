@@ -1,0 +1,124 @@
+{
+ "slug": "gromo",
+ "name": "GroMo",
+ "website": "https://www.gromo.in",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, fintech · Series A 2022-09 · Gurugram",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.gromo.in",
+   "kind": "official_site",
+   "title": "GroMo website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/gromo",
+   "kind": "directory",
+   "title": "YC Winter 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/gromo-11-mn-partner-bfsi-players-expand-reach",
+   "kind": "press",
+   "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2022-09-06"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "App for independent agents to sell financial products in India",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "ai agents",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Gurugram",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "Series A round, 2022-09",
+   "sources": [
+    "round"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "ankit-khandelwal-gromo",
+   "name": "Ankit Khandelwal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Delhi",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "darpan-khurana-gromo",
+   "name": "Darpan Khurana",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "employer",
+     "value": "Snapdeal",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "employer",
+     "value": "Oracle",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

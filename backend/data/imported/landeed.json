@@ -1,0 +1,118 @@
+{
+ "slug": "landeed",
+ "name": "Landeed",
+ "website": "https://www.landeed.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, devtools, fintech · Not Disclosed 2025-01 · Hyderabad",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.landeed.com",
+   "kind": "official_site",
+   "title": "Landeed website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/landeed",
+   "kind": "directory",
+   "title": "YC Summer 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/snippets/y-combinator-backed-landeed-raises-5-mn-8645853",
+   "kind": "press",
+   "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2025-01-23"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Landeed is India’s digital infrastructure for property intelligence,…",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "devtools",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Hyderabad",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "sanjay-mandava-landeed",
+   "name": "Sanjay Mandava",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "employer",
+     "value": "Knight Vinke",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "j-richards-landeed",
+   "name": "J Richards",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "zj-lin-landeed",
+   "name": "ZJ Lin",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

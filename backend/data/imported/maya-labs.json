@@ -1,0 +1,94 @@
+{
+ "slug": "maya-labs",
+ "name": "Maya Labs",
+ "website": "https://mayalabs.io",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, saas · Acquisition 2019-01 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://mayalabs.io",
+   "kind": "official_site",
+   "title": "Maya Labs website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/maya-labs",
+   "kind": "directory",
+   "title": "YC Summer 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/sheroes-acquires-women-health-app-maya-for-an-undisclosed-amount",
+   "kind": "press",
+   "title": "Acquisition round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2019-01-22"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Building self-programming machines",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "llm",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "sibesh-kar-maya-labs",
+   "name": "Sibesh Kar",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "shubham-mishra-maya-labs",
+   "name": "Shubham Mishra",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

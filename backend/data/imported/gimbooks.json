@@ -1,0 +1,78 @@
+{
+ "slug": "gimbooks",
+ "name": "GimBooks",
+ "website": "https://gimbooks.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech, saas · Series E 2021-09 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://gimbooks.com",
+   "kind": "official_site",
+   "title": "GimBooks website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/gimbooks",
+   "kind": "directory",
+   "title": "YC Winter 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2021/09/funding-alert-sme-focused-fintech-startup-gimbooks-seed-round-y-combinator",
+   "kind": "press",
+   "title": "Series E round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-09-11"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "GimBooks makes Bookkeeping Easy for small business owners",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "late",
+   "detail": "Series E round, 2021-09",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "yash-agrawal-gimbooks",
+   "name": "Yash Agrawal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

@@ -1,0 +1,79 @@
+{
+ "slug": "frontpage",
+ "name": "FrontPage",
+ "website": "https://front.page",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · YC Summer 2021 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://front.page",
+   "kind": "official_site",
+   "title": "FrontPage website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/frontpage",
+   "kind": "directory",
+   "title": "YC Summer 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Community for 100M Indian Financial Market Traders & Investors",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "avijit-sharma-frontpage",
+   "name": "Avijit Sharma",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Delhi",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

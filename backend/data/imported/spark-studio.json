@@ -1,0 +1,121 @@
+{
+ "slug": "spark-studio",
+ "name": "Spark Studio",
+ "website": "https://sparkstudio.co",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · Seed 2021-08 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://sparkstudio.co",
+   "kind": "official_site",
+   "title": "Spark Studio website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/spark-studio",
+   "kind": "directory",
+   "title": "YC Summer 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2021/08/funding-alert-y-combinator-backs-extracurricular-learning-startup-spark-studio",
+   "kind": "press",
+   "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-08-30"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "The most magical personal Voice-Led AI English Learning Buddy for Kids",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "llm",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Seed round, 2021-08",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "anushree-goenka-spark-studio",
+   "name": "Anushree Goenka",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "namita-goel-spark-studio",
+   "name": "Namita Goel",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "kaustubh-khade-spark-studio",
+   "name": "Kaustubh Khade",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Delhi",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "jyothika-sahajanandan-spark-studio",
+   "name": "Jyothika Sahajanandan",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IISc Bangalore",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

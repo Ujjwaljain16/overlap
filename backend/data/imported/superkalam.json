@@ -1,0 +1,87 @@
+{
+ "slug": "superkalam",
+ "name": "SuperKalam",
+ "website": "https://superkalam.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · Seed 2024-05 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://superkalam.com",
+   "kind": "official_site",
+   "title": "SuperKalam website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/superkalam",
+   "kind": "directory",
+   "title": "YC Winter 2023 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/2024/05/superkalam-raises-2-mn-in-seed-round-led-by-y-combinator-others",
+   "kind": "press",
+   "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2024-05-22"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "AI-Powered Super Mentor for Test Prep",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Seed round, 2024-05",
+   "sources": [
+    "round"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "vimal-singh-rathore-superkalam",
+   "name": "Vimal Singh Rathore",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "aseem-gupta-superkalam",
+   "name": "Aseem Gupta",
+   "role": "Founder/CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

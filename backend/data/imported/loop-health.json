@@ -1,0 +1,88 @@
+{
+ "slug": "loop-health",
+ "name": "Loop Health",
+ "website": "https://www.loophealth.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Series B 2022-04 · Pune",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.loophealth.com",
+   "kind": "official_site",
+   "title": "Loop Health website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/loop-health",
+   "kind": "directory",
+   "title": "YC Winter 2020 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/healthtech-startup-loop-health-secures-25-mn-to-drive-sales-acquire-talent",
+   "kind": "press",
+   "title": "Series B round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2022-04-19"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Modern & comprehensive health insurance plan for employees in India",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Pune",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "Series B round, 2022-04",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "ryan-singh-loop-health",
+   "name": "Ryan Singh",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "Watson University",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "mayank-kale-loop-health",
+   "name": "Mayank Kale",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

@@ -1,0 +1,102 @@
+{
+ "slug": "craze",
+ "name": "Craze",
+ "website": "https://www.craze.ai",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, fintech, saas · YC Summer 2022 · Mumbai",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.craze.ai",
+   "kind": "official_site",
+   "title": "Craze website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/craze",
+   "kind": "directory",
+   "title": "YC Summer 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "The AI video platform where creatives make something people watch",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "generative video",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Mumbai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "kabir-nagral-craze",
+   "name": "Kabir Nagral",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "deepit-patil-craze",
+   "name": "Deepit Patil",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Delhi",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

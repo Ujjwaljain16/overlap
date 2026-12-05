@@ -1,0 +1,94 @@
+{
+ "slug": "fampay",
+ "name": "FamPay",
+ "website": "https://fampay.in",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Series A 2021-06 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://fampay.in",
+   "kind": "official_site",
+   "title": "FamPay website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/fampay",
+   "kind": "directory",
+   "title": "YC Summer 2019 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/2021/06/fampay-raises-38-mn-in-series-a-led-by-elevation-capital",
+   "kind": "press",
+   "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-06-16"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "India’s first neobank for teenagers",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "payments",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "Series A round, 2021-06",
+   "sources": [
+    "round"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "sambhav-jain-fampay",
+   "name": "Sambhav Jain",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "kush-taneja-fampay",
+   "name": "Kush Taneja",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

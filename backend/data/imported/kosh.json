@@ -1,0 +1,96 @@
+{
+ "slug": "kosh",
+ "name": "Kosh",
+ "website": "https://getkosh.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · YC Winter 2020 · Gurugram",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://getkosh.com",
+   "kind": "official_site",
+   "title": "Kosh website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/kosh",
+   "kind": "directory",
+   "title": "YC Winter 2020 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Creating Microfinance 2.0.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Gurugram",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "sahil-bansal-kosh",
+   "name": "Sahil Bansal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Delhi",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "aayush-goel-kosh",
+   "name": "Aayush Goel",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Delhi",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "employer",
+     "value": "Goldman Sachs",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

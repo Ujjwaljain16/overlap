@@ -1,0 +1,102 @@
+{
+ "slug": "infinity",
+ "name": "Infinity",
+ "website": "https://www.infinityapp.in",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech, saas · YC Winter 2024 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.infinityapp.in",
+   "kind": "official_site",
+   "title": "Infinity website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/infinity",
+   "kind": "directory",
+   "title": "YC Winter 2024 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Business banking for cross-border SMBs & Startups",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "payments",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "sourav-choraria-infinity",
+   "name": "Sourav Choraria",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "employer",
+     "value": "Paytm Money",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "sidharth-choraria-infinity",
+   "name": "Sidharth Choraria",
+   "role": "Founder/CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

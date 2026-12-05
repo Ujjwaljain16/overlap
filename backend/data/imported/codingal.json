@@ -1,0 +1,103 @@
+{
+ "slug": "codingal",
+ "name": "Codingal",
+ "website": "https://www.codingal.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · Seed 2021-09 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.codingal.com",
+   "kind": "official_site",
+   "title": "Codingal website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/codingal",
+   "kind": "directory",
+   "title": "YC Winter 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2021/09/yc-backed-edtech-startup-codingal-raises-seed-round",
+   "kind": "press",
+   "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-09-01"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Leading online after-school for kids & teens to learn AI & coding",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Seed round, 2021-09",
+   "sources": [
+    "round"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "vivek-prakash-codingal",
+   "name": "Vivek Prakash",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Roorkee",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "satyam-baranwal-codingal",
+   "name": "Satyam Baranwal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Dhanbad",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

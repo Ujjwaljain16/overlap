@@ -1,0 +1,109 @@
+{
+ "slug": "adalat-ai",
+ "name": "Adalat AI",
+ "website": "https://adalat.ai",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · YC Fall 2026 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://adalat.ai",
+   "kind": "official_site",
+   "title": "Adalat AI website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/adalat-ai",
+   "kind": "directory",
+   "title": "YC Fall 2026 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "AI OS transforming courts, accelerating justice",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "llm",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "utkarsh-saxena-adalat-ai",
+   "name": "Utkarsh Saxena",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "arghya-bhattacharya-adalat-ai",
+   "name": "Arghya Bhattacharya",
+   "role": "Founder/CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIIT Hyderabad",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "employer",
+     "value": "Enterpret",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "employer",
+     "value": "Equal",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

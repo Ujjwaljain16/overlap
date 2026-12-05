@@ -1,0 +1,95 @@
+{
+ "slug": "hiration",
+ "name": "Hiration",
+ "website": "https://www.hiration.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, saas · Not Disclosed 2021-08 · Delhi",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.hiration.com",
+   "kind": "official_site",
+   "title": "Hiration website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/hiration",
+   "kind": "directory",
+   "title": "YC Winter 2020 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2021/08/funding-hiration-prime-venture-partners-venture-higway-y-combinator",
+   "kind": "press",
+   "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-08-19"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "We help job seekers quickly create resumes that get 2X more interviews",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Delhi",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "anish-raj-sikka-hiration",
+   "name": "Anish Raj Sikka",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "employer",
+     "value": "BCG",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "aditya-sharma-hiration",
+   "name": "Aditya Sharma",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

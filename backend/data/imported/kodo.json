@@ -1,0 +1,94 @@
+{
+ "slug": "kodo",
+ "name": "Kodo",
+ "website": "https://www.kodo.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Seed 2021-05 · Mumbai",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.kodo.com",
+   "kind": "official_site",
+   "title": "Kodo website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/kodo",
+   "kind": "directory",
+   "title": "YC Winter 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2021/05/funding-fintech-startup-kodo-seed-round-brex-y-combinator-goat-capital",
+   "kind": "press",
+   "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-05-27"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Corporate card & spend management platform for Indian startups",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "payments",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Mumbai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Seed round, 2021-05",
+   "sources": [
+    "round"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "deepti-sanghi-kodo",
+   "name": "Deepti Sanghi",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "gaurav-thapa-kodo",
+   "name": "Gaurav Thapa",
+   "role": "Co-Founder, CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

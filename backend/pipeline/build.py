@@ -82,7 +82,9 @@ def minimum_useful(company: dict, person: dict) -> bool:
 
 
 def load_curated() -> list[dict]:
+    """Hand-curated companies plus the ones pipeline.import_datasets built from open datasets."""
     companies = [json.loads(p.read_text(encoding="utf-8")) for p in sorted((DATA / "curated").glob("*.json"))]
+    companies += [json.loads(p.read_text(encoding="utf-8")) for p in sorted((DATA / "imported").glob("*.json"))]
     errors = [e for c in companies for e in validate(c)]
     people = Counter(p["slug"] for c in companies for p in c.get("people", []))
     errors += [f"duplicate person slug {slug}" for slug, n in people.items() if n > 1]

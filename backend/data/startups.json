@@ -1502,6 +1502,7764 @@
      ]
     }
    ]
+  },
+  {
+   "slug": "100x",
+   "name": "100x",
+   "website": "https://100x.bot",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Summer 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://100x.bot",
+     "kind": "official_site",
+     "title": "100x website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/100x",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Create, Share, and Monetize AI Agents",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "ai agents",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "shardul-lavekar-100x",
+     "name": "Shardul Lavekar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Airtel X Labs",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "parth-mudgal-100x",
+     "name": "Parth Mudgal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "adalat-ai",
+   "name": "Adalat AI",
+   "website": "https://adalat.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · YC Fall 2026 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://adalat.ai",
+     "kind": "official_site",
+     "title": "Adalat AI website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/adalat-ai",
+     "kind": "directory",
+     "title": "YC Fall 2026 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI OS transforming courts, accelerating justice",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "utkarsh-saxena-adalat-ai",
+     "name": "Utkarsh Saxena",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "arghya-bhattacharya-adalat-ai",
+     "name": "Arghya Bhattacharya",
+     "role": "Founder/CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIIT Hyderabad",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Enterpret",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Equal",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "advantage-club",
+   "name": "Advantage Club",
+   "website": "https://www.advantageclub.co",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: saas · Seed 2024-12 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.advantageclub.co",
+     "kind": "official_site",
+     "title": "Advantage Club website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/advantage-club",
+     "kind": "directory",
+     "title": "YC Summer 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/snippets/axilor-ventures-leads-4-mn-round-in-advantageclubai-7664689",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2024-12-02"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Global platform for employee engagement with rewards&flexible benefits",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2024-12",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sourabh-deorah-advantage-club",
+     "name": "Sourabh Deorah",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Amazon",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "smiti-bhatt-deorah-advantage-club",
+     "name": "Smiti Bhatt Deorah",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "affogato-ai",
+   "name": "Affogato AI",
+   "website": "https://affogato.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Summer 2021 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://affogato.ai",
+     "kind": "official_site",
+     "title": "Affogato AI website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/affogato-ai",
+     "kind": "directory",
+     "title": "YC Summer 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Affogato is Cursor for short videos",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "bhagaban-behera-affogato-ai",
+     "name": "Bhagaban Behera",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Kharagpur",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "nakul-kelkar-affogato-ai",
+     "name": "Nakul Kelkar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "sriharsha-setty-affogato-ai",
+     "name": "Sriharsha Setty",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "algotest",
+   "name": "AlgoTest",
+   "website": "https://algotest.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · YC Summer 2022 · Delhi",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://algotest.in",
+     "kind": "official_site",
+     "title": "AlgoTest website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/algotest",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Ecosystem for options trading in India",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "low-code",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Delhi",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "raghav-malik-algotest",
+     "name": "Raghav Malik",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Columbia University",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "rajat-jaiswal-algotest",
+     "name": "Rajat Jaiswal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "better-opinions",
+   "name": "Better Opinions",
+   "website": "https://betteropinions.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · Not Disclosed 2022-07 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://betteropinions.in",
+     "kind": "official_site",
+     "title": "Better Opinions website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/better-opinions",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2022/07/yc-backed-better-opinions-raises-2-5-mn-from-metaplanet-vc-others",
+     "kind": "press",
+     "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2022-07-25"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Prediction market of India",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "samay-jain-better-opinions",
+     "name": "SAMAY JAIN",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Kharagpur",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Gojek",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "soumyajit-das-better-opinions",
+     "name": "Soumyajit Das",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "bimaplan",
+   "name": "Bimaplan",
+   "website": "https://www.bimaplan.co",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Pre-Series A 2021-06 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.bimaplan.co",
+     "kind": "official_site",
+     "title": "Bimaplan website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/bimaplan",
+     "kind": "directory",
+     "title": "YC Winter 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2021/06/bimaplan-raises-2-5-mn-in-pre-series-a",
+     "kind": "press",
+     "title": "Pre-Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-06-22"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Affordable insurance for the next billion Indians",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Pre-Series A round, 2021-06",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "vikul-goyal-bimaplan",
+     "name": "Vikul Goyal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Guwahati",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "cardboard",
+   "name": "Cardboard",
+   "website": "https://cardboard.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · YC Winter 2026 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://cardboard.ai",
+     "kind": "official_site",
+     "title": "Cardboard website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/cardboard",
+     "kind": "directory",
+     "title": "YC Winter 2026 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI video editor (raw footage into finished videos)",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "generative video",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "saksham-aggarwal-cardboard",
+     "name": "Saksham Aggarwal",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "BITS Pilani",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Iterate AI",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "PYOR",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "ishan-sharma-cardboard",
+     "name": "Ishan Sharma",
+     "role": "Founder/CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "cashbook",
+   "name": "CashBook",
+   "website": "https://cashbook.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · Series A 2021-09 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://cashbook.in",
+     "kind": "official_site",
+     "title": "CashBook website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/cashbook",
+     "kind": "directory",
+     "title": "YC Winter 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/09/fintech-startup-cashbook-seed-funding-round-better-tomorrow-ventures",
+     "kind": "press",
+     "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-09-28"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Ramp for Indian Businesses - UPI Wallets for Employee Expenses",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series A round, 2021-09",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "vivek-kumar-cashbook",
+     "name": "Vivek Kumar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "ashutosh-pathak-cashbook",
+     "name": "Ashutosh Pathak",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "chequpi",
+   "name": "CheqUPI",
+   "website": "https://www.cheq.money",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Pre-Seed 2023-08 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.cheq.money",
+     "kind": "official_site",
+     "title": "CheqUPI website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/chequpi",
+     "kind": "directory",
+     "title": "YC Summer 2023 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2023/08/chequpi-raises-500k-from-y-combinator-accelerator-program",
+     "kind": "press",
+     "title": "Pre-Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2023-08-23"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "India's first UPI wallet for foreign nationals and NRIs",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Pre-Seed round, 2023-08",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sudhanshu-shekhar-chequpi",
+     "name": "Sudhanshu Shekhar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "manish-shukla-chequpi",
+     "name": "Manish Shukla",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "clear",
+   "name": "Clear",
+   "website": "https://clear.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · Acquisition 2022-09 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://clear.in",
+     "kind": "official_site",
+     "title": "Clear website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/cleartax",
+     "kind": "directory",
+     "title": "YC Summer 2014 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/stripe-sequoia-backed-clear-lays-off-around-190-employees",
+     "kind": "press",
+     "title": "Acquisition round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2022-09-16"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Fintech SaaS platform for invoices, taxes, wealth management & credit.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "archit-gupta-clear",
+     "name": "Archit Gupta",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "srivatsan-chari-clear",
+     "name": "Srivatsan Chari",
+     "role": "Founder/Head of Product",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "ankit-solanki-clear",
+     "name": "Ankit Solanki",
+     "role": "Founder/CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "clickpe",
+   "name": "ClickPe",
+   "website": "https://clickpe.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · YC Winter 2023",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://clickpe.ai",
+     "kind": "official_site",
+     "title": "ClickPe website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/clickpe",
+     "kind": "directory",
+     "title": "YC Winter 2023 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Finance on a Click",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "shashwat-shrikhande-clickpe",
+     "name": "Shashwat Shrikhande",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Kharagpur",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "ICICI",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "saurabh-gupta-clickpe",
+     "name": "Saurabh Gupta",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "FinBox",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "clinikk",
+   "name": "Clinikk",
+   "website": "https://www.clinikk.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: devtools, fintech · Series A 2023-01 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.clinikk.com",
+     "kind": "official_site",
+     "title": "Clinikk website",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2023/01/exclusive-clinikk-begins-series-a-round-from-existing-backer",
+     "kind": "press",
+     "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2023-01-09"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Developer of a digital healthcare platform designed to make quality medical care accessible and affordable to neo-middle-class Indians. The company's platform…",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series A round, 2023-01",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "suraj-baliga-clinikk",
+     "name": "Suraj Baliga",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "bhavjot-kaur-clinikk",
+     "name": "Bhavjot Kaur",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "investor-relations-clinikk-not-needed-clinikk",
+     "name": "Investor Relations Clinikk Not needed",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "codingal",
+   "name": "Codingal",
+   "website": "https://www.codingal.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · Seed 2021-09 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.codingal.com",
+     "kind": "official_site",
+     "title": "Codingal website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/codingal",
+     "kind": "directory",
+     "title": "YC Winter 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/09/yc-backed-edtech-startup-codingal-raises-seed-round",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-09-01"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Leading online after-school for kids & teens to learn AI & coding",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2021-09",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "vivek-prakash-codingal",
+     "name": "Vivek Prakash",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Roorkee",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "satyam-baranwal-codingal",
+     "name": "Satyam Baranwal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Dhanbad",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "compup",
+   "name": "CompUp",
+   "website": "https://www.compup.io",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: saas · YC Summer 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.compup.io",
+     "kind": "official_site",
+     "title": "CompUp website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/compup",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Building a compensation graph to help companies optimise people spend",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "anurag-dixit-compup",
+     "name": "Anurag Dixit",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "ramesh-konatham-compup",
+     "name": "Ramesh Konatham",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Kanpur",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "anshul-mishra-compup",
+     "name": "Anshul Mishra",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "cone",
+   "name": "Cone",
+   "website": "https://www.getcone.io",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: saas · YC Summer 2022 · Hyderabad",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.getcone.io",
+     "kind": "official_site",
+     "title": "Cone website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/cone",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Work operating system for professional service businesses",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Hyderabad",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "jahangir-mohammed-cone",
+     "name": "Jahangir Mohammed",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Stony Brook University",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "bharath-kumar-reddy-cone",
+     "name": "Bharath Kumar Reddy",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Madras",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Rialtic",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "core",
+   "name": "CORE",
+   "website": "https://getcore.me",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, devtools, saas · YC Summer 2023 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://getcore.me",
+     "kind": "official_site",
+     "title": "CORE website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/heysol",
+     "kind": "directory",
+     "title": "YC Summer 2023 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Your AI butler that understands you really well and proactively acts…",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "manik-aggarwal-core",
+     "name": "Manik Aggarwal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "manoj-koncha-core",
+     "name": "Manoj Koncha",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Velocity",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "coulomb-ai",
+   "name": "Coulomb AI",
+   "website": "https://coulomb.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, devtools, saas · YC Summer 2021 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://coulomb.ai",
+     "kind": "official_site",
+     "title": "Coulomb AI website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/coulomb-ai",
+     "kind": "directory",
+     "title": "YC Summer 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Battery Observability Platform for Electric Vehicles",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "observability",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "khushboo-shrivastava-coulomb-ai",
+     "name": "Khushboo Shrivastava",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "santanu-mondal-coulomb-ai",
+     "name": "Santanu Mondal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "coupl",
+   "name": "Coupl",
+   "website": "https://coupl.money",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Entrepreneur First · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://coupl.money",
+     "kind": "official_site",
+     "title": "Coupl website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/coupl",
+     "kind": "directory",
+     "title": "Entrepreneur First company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Joint banking for millennial couples.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "kushagra-manglik-coupl",
+     "name": "Kushagra Manglik",
+     "role": "CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Kanpur",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "srinivas-sarkar-coupl",
+     "name": "Srinivas Sarkar",
+     "role": "CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "BITS Pilani",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "craze",
+   "name": "Craze",
+   "website": "https://www.craze.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, fintech, saas · YC Summer 2022 · Mumbai",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.craze.ai",
+     "kind": "official_site",
+     "title": "Craze website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/craze",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "The AI video platform where creatives make something people watch",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "generative video",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Mumbai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "kabir-nagral-craze",
+     "name": "Kabir Nagral",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "deepit-patil-craze",
+     "name": "Deepit Patil",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "esports-xo",
+   "name": "Esports XO",
+   "website": "https://esportsxo.gg",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: saas · Seed 2021-12 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://esportsxo.gg",
+     "kind": "official_site",
+     "title": "Esports XO website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://sosv.com/company/esports-xo",
+     "kind": "directory",
+     "title": "Orbit Startups - Chinaccelerator 21 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2021/12/esportsxo-raises-1-1-mn-in-a-seed-round",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-12-27"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "EsportsXO is an online marketplace for gamers, brands & game publishers.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2021-12",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "vikas-goel-esports-xo",
+     "name": "Vikas Goel",
+     "role": "CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "utsav-xo-esports-xo",
+     "name": "Utsav Xo",
+     "role": "Co-Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "rohit-raj-esports-xo",
+     "name": "Rohit Raj",
+     "role": "Co-Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "explorex",
+   "name": "Explorex",
+   "website": "https://explorex.co",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: saas · Seed 2022-10 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://explorex.co",
+     "kind": "official_site",
+     "title": "Explorex website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/explorex",
+     "kind": "directory",
+     "title": "YC Summer 2020 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/yc-backed-explorex-bags-5-mn-funding-to-help-restaurants-digitise-operations",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2022-10-12"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Ecosystem Platform for Restaurants in India",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2022-10",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "mainak-sarkar-explorex",
+     "name": "Mainak Sarkar",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "pritam-khan-explorex",
+     "name": "Pritam Khan",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "fampay",
+   "name": "FamPay",
+   "website": "https://fampay.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Series A 2021-06 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://fampay.in",
+     "kind": "official_site",
+     "title": "FamPay website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/fampay",
+     "kind": "directory",
+     "title": "YC Summer 2019 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2021/06/fampay-raises-38-mn-in-series-a-led-by-elevation-capital",
+     "kind": "press",
+     "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-06-16"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "India’s first neobank for teenagers",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series A round, 2021-06",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sambhav-jain-fampay",
+     "name": "Sambhav Jain",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "kush-taneja-fampay",
+     "name": "Kush Taneja",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "farmtheory",
+   "name": "farmtheory",
+   "website": "https://farmtheory.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: saas · Seed 2024-02 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://farmtheory.in",
+     "kind": "official_site",
+     "title": "farmtheory website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/farmtheory",
+     "kind": "directory",
+     "title": "YC Winter 2020 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2024/02/b2b-agri-food-startup-farmtheory-raises-seed-round-led-by-merak-ventures",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2024-02-27"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "India's first vegetable delivery service to restaurants with a hack",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2024-02",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "arpit-agarwal-farmtheory",
+     "name": "Arpit Agarwal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "sakshi-agarwal-farmtheory",
+     "name": "Sakshi Agarwal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "frekil",
+   "name": "Frekil",
+   "website": "https://www.frekil.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · YC Spring 2025 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.frekil.com",
+     "kind": "official_site",
+     "title": "Frekil website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/frekil",
+     "kind": "directory",
+     "title": "YC Spring 2025 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "RWE Generation in minutes",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "nikhil-tiwari-frekil",
+     "name": "Nikhil Tiwari",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "shivesh-gupta-frekil",
+     "name": "Shivesh Gupta",
+     "role": "Founder/CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Sony Japan",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "frontpage",
+   "name": "FrontPage",
+   "website": "https://front.page",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · YC Summer 2021 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://front.page",
+     "kind": "official_site",
+     "title": "FrontPage website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/frontpage",
+     "kind": "directory",
+     "title": "YC Summer 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Community for 100M Indian Financial Market Traders & Investors",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "avijit-sharma-frontpage",
+     "name": "Avijit Sharma",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "gimbooks",
+   "name": "GimBooks",
+   "website": "https://gimbooks.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · Series E 2021-09 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://gimbooks.com",
+     "kind": "official_site",
+     "title": "GimBooks website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/gimbooks",
+     "kind": "directory",
+     "title": "YC Winter 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/09/funding-alert-sme-focused-fintech-startup-gimbooks-seed-round-y-combinator",
+     "kind": "press",
+     "title": "Series E round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-09-11"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "GimBooks makes Bookkeeping Easy for small business owners",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "late",
+     "detail": "Series E round, 2021-09",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "yash-agrawal-gimbooks",
+     "name": "Yash Agrawal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "gosats",
+   "name": "GoSats",
+   "website": "https://gosats.io",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Series A 2026-04 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://gosats.io",
+     "kind": "official_site",
+     "title": "GoSats website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/gosats",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/snippets/konvoy-leads-5-mn-series-a-round-in-fintech-startup-gosats-11458228",
+     "kind": "press",
+     "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2026-04-06"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "GoSats helps you earn free bitcoin when you shop in India.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series A round, 2026-04",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "mohammed-roshan-gosats",
+     "name": "Mohammed Roshan",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "roshni-aslam-gosats",
+     "name": "Roshni Aslam",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "gromo",
+   "name": "GroMo",
+   "website": "https://www.gromo.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, fintech · Series A 2022-09 · Gurugram",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.gromo.in",
+     "kind": "official_site",
+     "title": "GroMo website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/gromo",
+     "kind": "directory",
+     "title": "YC Winter 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/gromo-11-mn-partner-bfsi-players-expand-reach",
+     "kind": "press",
+     "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2022-09-06"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "App for independent agents to sell financial products in India",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "ai agents",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Gurugram",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series A round, 2022-09",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "ankit-khandelwal-gromo",
+     "name": "Ankit Khandelwal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "darpan-khurana-gromo",
+     "name": "Darpan Khurana",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Snapdeal",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Oracle",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "groww",
+   "name": "Groww",
+   "website": "https://groww.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Series D 2023-01 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://groww.in",
+     "kind": "official_site",
+     "title": "Groww website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/groww",
+     "kind": "directory",
+     "title": "YC Winter 2018 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/wealthtech-unicorn-groww-acquires-minority-stake-in-fintech-startup-digio",
+     "kind": "press",
+     "title": "Series D round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2023-01-12"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Making financial services simple, transparent and delightful.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "late",
+     "detail": "Series D round, 2023-01",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "lalit-keshre-groww",
+     "name": "Lalit Keshre",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "ishan-bansal-groww",
+     "name": "Ishan Bansal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "harsh-jain-groww",
+     "name": "Harsh Jain",
+     "role": "Founder/COO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "neeraj-singh-groww",
+     "name": "Neeraj Singh",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "gullak-money",
+   "name": "Gullak Money",
+   "website": "https://gullak.money",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · YC Summer 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://gullak.money",
+     "kind": "official_site",
+     "title": "Gullak Money website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/gullak-money",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Gullak automates savings & invests these in gold",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "naimisha-rao-gullak-money",
+     "name": "Naimisha Rao",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Twin Health",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "dilip-jain-gullak-money",
+     "name": "Dilip Jain",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "manthan-shah-gullak-money",
+     "name": "Manthan Shah",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "hacker-earth",
+   "name": "Hacker Earth",
+   "website": "https://www.hackerearth.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, devtools, saas · Series B 2020-09 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.hackerearth.com",
+     "kind": "official_site",
+     "title": "Hacker Earth website",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/with-over-4-mn-developers-hackerearth-aims-to-tap-remote-tech-talent-demand",
+     "kind": "press",
+     "title": "Series B round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2020-09-12"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Developer of an artificial intelligence-powered assessment platform intended to help large enterprises evaluate developers based on specific skills. The…",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series B round, 2020-09",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sachin-gupta-hacker-earth",
+     "name": "Sachin Gupta",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "vivek-prakash-hacker-earth",
+     "name": "Vivek Prakash",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "harmoney",
+   "name": "Harmoney",
+   "website": "https://www.harmoney.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · YC Winter 2022",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.harmoney.in",
+     "kind": "official_site",
+     "title": "Harmoney website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/harmoney",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Electronic bond trading platform for institutions in India",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "aditya-mehta-harmoney",
+     "name": "Aditya Mehta",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "amal-dani-harmoney",
+     "name": "Amal Dani",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "omkar-ghaisas-harmoney",
+     "name": "Omkar Ghaisas",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "helloverify",
+   "name": "Helloverify",
+   "website": "https://www.helloverify.ae",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Winter 2018 · Noida",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.helloverify.ae",
+     "kind": "official_site",
+     "title": "Helloverify website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/helloverify",
+     "kind": "directory",
+     "title": "YC Winter 2018 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Helloverify is a background screening platform (Checkr for India).",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Noida",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "karan-mirchandani-helloverify",
+     "name": "Karan Mirchandani",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Tufts University",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "education",
+       "value": "Emory University",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "varun-mirchandani-helloverify",
+     "name": "Varun Mirchandani",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "hiration",
+   "name": "Hiration",
+   "website": "https://www.hiration.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · Not Disclosed 2021-08 · Delhi",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.hiration.com",
+     "kind": "official_site",
+     "title": "Hiration website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/hiration",
+     "kind": "directory",
+     "title": "YC Winter 2020 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/08/funding-hiration-prime-venture-partners-venture-higway-y-combinator",
+     "kind": "press",
+     "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-08-19"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "We help job seekers quickly create resumes that get 2X more interviews",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Delhi",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "anish-raj-sikka-hiration",
+     "name": "Anish Raj Sikka",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "BCG",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "aditya-sharma-hiration",
+     "name": "Aditya Sharma",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "inferedge",
+   "name": "InferEdge",
+   "website": "https://www.inferedge.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, fintech, saas · YC Winter 2022",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.inferedge.com",
+     "kind": "official_site",
+     "title": "InferEdge website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/inferedge",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI solutions for investment firms under a forward deployed model",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "aditya-mehta-inferedge",
+     "name": "Aditya Mehta",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "amal-dani-inferedge",
+     "name": "Amal Dani",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "omkar-ghaisas-inferedge",
+     "name": "Omkar Ghaisas",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "infinity",
+   "name": "Infinity",
+   "website": "https://www.infinityapp.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · YC Winter 2024 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.infinityapp.in",
+     "kind": "official_site",
+     "title": "Infinity website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/infinity",
+     "kind": "directory",
+     "title": "YC Winter 2024 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Business banking for cross-border SMBs & Startups",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sourav-choraria-infinity",
+     "name": "Sourav Choraria",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Paytm Money",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "sidharth-choraria-infinity",
+     "name": "Sidharth Choraria",
+     "role": "Founder/CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "instoried",
+   "name": "Instoried",
+   "website": "https://instoried.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · Series A 2021-12 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://instoried.com",
+     "kind": "official_site",
+     "title": "Instoried website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://sosv.com/company/instoried",
+     "kind": "directory",
+     "title": "Orbit Startups - Chinaccelerator 17 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/exclusive-instoried-in-talks-to-raise-30-mn-in-series-b",
+     "kind": "press",
+     "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-12-02"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI-powered data-driven solution to make content marketing more human",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series A round, 2021-12",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sutanshu-raj-instoried",
+     "name": "Sutanshu Raj",
+     "role": "CTO & Co-Founder at Instoried",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "sharmin-ali-instoried",
+     "name": "Sharmin Ali",
+     "role": "CEO & Founder at Instoried",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "jovian",
+   "name": "Jovian",
+   "website": "https://www.jovian.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, devtools · Not Disclosed 2019-06 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.jovian.com",
+     "kind": "official_site",
+     "title": "Jovian website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/jovian",
+     "kind": "directory",
+     "title": "YC Summer 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2019/06/funding-data-science-startup-jovian",
+     "kind": "press",
+     "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2019-06-20"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Online University for Tech Professionals",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "aakash-n-s-jovian",
+     "name": "Aakash N S",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "siddhant-ujjain-jovian",
+     "name": "Siddhant Ujjain",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "kailash-labs",
+   "name": "Kailash Labs",
+   "website": "https://www.kailashlabs.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Fall 2026 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.kailashlabs.com",
+     "kind": "official_site",
+     "title": "Kailash Labs website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/kailash-labs",
+     "kind": "directory",
+     "title": "YC Fall 2026 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "A factory for small and specialized video reasoning models",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "generative video",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "shubham-sharma-kailash-labs",
+     "name": "shubham sharma",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "kalam-labs",
+   "name": "Kalam Labs",
+   "website": "https://www.kalamlabs.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · Pre-Seed 2021-08 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.kalamlabs.in",
+     "kind": "official_site",
+     "title": "Kalam Labs website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/kalam-labs",
+     "kind": "directory",
+     "title": "YC Summer 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/08/funding-alert-edtech-startup-kalam-labs-raises-pre-seed-y-combinator",
+     "kind": "press",
+     "title": "Pre-Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-08-16"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Autonomous Stratospheric UAVs",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Pre-Seed round, 2021-08",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "ahmad-faraaz-kalam-labs",
+     "name": "Ahmad Faraaz",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "sashakt-tripathi-kalam-labs",
+     "name": "Sashakt Tripathi",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "harshit-awasthi-kalam-labs",
+     "name": "Harshit Awasthi",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "karbon-card",
+   "name": "Karbon Card",
+   "website": "https://www.karboncard.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · Series A 2022-05 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.karboncard.com",
+     "kind": "official_site",
+     "title": "Karbon Card website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/karbon-card",
+     "kind": "directory",
+     "title": "YC Summer 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/karbon-card-raises-inr-55-cr-debt-finance-from-northern-arc-ucic-oxyzo",
+     "kind": "press",
+     "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2022-05-17"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Corporate Card solution for Indian businesses",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series A round, 2022-05",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "pei-fu-hsieh-karbon-card",
+     "name": "Pei-fu Hsieh",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "McKinsey",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "jack-chen-karbon-card",
+     "name": "Jack Chen",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "sunil-kumar-karbon-card",
+     "name": "Sunil Kumar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "amit-jangir-karbon-card",
+     "name": "Amit Jangir",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "bo-li-karbon-card",
+     "name": "Bo Li",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "khatabook",
+   "name": "Khatabook",
+   "website": "https://khatabook.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Series C 2021-08 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://khatabook.com",
+     "kind": "official_site",
+     "title": "Khatabook website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/khatabook",
+     "kind": "directory",
+     "title": "YC Summer 2018 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/khatabook-raises-100-mn-will-buyback-esop-worth-10-mn",
+     "kind": "press",
+     "title": "Series C round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-08-24"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Manage your ledgers and avail Financial Services like Lending on your…",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "late",
+     "detail": "Series C round, 2021-08",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "ravish-naresh-khatabook",
+     "name": "Ravish Naresh",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "kodo",
+   "name": "Kodo",
+   "website": "https://www.kodo.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Seed 2021-05 · Mumbai",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.kodo.com",
+     "kind": "official_site",
+     "title": "Kodo website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/kodo",
+     "kind": "directory",
+     "title": "YC Winter 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/05/funding-fintech-startup-kodo-seed-round-brex-y-combinator-goat-capital",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-05-27"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Corporate card & spend management platform for Indian startups",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Mumbai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2021-05",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "deepti-sanghi-kodo",
+     "name": "Deepti Sanghi",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "gaurav-thapa-kodo",
+     "name": "Gaurav Thapa",
+     "role": "Co-Founder, CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "kosh",
+   "name": "Kosh",
+   "website": "https://getkosh.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · YC Winter 2020 · Gurugram",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://getkosh.com",
+     "kind": "official_site",
+     "title": "Kosh website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/kosh",
+     "kind": "directory",
+     "title": "YC Winter 2020 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Creating Microfinance 2.0.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Gurugram",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sahil-bansal-kosh",
+     "name": "Sahil Bansal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "aayush-goel-kosh",
+     "name": "Aayush Goel",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Goldman Sachs",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "lab0",
+   "name": "Lab0",
+   "website": "https://lab0.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Spring 2026 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://lab0.ai",
+     "kind": "official_site",
+     "title": "Lab0 website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/lab0",
+     "kind": "directory",
+     "title": "YC Spring 2026 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Agent harness for ERP implementations",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "ai agents",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "onkar-borade-lab0",
+     "name": "Onkar Borade",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "lakshya-gupta-lab0",
+     "name": "Lakshya Gupta",
+     "role": "Founder/CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Emergent",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "sujay-srivastava-lab0",
+     "name": "Sujay Srivastava",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Madras",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "landeed",
+   "name": "Landeed",
+   "website": "https://www.landeed.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, devtools, fintech · Not Disclosed 2025-01 · Hyderabad",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.landeed.com",
+     "kind": "official_site",
+     "title": "Landeed website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/landeed",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/snippets/y-combinator-backed-landeed-raises-5-mn-8645853",
+     "kind": "press",
+     "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2025-01-23"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Landeed is India’s digital infrastructure for property intelligence,…",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Hyderabad",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sanjay-mandava-landeed",
+     "name": "Sanjay Mandava",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Knight Vinke",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "j-richards-landeed",
+     "name": "J Richards",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "zj-lin-landeed",
+     "name": "ZJ Lin",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "loop-health",
+   "name": "Loop Health",
+   "website": "https://www.loophealth.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Series B 2022-04 · Pune",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.loophealth.com",
+     "kind": "official_site",
+     "title": "Loop Health website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/loop-health",
+     "kind": "directory",
+     "title": "YC Winter 2020 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/healthtech-startup-loop-health-secures-25-mn-to-drive-sales-acquire-talent",
+     "kind": "press",
+     "title": "Series B round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2022-04-19"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Modern & comprehensive health insurance plan for employees in India",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Pune",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "Series B round, 2022-04",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "ryan-singh-loop-health",
+     "name": "Ryan Singh",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Watson University",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "mayank-kale-loop-health",
+     "name": "Mayank Kale",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "maya-labs",
+   "name": "Maya Labs",
+   "website": "https://mayalabs.io",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · Acquisition 2019-01 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://mayalabs.io",
+     "kind": "official_site",
+     "title": "Maya Labs website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/maya-labs",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/sheroes-acquires-women-health-app-maya-for-an-undisclosed-amount",
+     "kind": "press",
+     "title": "Acquisition round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2019-01-22"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Building self-programming machines",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sibesh-kar-maya-labs",
+     "name": "Sibesh Kar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "shubham-mishra-maya-labs",
+     "name": "Shubham Mishra",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "meesho",
+   "name": "Meesho",
+   "website": "https://www.meesho.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: saas · Not Disclosed 2024-05 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.meesho.com",
+     "kind": "official_site",
+     "title": "Meesho website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/meesho",
+     "kind": "directory",
+     "title": "YC Summer 2016 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://techcrunch.com/2024/05/10/meesho-an-indian-social-commerce-with-150m-transacting-users-secures-275m-in-new-funding",
+     "kind": "press",
+     "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2024-05-10"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Democratizing internet commerce for everyone in India",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "vidit-aatrey-meesho",
+     "name": "Vidit Aatrey",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "sanjeev-barnwal-meesho",
+     "name": "Sanjeev Barnwal",
+     "role": "Founder/CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "mudrex",
+   "name": "Mudrex",
+   "website": "https://mudrex.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Pre-Series A 2022-02 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://mudrex.com",
+     "kind": "official_site",
+     "title": "Mudrex website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/mudrex",
+     "kind": "directory",
+     "title": "YC Winter 2019 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2022/02/mudrex-raises-6-5-mn-in-pre-series-a-round",
+     "kind": "press",
+     "title": "Pre-Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2022-02-08"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "India's largest crypto investing paltform",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Pre-Series A round, 2022-02",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "edul-patel-mudrex",
+     "name": "Edul Patel",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "mysivi",
+   "name": "MySivi",
+   "website": "https://www.mysivi.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · YC Winter 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.mysivi.ai",
+     "kind": "official_site",
+     "title": "MySivi website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/mysivi",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "MySivi - AI English Speaking Practice App",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "akshay-sanghai-mysivi",
+     "name": "Akshay Sanghai",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "shivam-gupta-mysivi",
+     "name": "Shivam Gupta",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Kharagpur",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "education",
+       "value": "Delhi University",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "anoop-jaiswal-mysivi",
+     "name": "Anoop Jaiswal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "neodocs",
+   "name": "Neodocs",
+   "website": "https://www.neodocs.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · Seed 2024-02 · Mumbai",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.neodocs.in",
+     "kind": "official_site",
+     "title": "Neodocs website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/neodocs",
+     "kind": "directory",
+     "title": "YC Summer 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2024/02/omidyar-leads-2-mn-seed-round-in-neodocs",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2024-02-08"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Instant lab tests on your smartphone",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Mumbai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2024-02",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "nikunj-malpani-neodocs",
+     "name": "Nikunj Malpani",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "pratik-lodha-neodocs",
+     "name": "Pratik Lodha",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "anurag-meena-neodocs",
+     "name": "Anurag Meena",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "okcredit",
+   "name": "OkCredit",
+   "website": "https://www.okcredit.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Not Disclosed 2020-06 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.okcredit.in",
+     "kind": "official_site",
+     "title": "OkCredit website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/okcredit",
+     "kind": "directory",
+     "title": "YC Summer 2018 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2020/06/okcredit-receives-rs-80-cr-parent-entity",
+     "kind": "press",
+     "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2020-06-10"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Simple and secure bookkeeping for Indian businesses.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "gaurav-kumar-okcredit",
+     "name": "Gaurav Kumar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "harsh-pokharna-okcredit",
+     "name": "Harsh Pokharna",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "aditya-prasad-okcredit",
+     "name": "Aditya Prasad",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "onefin",
+   "name": "OneFin",
+   "website": "https://www.onefin.in",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: devtools, fintech, saas · YC Winter 2017 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.onefin.in",
+     "kind": "official_site",
+     "title": "OneFin website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/onefin",
+     "kind": "directory",
+     "title": "YC Winter 2017 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Shopify for Financial Services",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "apis",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "pratish-gandhi-onefin",
+     "name": "Pratish Gandhi",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "harshit-vaishnav-onefin",
+     "name": "Harshit Vaishnav",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "optifye-ai",
+   "name": "Optifye.ai",
+   "website": "https://www.optifye.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · YC Winter 2025 · Delhi",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.optifye.ai",
+     "kind": "official_site",
+     "title": "Optifye.ai website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/optifye-ai",
+     "kind": "directory",
+     "title": "YC Winter 2025 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI cameras for workforce monitoring",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "observability",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Delhi",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "vivaan-baid-optifye-ai",
+     "name": "Vivaan Baid",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "kushal-mohta-optifye-ai",
+     "name": "Kushal Mohta",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Duke University",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "peoplebox-ai",
+   "name": "Peoplebox.ai",
+   "website": "https://www.peoplebox.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Summer 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.peoplebox.ai",
+     "kind": "official_site",
+     "title": "Peoplebox.ai website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/peoplebox",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI talent platform to hire, manage, and grow your people",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "abhinav-chugh-peoplebox-ai",
+     "name": "Abhinav Chugh",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "alagu-m-peoplebox-ai",
+     "name": "Alagu M",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "NIT Trichy",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Practo",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "primevault",
+   "name": "PrimeVault",
+   "website": "https://www.primevault.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: devtools, fintech · YC Summer 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.primevault.com",
+     "kind": "official_site",
+     "title": "PrimeVault website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/primevault",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Infrastructure powering stablecoin and digital finance",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "prashant-upadhyay-primevault",
+     "name": "Prashant Upadhyay",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "vivek-kumar-primevault",
+     "name": "Vivek Kumar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Rippling",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ramain",
+   "name": "RamAIn",
+   "website": "https://ramain.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · YC Winter 2026 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://ramain.ai",
+     "kind": "official_site",
+     "title": "RamAIn website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/ramain",
+     "kind": "directory",
+     "title": "YC Winter 2026 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "RamAIn - AI Employees with a computer to perform business tasks just…",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "shourya-vir-jain-ramain",
+     "name": "Shourya Vir Jain",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "McKinsey & Company",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "vansh-ramani-ramain",
+     "name": "Vansh Ramani",
+     "role": "Founder/CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "razorpay",
+   "name": "Razorpay",
+   "website": "https://razorpay.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Series F 2021-12 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://razorpay.com",
+     "kind": "official_site",
+     "title": "Razorpay website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/razorpay",
+     "kind": "directory",
+     "title": "YC Winter 2015 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://inc42.com/buzz/razorpay-raises-375-mn-at-7-5-bn-valuation-plans-expansion-through-acquisitions",
+     "kind": "press",
+     "title": "Series F round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-12-20"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "India's only full-stack financial solutions company for businesses.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "harshil-mathur-razorpay",
+     "name": "Harshil Mathur",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "shashank-kumar-razorpay",
+     "name": "Shashank Kumar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "rdash",
+   "name": "RDash",
+   "website": "https://www.rdash.io",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, devtools, saas · YC Winter 2022 · Gurugram",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.rdash.io",
+     "kind": "official_site",
+     "title": "RDash website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/rdash",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI Powered Construction Management Software",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Gurugram",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "amit-bansal-rdash",
+     "name": "Amit Bansal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "WSP",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "puneet-bansal-rdash",
+     "name": "Puneet Bansal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "WSP",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "amit-mishra-rdash",
+     "name": "Amit Mishra",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Roorkee",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "recordbook",
+   "name": "RecordBook",
+   "website": "https://play.google.com/store/apps/details",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · YC Winter 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://play.google.com/store/apps/details",
+     "kind": "official_site",
+     "title": "RecordBook website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/recordbook",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Airtable for 400 Million SMBs Globally",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "abhishek-choudhary-recordbook",
+     "name": "Abhishek Choudhary",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Kanpur",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "rehook-ai",
+   "name": "Rehook.ai",
+   "website": "https://rehook.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: saas · YC Winter 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://rehook.ai",
+     "kind": "official_site",
+     "title": "Rehook.ai website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/rehook-ai",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Run, Track and manage any and all user incentive campaigns.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "akhil-suhag-rehook-ai",
+     "name": "Akhil Suhag",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Indian School of Business",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "mukul-anand-rehook-ai",
+     "name": "Mukul Anand",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Roorkee",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "tushar-dhara-rehook-ai",
+     "name": "Tushar Dhara",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "akshay-suhag-rehook-ai",
+     "name": "Akshay Suhag",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "retape",
+   "name": "Retape",
+   "website": "https://www.retape.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Winter 2023 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.retape.ai",
+     "kind": "official_site",
+     "title": "Retape website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/retape",
+     "kind": "directory",
+     "title": "YC Winter 2023 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI Operating System for Debt Settlement",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sahil-singla-retape",
+     "name": "Sahil Singla",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "BITS Pilani",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "ankit-goyal-retape",
+     "name": "Ankit Goyal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Bombay",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "shubham-rana-retape",
+     "name": "Shubham Rana",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IISc Bangalore",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "salt",
+   "name": "SALT",
+   "website": "https://salt.pe",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · Pre-Seed 2023-09 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://salt.pe",
+     "kind": "official_site",
+     "title": "SALT website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/salt",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2023/09/startup-news-and-updates-daily-roundup-september-13-2023",
+     "kind": "press",
+     "title": "Pre-Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2023-09-13"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "B2B Cross-Border Payment & Compliance Platform",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Pre-Seed round, 2023-09",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "ankit-parasher-salt",
+     "name": "Ankit Parasher",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Kharagpur",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "udita-pal-salt",
+     "name": "Udita Pal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "savein",
+   "name": "SaveIN",
+   "website": "https://www.savein.money",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Not Disclosed 2025-04 · Delhi",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.savein.money",
+     "kind": "official_site",
+     "title": "SaveIN website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/savein",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/snippets/healthcare-focused-fintech-startup-savein-raises-rs-37-cr-8992782",
+     "kind": "press",
+     "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2025-04-23"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Making private healthcare in India accessible and affordable",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Delhi",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "jitin-bhasin-savein",
+     "name": "Jitin Bhasin",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Indian Institute of Foreign Trade",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "employer",
+       "value": "Bankbazaar",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "gaurav-luthra-savein",
+     "name": "Gaurav Luthra",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "shortloop",
+   "name": "ShortLoop",
+   "website": "https://shortloop.dev",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, devtools, saas · YC Winter 2023 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://shortloop.dev",
+     "kind": "official_site",
+     "title": "ShortLoop website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/shortloop",
+     "kind": "directory",
+     "title": "YC Winter 2023 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Phone AI that Captures Every Dealership Revenue Opportunity",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "devtools",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "vishnu-vinjam-shortloop",
+     "name": "Vishnu Vinjam",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "Cultfit",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "sumit-mulchandani-shortloop",
+     "name": "Sumit Mulchandani",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "VIT Vellore",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "deepak-thakur-shortloop",
+     "name": "Deepak Thakur",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "sigmamind-ai",
+   "name": "SigmaMind AI",
+   "website": "https://sigmamind.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Summer 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://sigmamind.ai",
+     "kind": "official_site",
+     "title": "SigmaMind AI website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/sigmamind-ai",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI agent platform for Call Centers",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "ai agents",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "ashish-agarwal-sigmamind-ai",
+     "name": "Ashish Agarwal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "pratik-mundra-sigmamind-ai",
+     "name": "Pratik Mundra",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "slidely-ai",
+   "name": "Slidely AI",
+   "website": "https://slidely.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Summer 2022 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://slidely.ai",
+     "kind": "official_site",
+     "title": "Slidely AI website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/slidely-ai",
+     "kind": "directory",
+     "title": "YC Summer 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI for professional PowerPoint presentations, available in PowerPoint",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "apoorve-singhal-slidely-ai",
+     "name": "Apoorve Singhal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Stanford University",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "education",
+       "value": "Brown University",
+       "sources": [
+        "directory"
+       ]
+      },
+      {
+       "kind": "education",
+       "value": "IIT Kharagpur",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "nikhil-shah-slidely-ai",
+     "name": "Nikhil Shah",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "solari-ai",
+   "name": "Solari AI",
+   "website": "https://www.usesolari.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · YC Winter 2024 · Mumbai",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.usesolari.ai",
+     "kind": "official_site",
+     "title": "Solari AI website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/solari-ai",
+     "kind": "directory",
+     "title": "YC Winter 2024 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Gives non-technical team members agents that work right out of the box",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "ai agents",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "low-code",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Mumbai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "sahil-sinha-solari-ai",
+     "name": "Sahil Sinha",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Claremont McKenna College",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "spark-studio",
+   "name": "Spark Studio",
+   "website": "https://sparkstudio.co",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · Seed 2021-08 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://sparkstudio.co",
+     "kind": "official_site",
+     "title": "Spark Studio website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/spark-studio",
+     "kind": "directory",
+     "title": "YC Summer 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/08/funding-alert-y-combinator-backs-extracurricular-learning-startup-spark-studio",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-08-30"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "The most magical personal Voice-Led AI English Learning Buddy for Kids",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2021-08",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "anushree-goenka-spark-studio",
+     "name": "Anushree Goenka",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "namita-goel-spark-studio",
+     "name": "Namita Goel",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "kaustubh-khade-spark-studio",
+     "name": "Kaustubh Khade",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "jyothika-sahajanandan-spark-studio",
+     "name": "Jyothika Sahajanandan",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IISc Bangalore",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "stack-finance",
+   "name": "Stack Finance",
+   "website": "https://stackfinance.co",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Seed 2020-08 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://stackfinance.co",
+     "kind": "official_site",
+     "title": "Stack Finance website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://sosv.com/company/stack-finance",
+     "kind": "directory",
+     "title": "Orbit Startups - MOX 10 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2020/08/funding-fintech-startup-stack-finance-seed-capital-sosv-angellist",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2020-08-18"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "India's first smart app to track and manage your money",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2020-08",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "tushar-vyas-stack-finance",
+     "name": "Tushar Vyas",
+     "role": "Director",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "smriti-tomar-stack-finance",
+     "name": "Smriti Tomar",
+     "role": "CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "stellapps",
+   "name": "Stellapps",
+   "website": "https://www.stellapps.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · Series C 2024-10 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.stellapps.com",
+     "kind": "official_site",
+     "title": "Stellapps website",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2024/10/dairy-tech-firm-stellapps-raises-26-mn-to-accelerate-moomark-business",
+     "kind": "press",
+     "title": "Series C round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2024-10-21"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Operator of a dairy technology company intended to improve productivity, and quality and ensure end-to-end traceability across the dairy supply chain. The…",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "home"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "late",
+     "detail": "Series C round, 2024-10",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "ranjith-mukundan-stellapps",
+     "name": "Ranjith Mukundan",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "yawar-usmani-stellapps",
+     "name": "Yawar Usmani",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "praveen-nale-stellapps",
+     "name": "Praveen Nale",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "ravishankar-shiroor-stellapps",
+     "name": "Ravishankar Shiroor",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "venkatesh-seshasayee-stellapps",
+     "name": "Venkatesh Seshasayee",
+     "role": "Founder",
+     "sources": [
+      "home"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "streak",
+   "name": "Streak",
+   "website": "https://www.streakcard.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Pre-Series A 2021-07 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.streakcard.com",
+     "kind": "official_site",
+     "title": "Streak website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/streak-2",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/07/funding-alert-neo-bank-children-streak-seed-round-inflection-point-ventures",
+     "kind": "press",
+     "title": "Pre-Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-07-28"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "A neo-banking platform for children in India",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Pre-Series A round, 2021-07",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "mitul-mehta-streak",
+     "name": "Mitul Mehta",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "shiv-bidani-streak",
+     "name": "Shiv Bidani",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "superkalam",
+   "name": "SuperKalam",
+   "website": "https://superkalam.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · Seed 2024-05 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://superkalam.com",
+     "kind": "official_site",
+     "title": "SuperKalam website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/superkalam",
+     "kind": "directory",
+     "title": "YC Winter 2023 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2024/05/superkalam-raises-2-mn-in-seed-round-led-by-y-combinator-others",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2024-05-22"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI-Powered Super Mentor for Test Prep",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2024-05",
+     "sources": [
+      "round"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "vimal-singh-rathore-superkalam",
+     "name": "Vimal Singh Rathore",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "aseem-gupta-superkalam",
+     "name": "Aseem Gupta",
+     "role": "Founder/CTO",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "tradex",
+   "name": "TradeX",
+   "website": "https://tradexapp.co",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech · Seed 2022-01 · Gurugram",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://tradexapp.co",
+     "kind": "official_site",
+     "title": "TradeX website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/tradex",
+     "kind": "directory",
+     "title": "YC Winter 2022 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/2022/01/tradex-bags-1-mn-in-seed-round",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2022-01-11"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Exchange to trade on outcome of events.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Gurugram",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2022-01",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "divij-goyal-tradex",
+     "name": "Divij Goyal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "indrajeet-roy-tradex",
+     "name": "Indrajeet Roy",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "IIT Delhi",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "ankit-shrivastava-tradex",
+     "name": "Ankit Shrivastava",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "employer",
+       "value": "PwC",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "vahan",
+   "name": "Vahan",
+   "website": "https://vahan.ai",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · Unknown 2025-07 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://vahan.ai",
+     "kind": "official_site",
+     "title": "Vahan website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/vahan",
+     "kind": "directory",
+     "title": "YC Summer 2019 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://entrackr.com/snippets/vahanai-secures-strategic-investment-from-temaseks-lemmatree-acquires-learn-9605746",
+     "kind": "press",
+     "title": "Unknown round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2025-07-30"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "AI recruiter for India's massive blue-collar workforce",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "growth",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "hiring",
+     "value": "listed as hiring in its accelerator directory",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "madhav-krishna-vahan",
+     "name": "Madhav Krishna",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "volopay",
+   "name": "Volopay",
+   "website": "https://www.volopay.com",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: fintech, saas · Seed 2021-01 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.volopay.com",
+     "kind": "official_site",
+     "title": "Volopay website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/volopay",
+     "kind": "directory",
+     "title": "YC Summer 2020 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/01/funding-alert-volopay-seed-funding-tinder-founder",
+     "kind": "press",
+     "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-01-19"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Brex for South East Asia - Corporate cards & automated payments.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "fintech",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "payments",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Seed round, 2021-01",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "rajith-shaji-volopay",
+     "name": "Rajith Shaji",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "rajesh-raikwar-volopay",
+     "name": "Rajesh Raikwar",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
+  },
+  {
+   "slug": "waybill",
+   "name": "Waybill",
+   "website": "https://www.waybill.to",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai · YC Summer 2026 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.waybill.to",
+     "kind": "official_site",
+     "title": "Waybill website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/waybill",
+     "kind": "directory",
+     "title": "YC Summer 2026 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Agentic procurement & inventory for deep tech teams.",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "accelerator directory stage",
+     "sources": [
+      "directory"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "rishi-laddha-waybill",
+     "name": "Rishi Laddha",
+     "role": "Founder/CEO",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Plaksha University",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    },
+    {
+     "slug": "tushar-goyal-waybill",
+     "name": "Tushar Goyal",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": [
+      {
+       "kind": "education",
+       "value": "Plaksha University",
+       "sources": [
+        "directory"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "zoko",
+   "name": "ZOKO",
+   "website": "https://www.zoko.io",
+   "tier": "imported",
+   "why_selected": "Auto-imported from open datasets: ai, saas · Pre-Series A 2021-03 · Bengaluru",
+   "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+   "sources": {
+    "home": {
+     "url": "https://www.zoko.io",
+     "kind": "official_site",
+     "title": "ZOKO website",
+     "retrieved_at": "2026-12-05"
+    },
+    "directory": {
+     "url": "https://www.ycombinator.com/companies/zoko",
+     "kind": "directory",
+     "title": "YC Winter 2021 company page (via dataset snapshot)",
+     "retrieved_at": "2026-12-05"
+    },
+    "round": {
+     "url": "https://yourstory.com/2021/03/funding-tech-platform-zoko-raises-seed-round-y-combinator",
+     "kind": "press",
+     "title": "Pre-Series A round (via Arthaive, CC BY-SA 4.0)",
+     "retrieved_at": "2026-12-05",
+     "published_at": "2021-03-31"
+    }
+   },
+   "facts": [
+    {
+     "kind": "product",
+     "value": "Better Business on WhatsApp",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "ai",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "sector",
+     "value": "saas",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "domain",
+     "value": "llm",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "city",
+     "value": "Bengaluru",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "stage",
+     "value": "early",
+     "detail": "Pre-Series A round, 2021-03",
+     "sources": [
+      "round"
+     ]
+    }
+   ],
+   "people": [
+    {
+     "slug": "arjun-paul-zoko",
+     "name": "Arjun Paul",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    },
+    {
+     "slug": "aromal-sivadasan-zoko",
+     "name": "Aromal Sivadasan",
+     "role": "Founder",
+     "sources": [
+      "directory"
+     ],
+     "facts": []
+    }
+   ]
   }
  ]
 }

@@ -1,0 +1,79 @@
+{
+ "slug": "bimaplan",
+ "name": "Bimaplan",
+ "website": "https://www.bimaplan.co",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Pre-Series A 2021-06 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.bimaplan.co",
+   "kind": "official_site",
+   "title": "Bimaplan website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/bimaplan",
+   "kind": "directory",
+   "title": "YC Winter 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/2021/06/bimaplan-raises-2-5-mn-in-pre-series-a",
+   "kind": "press",
+   "title": "Pre-Series A round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-06-22"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Affordable insurance for the next billion Indians",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Pre-Series A round, 2021-06",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "vikul-goyal-bimaplan",
+   "name": "Vikul Goyal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Guwahati",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

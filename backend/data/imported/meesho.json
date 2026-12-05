@@ -1,0 +1,80 @@
+{
+ "slug": "meesho",
+ "name": "Meesho",
+ "website": "https://www.meesho.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: saas · Not Disclosed 2024-05 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.meesho.com",
+   "kind": "official_site",
+   "title": "Meesho website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/meesho",
+   "kind": "directory",
+   "title": "YC Summer 2016 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://techcrunch.com/2024/05/10/meesho-an-indian-social-commerce-with-150m-transacting-users-secures-275m-in-new-funding",
+   "kind": "press",
+   "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2024-05-10"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Democratizing internet commerce for everyone in India",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "vidit-aatrey-meesho",
+   "name": "Vidit Aatrey",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "sanjeev-barnwal-meesho",
+   "name": "Sanjeev Barnwal",
+   "role": "Founder/CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

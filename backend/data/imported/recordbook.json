@@ -1,0 +1,79 @@
+{
+ "slug": "recordbook",
+ "name": "RecordBook",
+ "website": "https://play.google.com/store/apps/details",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech, saas · YC Winter 2022 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://play.google.com/store/apps/details",
+   "kind": "official_site",
+   "title": "RecordBook website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/recordbook",
+   "kind": "directory",
+   "title": "YC Winter 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Airtable for 400 Million SMBs Globally",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "abhishek-choudhary-recordbook",
+   "name": "Abhishek Choudhary",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Kanpur",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

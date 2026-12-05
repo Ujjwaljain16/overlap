@@ -1,0 +1,107 @@
+{
+ "slug": "rehook-ai",
+ "name": "Rehook.ai",
+ "website": "https://rehook.ai",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: saas · YC Winter 2022 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://rehook.ai",
+   "kind": "official_site",
+   "title": "Rehook.ai website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/rehook-ai",
+   "kind": "directory",
+   "title": "YC Winter 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Run, Track and manage any and all user incentive campaigns.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "akhil-suhag-rehook-ai",
+   "name": "Akhil Suhag",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "Indian School of Business",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "mukul-anand-rehook-ai",
+   "name": "Mukul Anand",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Roorkee",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "tushar-dhara-rehook-ai",
+   "name": "Tushar Dhara",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "akshay-suhag-rehook-ai",
+   "name": "Akshay Suhag",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

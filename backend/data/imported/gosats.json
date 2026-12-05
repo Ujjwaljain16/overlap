@@ -1,0 +1,87 @@
+{
+ "slug": "gosats",
+ "name": "GoSats",
+ "website": "https://gosats.io",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Series A 2026-04 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://gosats.io",
+   "kind": "official_site",
+   "title": "GoSats website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/gosats",
+   "kind": "directory",
+   "title": "YC Winter 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/snippets/konvoy-leads-5-mn-series-a-round-in-fintech-startup-gosats-11458228",
+   "kind": "press",
+   "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2026-04-06"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "GoSats helps you earn free bitcoin when you shop in India.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "Series A round, 2026-04",
+   "sources": [
+    "round"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "mohammed-roshan-gosats",
+   "name": "Mohammed Roshan",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "roshni-aslam-gosats",
+   "name": "Roshni Aslam",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

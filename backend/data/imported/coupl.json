@@ -1,0 +1,89 @@
+{
+ "slug": "coupl",
+ "name": "Coupl",
+ "website": "https://coupl.money",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Entrepreneur First · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://coupl.money",
+   "kind": "official_site",
+   "title": "Coupl website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/coupl",
+   "kind": "directory",
+   "title": "Entrepreneur First company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Joint banking for millennial couples.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "kushagra-manglik-coupl",
+   "name": "Kushagra Manglik",
+   "role": "CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Kanpur",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "srinivas-sarkar-coupl",
+   "name": "Srinivas Sarkar",
+   "role": "CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "BITS Pilani",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

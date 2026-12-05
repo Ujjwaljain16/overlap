@@ -1,0 +1,85 @@
+{
+ "slug": "vahan",
+ "name": "Vahan",
+ "website": "https://vahan.ai",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai, saas · Unknown 2025-07 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://vahan.ai",
+   "kind": "official_site",
+   "title": "Vahan website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/vahan",
+   "kind": "directory",
+   "title": "YC Summer 2019 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/snippets/vahanai-secures-strategic-investment-from-temaseks-lemmatree-acquires-learn-9605746",
+   "kind": "press",
+   "title": "Unknown round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2025-07-30"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "AI recruiter for India's massive blue-collar workforce",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "madhav-krishna-vahan",
+   "name": "Madhav Krishna",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

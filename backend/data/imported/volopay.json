@@ -1,0 +1,94 @@
+{
+ "slug": "volopay",
+ "name": "Volopay",
+ "website": "https://www.volopay.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech, saas · Seed 2021-01 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.volopay.com",
+   "kind": "official_site",
+   "title": "Volopay website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/volopay",
+   "kind": "directory",
+   "title": "YC Summer 2020 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2021/01/funding-alert-volopay-seed-funding-tinder-founder",
+   "kind": "press",
+   "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-01-19"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Brex for South East Asia - Corporate cards & automated payments.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "payments",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Seed round, 2021-01",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "rajith-shaji-volopay",
+   "name": "Rajith Shaji",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "rajesh-raikwar-volopay",
+   "name": "Rajesh Raikwar",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

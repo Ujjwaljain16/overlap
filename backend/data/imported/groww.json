@@ -1,0 +1,98 @@
+{
+ "slug": "groww",
+ "name": "Groww",
+ "website": "https://groww.in",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Series D 2023-01 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://groww.in",
+   "kind": "official_site",
+   "title": "Groww website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/groww",
+   "kind": "directory",
+   "title": "YC Winter 2018 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/wealthtech-unicorn-groww-acquires-minority-stake-in-fintech-startup-digio",
+   "kind": "press",
+   "title": "Series D round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2023-01-12"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Making financial services simple, transparent and delightful.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "late",
+   "detail": "Series D round, 2023-01",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "lalit-keshre-groww",
+   "name": "Lalit Keshre",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "ishan-bansal-groww",
+   "name": "Ishan Bansal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "harsh-jain-groww",
+   "name": "Harsh Jain",
+   "role": "Founder/COO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "neeraj-singh-groww",
+   "name": "Neeraj Singh",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

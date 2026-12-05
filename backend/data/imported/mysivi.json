@@ -1,0 +1,97 @@
+{
+ "slug": "mysivi",
+ "name": "MySivi",
+ "website": "https://www.mysivi.ai",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · YC Winter 2022 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.mysivi.ai",
+   "kind": "official_site",
+   "title": "MySivi website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/mysivi",
+   "kind": "directory",
+   "title": "YC Winter 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "MySivi - AI English Speaking Practice App",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "akshay-sanghai-mysivi",
+   "name": "Akshay Sanghai",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "shivam-gupta-mysivi",
+   "name": "Shivam Gupta",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Kharagpur",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "education",
+     "value": "Delhi University",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "anoop-jaiswal-mysivi",
+   "name": "Anoop Jaiswal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

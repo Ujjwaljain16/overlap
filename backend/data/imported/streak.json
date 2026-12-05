@@ -1,0 +1,80 @@
+{
+ "slug": "streak",
+ "name": "Streak",
+ "website": "https://www.streakcard.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Pre-Series A 2021-07 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.streakcard.com",
+   "kind": "official_site",
+   "title": "Streak website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/streak-2",
+   "kind": "directory",
+   "title": "YC Winter 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2021/07/funding-alert-neo-bank-children-streak-seed-round-inflection-point-ventures",
+   "kind": "press",
+   "title": "Pre-Series A round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-07-28"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "A neo-banking platform for children in India",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Pre-Series A round, 2021-07",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "mitul-mehta-streak",
+   "name": "Mitul Mehta",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "shiv-bidani-streak",
+   "name": "Shiv Bidani",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

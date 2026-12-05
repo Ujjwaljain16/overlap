@@ -1,0 +1,96 @@
+{
+ "slug": "clear",
+ "name": "Clear",
+ "website": "https://clear.in",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech, saas · Acquisition 2022-09 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://clear.in",
+   "kind": "official_site",
+   "title": "Clear website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/cleartax",
+   "kind": "directory",
+   "title": "YC Summer 2014 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/stripe-sequoia-backed-clear-lays-off-around-190-employees",
+   "kind": "press",
+   "title": "Acquisition round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2022-09-16"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Fintech SaaS platform for invoices, taxes, wealth management & credit.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "archit-gupta-clear",
+   "name": "Archit Gupta",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "srivatsan-chari-clear",
+   "name": "Srivatsan Chari",
+   "role": "Founder/Head of Product",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "ankit-solanki-clear",
+   "name": "Ankit Solanki",
+   "role": "Founder/CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

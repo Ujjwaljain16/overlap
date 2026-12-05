@@ -1,0 +1,95 @@
+{
+ "slug": "optifye-ai",
+ "name": "Optifye.ai",
+ "website": "https://www.optifye.ai",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · YC Winter 2025 · Delhi",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.optifye.ai",
+   "kind": "official_site",
+   "title": "Optifye.ai website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/optifye-ai",
+   "kind": "directory",
+   "title": "YC Winter 2025 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "AI cameras for workforce monitoring",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "observability",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Delhi",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "vivaan-baid-optifye-ai",
+   "name": "Vivaan Baid",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "kushal-mohta-optifye-ai",
+   "name": "Kushal Mohta",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "Duke University",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

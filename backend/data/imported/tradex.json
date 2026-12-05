@@ -1,0 +1,105 @@
+{
+ "slug": "tradex",
+ "name": "TradeX",
+ "website": "https://tradexapp.co",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Seed 2022-01 · Gurugram",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://tradexapp.co",
+   "kind": "official_site",
+   "title": "TradeX website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/tradex",
+   "kind": "directory",
+   "title": "YC Winter 2022 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/2022/01/tradex-bags-1-mn-in-seed-round",
+   "kind": "press",
+   "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2022-01-11"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Exchange to trade on outcome of events.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Gurugram",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Seed round, 2022-01",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "divij-goyal-tradex",
+   "name": "Divij Goyal",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "indrajeet-roy-tradex",
+   "name": "Indrajeet Roy",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Delhi",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "ankit-shrivastava-tradex",
+   "name": "Ankit Shrivastava",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "employer",
+     "value": "PwC",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

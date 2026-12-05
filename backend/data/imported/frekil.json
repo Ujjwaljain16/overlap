@@ -1,0 +1,96 @@
+{
+ "slug": "frekil",
+ "name": "Frekil",
+ "website": "https://www.frekil.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · YC Spring 2025 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.frekil.com",
+   "kind": "official_site",
+   "title": "Frekil website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/frekil",
+   "kind": "directory",
+   "title": "YC Spring 2025 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "RWE Generation in minutes",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "nikhil-tiwari-frekil",
+   "name": "Nikhil Tiwari",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Bombay",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "shivesh-gupta-frekil",
+   "name": "Shivesh Gupta",
+   "role": "Founder/CTO",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Bombay",
+     "sources": [
+      "directory"
+     ]
+    },
+    {
+     "kind": "employer",
+     "value": "Sony Japan",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  }
+ ]
+}

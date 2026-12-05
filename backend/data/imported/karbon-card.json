@@ -1,0 +1,130 @@
+{
+ "slug": "karbon-card",
+ "name": "Karbon Card",
+ "website": "https://www.karboncard.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech, saas · Series A 2022-05 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.karboncard.com",
+   "kind": "official_site",
+   "title": "Karbon Card website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/karbon-card",
+   "kind": "directory",
+   "title": "YC Summer 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/karbon-card-raises-inr-55-cr-debt-finance-from-northern-arc-ucic-oxyzo",
+   "kind": "press",
+   "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2022-05-17"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Corporate Card solution for Indian businesses",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "Series A round, 2022-05",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "pei-fu-hsieh-karbon-card",
+   "name": "Pei-fu Hsieh",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "employer",
+     "value": "McKinsey",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "jack-chen-karbon-card",
+   "name": "Jack Chen",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "sunil-kumar-karbon-card",
+   "name": "Sunil Kumar",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": [
+    {
+     "kind": "education",
+     "value": "IIT Bombay",
+     "sources": [
+      "directory"
+     ]
+    }
+   ]
+  },
+  {
+   "slug": "amit-jangir-karbon-card",
+   "name": "Amit Jangir",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "bo-li-karbon-card",
+   "name": "Bo Li",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

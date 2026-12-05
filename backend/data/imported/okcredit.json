@@ -1,0 +1,96 @@
+{
+ "slug": "okcredit",
+ "name": "OkCredit",
+ "website": "https://www.okcredit.in",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: fintech · Not Disclosed 2020-06 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.okcredit.in",
+   "kind": "official_site",
+   "title": "OkCredit website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/okcredit",
+   "kind": "directory",
+   "title": "YC Summer 2018 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://entrackr.com/2020/06/okcredit-receives-rs-80-cr-parent-entity",
+   "kind": "press",
+   "title": "Not Disclosed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2020-06-10"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Simple and secure bookkeeping for Indian businesses.",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "fintech",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "domain",
+   "value": "payments",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "accelerator directory stage",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "gaurav-kumar-okcredit",
+   "name": "Gaurav Kumar",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "harsh-pokharna-okcredit",
+   "name": "Harsh Pokharna",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "aditya-prasad-okcredit",
+   "name": "Aditya Prasad",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

@@ -50,3 +50,8 @@ def test_role_addresses_are_not_mistaken_for_founders():
     run = CompanyRun("acme", "acme.example", mx="ok",
                      addresses={"founders@acme.example": {"url": "u", "retrieved_at": "d"}})
     assert {r["level"] for r in classify(run, FOUNDERS)} == {"domain_ok"}
+
+
+def test_single_word_names_only_use_the_first_name_pattern():
+    assert match_pattern("prajwal", "Prajwal") == "first"
+    assert match_pattern("p.x", "Prajwal") is None

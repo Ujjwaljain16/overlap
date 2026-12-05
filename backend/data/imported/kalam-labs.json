@@ -1,0 +1,96 @@
+{
+ "slug": "kalam-labs",
+ "name": "Kalam Labs",
+ "website": "https://www.kalamlabs.in",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · Pre-Seed 2021-08 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://www.kalamlabs.in",
+   "kind": "official_site",
+   "title": "Kalam Labs website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/kalam-labs",
+   "kind": "directory",
+   "title": "YC Summer 2021 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://yourstory.com/2021/08/funding-alert-edtech-startup-kalam-labs-raises-pre-seed-y-combinator",
+   "kind": "press",
+   "title": "Pre-Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-08-16"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Autonomous Stratospheric UAVs",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Pre-Seed round, 2021-08",
+   "sources": [
+    "round"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "ahmad-faraaz-kalam-labs",
+   "name": "Ahmad Faraaz",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "sashakt-tripathi-kalam-labs",
+   "name": "Sashakt Tripathi",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "harshit-awasthi-kalam-labs",
+   "name": "Harshit Awasthi",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

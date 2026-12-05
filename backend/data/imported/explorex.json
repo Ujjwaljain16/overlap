@@ -1,0 +1,87 @@
+{
+ "slug": "explorex",
+ "name": "Explorex",
+ "website": "https://explorex.co",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: saas · Seed 2022-10 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://explorex.co",
+   "kind": "official_site",
+   "title": "Explorex website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://www.ycombinator.com/companies/explorex",
+   "kind": "directory",
+   "title": "YC Summer 2020 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/yc-backed-explorex-bags-5-mn-funding-to-help-restaurants-digitise-operations",
+   "kind": "press",
+   "title": "Seed round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2022-10-12"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "Ecosystem Platform for Restaurants in India",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "saas",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "early",
+   "detail": "Seed round, 2022-10",
+   "sources": [
+    "round"
+   ]
+  },
+  {
+   "kind": "hiring",
+   "value": "listed as hiring in its accelerator directory",
+   "sources": [
+    "directory"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "mainak-sarkar-explorex",
+   "name": "Mainak Sarkar",
+   "role": "Founder/CEO",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "pritam-khan-explorex",
+   "name": "Pritam Khan",
+   "role": "Founder",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}

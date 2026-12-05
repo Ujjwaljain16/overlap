@@ -75,9 +75,11 @@ def name_parts(name: str) -> tuple[str, str]:
 def local_for(pattern: str, first: str, last: str) -> str | None:
     if not first or (not last and pattern != "first"):
         return None
-    return {"first": first, "first.last": f"{first}.{last}", "firstlast": f"{first}{last}",
-            "f.last": f"{first[0]}.{last}", "flast": f"{first[0]}{last}", "first_last": f"{first}_{last}",
-            "last": last, "firstl": f"{first}{last[0]}", "last.first": f"{last}.{first}"}[pattern]
+    if pattern == "first":
+        return first
+    return {"first.last": f"{first}.{last}", "firstlast": f"{first}{last}", "f.last": f"{first[0]}.{last}",
+            "flast": f"{first[0]}{last}", "first_last": f"{first}_{last}", "last": last,
+            "firstl": f"{first}{last[0]}", "last.first": f"{last}.{first}"}[pattern]
 
 
 def match_pattern(local: str, name: str) -> str | None:

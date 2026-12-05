@@ -1,0 +1,80 @@
+{
+ "slug": "instoried",
+ "name": "Instoried",
+ "website": "https://instoried.com",
+ "tier": "imported",
+ "why_selected": "Auto-imported from open datasets: ai · Series A 2021-12 · Bengaluru",
+ "discovered_via": "Startup Portfolios API + YC companies dataset + Arthaive",
+ "sources": {
+  "home": {
+   "url": "https://instoried.com",
+   "kind": "official_site",
+   "title": "Instoried website",
+   "retrieved_at": "2026-12-05"
+  },
+  "directory": {
+   "url": "https://sosv.com/company/instoried",
+   "kind": "directory",
+   "title": "Orbit Startups - Chinaccelerator 17 company page (via dataset snapshot)",
+   "retrieved_at": "2026-12-05"
+  },
+  "round": {
+   "url": "https://inc42.com/buzz/exclusive-instoried-in-talks-to-raise-30-mn-in-series-b",
+   "kind": "press",
+   "title": "Series A round (via Arthaive, CC BY-SA 4.0)",
+   "retrieved_at": "2026-12-05",
+   "published_at": "2021-12-02"
+  }
+ },
+ "facts": [
+  {
+   "kind": "product",
+   "value": "AI-powered data-driven solution to make content marketing more human",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "sector",
+   "value": "ai",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "city",
+   "value": "Bengaluru",
+   "sources": [
+    "directory"
+   ]
+  },
+  {
+   "kind": "stage",
+   "value": "growth",
+   "detail": "Series A round, 2021-12",
+   "sources": [
+    "round"
+   ]
+  }
+ ],
+ "people": [
+  {
+   "slug": "sutanshu-raj-instoried",
+   "name": "Sutanshu Raj",
+   "role": "CTO & Co-Founder at Instoried",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  },
+  {
+   "slug": "sharmin-ali-instoried",
+   "name": "Sharmin Ali",
+   "role": "CEO & Founder at Instoried",
+   "sources": [
+    "directory"
+   ],
+   "facts": []
+  }
+ ]
+}
