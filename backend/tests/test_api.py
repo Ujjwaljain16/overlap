@@ -14,7 +14,8 @@ TEST_INBOX = "me@example.com"
 
 
 def make_client(tmp_path, **overrides):
-    base = {"db_path": tmp_path / "t.db", "mail_transport": "capture", "test_inbox": TEST_INBOX}
+    base = {"db_path": tmp_path / "t.db", "mail_transport": "capture", "test_inbox": TEST_INBOX,
+            "llm_provider": "none"}
     settings = dataclasses.replace(load_settings(), **{**base, **overrides})
     return TestClient(create_app(settings))
 
