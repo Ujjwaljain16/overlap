@@ -127,15 +127,16 @@ def test_instructions_inside_facts_never_reach_the_model():
 # ---------- generation with a fake provider ----------
 
 def make_llm(tmp_path, replies, **overrides):
-    """replies: list of (status, json-able content); each request pops the next one."""
+    """replies: list of (status, json-able content[, headers]); each request pops the next one.
+    For an error status the content is the error object (None means a generic one)."""
     queue = list(replies)
     seen = []
 
     def handler(request):
         seen.append(json.loads(request.content))
-        status, content = queue.pop(0)
+        status, content, *headers = queue.pop(0)
         if status != 200:
-            return httpx.Response(status, json={"error": "nope"})
+            return httpx.Response(status, json={"error": content or "nope"}, headers=(headers or [{}])[0])
         return httpx.Response(200, json={"model": "fake", "usage": {"total_tokens": 900},
                                          "choices": [{"message": {"content": json.dumps(content)}}]})
 
@@ -175,12 +176,41 @@ def test_falls_back_to_template_after_two_failures(tmp_path):
     assert out["body"].startswith("Hi Asha,")
 
 
-@pytest.mark.parametrize("status", [429, 500])
-def test_provider_errors_fall_back(tmp_path, status):
+@pytest.mark.parametrize(("status", "reason"), [(429, "rate limit"), (500, "HTTP 500")])
+def test_provider_errors_fall_back(tmp_path, status, reason):
     llm, conn, _ = make_llm(tmp_path, [(status, None)])
     out = generate(llm, USER, FOUNDER, ANGLE, PROFILE)
-    assert out["generator"] == "template" and f"HTTP {status}" in out["ai"]["fallback_reason"]
+    assert out["generator"] == "template" and reason in out["ai"]["fallback_reason"]
     assert conn.execute("SELECT outcome FROM ai_calls").fetchone()[0] == f"http_{status}"
+
+
+def test_short_rate_limit_wait_is_retried(tmp_path):
+    llm, conn, seen = make_llm(tmp_path, [(429, None, {"retry-after": "0"}), (200, GOOD)])
+    out = generate(llm, USER, FOUNDER, ANGLE, PROFILE)
+    assert out["generator"] == "ai" and len(seen) == 2
+    assert [r[0] for r in conn.execute("SELECT outcome FROM ai_calls ORDER BY id")] == ["http_429", "ok"]
+
+
+def test_schema_miss_gets_another_attempt(tmp_path):
+    miss = {"message": "Generated JSON does not match the expected schema", "code": "json_validate_failed"}
+    llm, _, seen = make_llm(tmp_path, [(400, miss), (200, GOOD)])
+    out = generate(llm, USER, FOUNDER, ANGLE, PROFILE)
+    assert out["generator"] == "ai" and out["ai"]["attempts"] == 2 and len(seen) == 2
+
+
+def test_provider_account_ids_stay_out_of_the_reason(tmp_path):
+    llm, _, _ = make_llm(tmp_path, [(403, {"message": "blocked for org_01abc on_demand"})])
+    out = generate(llm, USER, FOUNDER, ANGLE, PROFILE)
+    assert "org_01abc" not in out["ai"]["fallback_reason"]
+
+
+def test_inline_fact_ids_are_removed_from_the_text(tmp_path):
+    cited = json.loads(json.dumps(GOOD))
+    for s in cited["sentences"]:
+        s["text"] = s["text"].rstrip(".") + " (" + ", ".join(s["fact_ids"] or ["U1"]) + ")."
+    llm, _, _ = make_llm(tmp_path, [(200, cited)])
+    out = generate(llm, USER, FOUNDER, ANGLE, PROFILE)
+    assert out["generator"] == "ai" and "(U" not in out["body"] and "(C" not in out["body"]
 
 
 def test_daily_limit_falls_back_without_calling(tmp_path):

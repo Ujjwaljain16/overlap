@@ -7,6 +7,7 @@ feeds the daily ceiling and the evaluation numbers.
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 import time
 from dataclasses import dataclass
@@ -17,9 +18,22 @@ import httpx
 from app.config import Settings
 from app.db import now
 
+MAX_RATE_WAIT_S = 20.0
+
+
+def _retry_after(r: httpx.Response) -> float | None:
+    try:
+        return float(r.headers["retry-after"])
+    except (KeyError, ValueError):
+        return None
+
 
 class LLMUnavailable(Exception):
     """No provider configured, quota reached, network/HTTP error or unparseable output."""
+
+
+class LLMBadOutput(LLMUnavailable):
+    """The provider answered, but the output wasn't valid against the schema: worth one more try."""
 
 
 @dataclass
@@ -77,11 +91,29 @@ class LLM:
         latency = 0
         try:
             with httpx.Client(timeout=self.s.llm_timeout_s, transport=self.transport) as client:
-                r = client.post(f"{self.s.llm_base_url.rstrip('/')}/chat/completions", json=body, headers=headers)
+                url = f"{self.s.llm_base_url.rstrip('/')}/chat/completions"
+                r = client.post(url, json=body, headers=headers)
+                wait = _retry_after(r)
+                if r.status_code == 429 and wait is not None and wait <= MAX_RATE_WAIT_S:
+                    # free tiers cap tokens per minute; a short wait is better than a template email
+                    self._record(purpose, "http_429", int((time.perf_counter() - start) * 1000), None)
+                    time.sleep(wait)
+                    r = client.post(url, json=body, headers=headers)
             latency = int((time.perf_counter() - start) * 1000)
             if r.status_code != 200:
                 self._record(purpose, f"http_{r.status_code}", latency, None)
-                raise LLMUnavailable(f"provider returned HTTP {r.status_code}")
+                try:
+                    err = r.json()["error"]
+                    detail, code = str(err.get("message", ""))[:200], err.get("code")
+                except (ValueError, KeyError, TypeError, AttributeError):
+                    detail, code = "", None
+                if code == "json_validate_failed":
+                    # a sampling miss against the strict schema; another try usually succeeds
+                    raise LLMBadOutput("the model's output didn't match the JSON schema")
+                if r.status_code == 429:
+                    raise LLMUnavailable("the AI provider's rate limit was reached")
+                detail = re.sub(r"\borg_\w+", "[org]", detail)
+                raise LLMUnavailable(f"provider returned HTTP {r.status_code}" + (f": {detail}" if detail else ""))
             payload = r.json()
             content = payload["choices"][0]["message"]["content"]
             data = json.loads(content)
@@ -90,7 +122,7 @@ class LLM:
             raise LLMUnavailable(f"provider unreachable: {type(exc).__name__}") from exc
         except (KeyError, IndexError, TypeError, ValueError) as exc:
             self._record(purpose, "bad_output", latency, None)
-            raise LLMUnavailable("provider returned output that isn't the expected JSON") from exc
+            raise LLMBadOutput("provider returned output that isn't the expected JSON") from exc
         tokens = (payload.get("usage") or {}).get("total_tokens")
         self._record(purpose, "ok", latency, tokens)
         return ChatResult(data=data, model=payload.get("model", self.s.llm_model), latency_ms=latency, tokens=tokens)

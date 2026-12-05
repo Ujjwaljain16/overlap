@@ -13,7 +13,7 @@ import json
 import re
 
 from app.compose import compose
-from app.llm import LLM, LLMUnavailable
+from app.llm import LLM, LLMBadOutput, LLMUnavailable
 from app.matching import Founder, User
 
 PROMPT_VERSION = "email-v1"
@@ -60,10 +60,12 @@ Write 4 to 7 sentences, 60 to 110 words in total, in this order of roles:
 - fit: the sender's most relevant project or skill (cite U facts).
 - ask: exactly one final, low-pressure ask for a short call or a pointer to the right person (no facts needed).
 
-Every sentence except the ask must list the ids of the facts it relies on. Never claim that the sender has used
-the product, has followed the founder, or has experience that isn't in a U fact. Never mention durations, numbers,
-names or rankings that aren't in the cited facts. No flattery, no links, no greeting and no sign-off (they are
-added for you). Plain, warm, specific English. The subject is under 70 characters and cites the facts it uses."""
+Every sentence has a fact_ids list. Every sentence except the ask must list the ids of the facts it relies on;
+the ask's list is empty: []. Never write ids like (U1) in the text itself. A C or F fact describes the company
+or founder, never the sender's interests. Never claim that the sender has used the product, has followed the
+founder, or has experience that isn't in a U fact. Never mention durations, numbers, names or rankings that
+aren't in the cited facts. No flattery, no links, no greeting and no sign-off (they are added for you).
+Plain, warm, specific English. The subject is under 70 characters and cites the facts it uses."""
 
 STOP_CAPS = {
     "i", "i'm", "i've", "i'd", "i'll", "hi", "hello", "thanks", "like", "we", "we're", "you", "you're", "your",
@@ -179,6 +181,15 @@ def _prompt(packet: dict, variant: int) -> str:
 
 
 # ---------- checker ----------
+
+CITATION = re.compile(r"\s*[(\[]\s*[UFC]\d+(?:\s*(?:,|;|/|and)\s*[UFC]\d+)*\s*[)\]]")
+
+
+def strip_citations(out: dict) -> None:
+    """Models often repeat fact ids inline, like "(U1, F2)": they belong in fact_ids, not in the email text."""
+    out["subject"] = CITATION.sub("", out.get("subject", ""))
+    for s in out.get("sentences") or []:
+        s["text"] = CITATION.sub("", s.get("text", ""))
 
 def _allowed_names(packet: dict) -> str:
     return " ".join([packet["sender"], packet["founder"], packet["company"], packet["target_role"]]).lower()
@@ -312,12 +323,18 @@ def generate(llm: LLM, user: User, founder: Founder, angle: dict, profile: dict,
     messages = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": _prompt(packet, variant)}]
     try:
         for attempt in (1, 2):
-            result = llm.chat_json("email", messages, SCHEMA, temperature=0.3 + 0.2 * min(variant, 3))
             meta["attempts"] = attempt
+            try:
+                result = llm.chat_json("email", messages, SCHEMA, temperature=0.3 + 0.2 * min(variant, 3))
+            except LLMBadOutput as exc:
+                meta.setdefault("errors_by_attempt", []).append([str(exc)])
+                continue
             meta["latency_ms"] += result.latency_ms
             meta["tokens"] += result.tokens or 0
+            strip_citations(result.data)
             errors = validate(result.data, packet)
             meta["errors"] = errors
+            meta.setdefault("errors_by_attempt", []).append(errors)
             if not errors:
                 return {"subject": result.data["subject"].strip(), "body": render(result.data, packet),
                         "facts_used": _facts_used(result.data, packet, founder), "generator": "ai", "ai": meta}
@@ -325,7 +342,8 @@ def generate(llm: LLM, user: User, founder: Founder, angle: dict, profile: dict,
                          {"role": "user", "content": "That email failed these checks. Rewrite it so every check "
                                                      "passes, using only the packet's facts:\n- "
                                                      + "\n- ".join(errors)}]
-        meta["fallback_reason"] = "the AI draft failed the fact checks twice"
+        meta["fallback_reason"] = ("the AI draft failed the fact checks twice" if meta["errors"]
+                                   else "the model's output didn't match the JSON schema")
     except LLMUnavailable as exc:
         meta["fallback_reason"] = str(exc)
     email = compose(user, founder, angle, profile, variant)
