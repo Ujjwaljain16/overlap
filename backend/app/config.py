@@ -21,6 +21,13 @@ def _load_dotenv(path: Path) -> None:
         os.environ.setdefault(key.strip(), value.strip().strip('"').strip("'"))
 
 
+# Both speak the OpenAI-compatible chat API, so one client covers them.
+LLM_DEFAULTS = {
+    "groq": ("https://api.groq.com/openai/v1", "openai/gpt-oss-20b"),
+    "ollama": ("http://127.0.0.1:11434/v1", "qwen2.5:3b"),
+}
+
+
 @dataclass(frozen=True)
 class Settings:
     db_path: Path
@@ -31,8 +38,12 @@ class Settings:
     smtp_user: str
     smtp_password: str
     smtp_from: str
-    ollama_url: str
-    ollama_model: str
+    llm_provider: str  # "groq", "ollama" or "none" (template only)
+    llm_base_url: str
+    llm_model: str
+    llm_api_key: str
+    llm_timeout_s: float
+    ai_daily_limit: int  # global ceiling on model calls per UTC day; over it, drafts fall back to the template
     cors_origin: str
 
 
@@ -41,6 +52,10 @@ def load_settings() -> Settings:
     transport = os.environ.get("MAIL_TRANSPORT", "capture").lower()
     if transport not in ("capture", "smtp"):
         raise ValueError("MAIL_TRANSPORT must be 'capture' or 'smtp'")
+    provider = os.environ.get("LLM_PROVIDER", "groq" if os.environ.get("GROQ_API_KEY") else "none").lower()
+    if provider not in LLM_DEFAULTS and provider != "none":
+        raise ValueError("LLM_PROVIDER must be 'groq', 'ollama' or 'none'")
+    base_url, model = LLM_DEFAULTS.get(provider, ("", ""))
     return Settings(
         db_path=Path(os.environ.get("OVERLAP_DB", BACKEND_DIR / "data" / "overlap.db")),
         test_inbox=os.environ.get("TEST_INBOX", "you@example.com"),
@@ -50,7 +65,11 @@ def load_settings() -> Settings:
         smtp_user=os.environ.get("SMTP_USER", ""),
         smtp_password=os.environ.get("SMTP_PASSWORD", ""),
         smtp_from=os.environ.get("SMTP_FROM", os.environ.get("SMTP_USER", "")),
-        ollama_url=os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434"),
-        ollama_model=os.environ.get("OLLAMA_MODEL", "qwen2.5:3b"),
+        llm_provider=provider,
+        llm_base_url=os.environ.get("LLM_BASE_URL", base_url),
+        llm_model=os.environ.get("LLM_MODEL", model),
+        llm_api_key=os.environ.get("GROQ_API_KEY", "") if provider == "groq" else "",
+        llm_timeout_s=float(os.environ.get("LLM_TIMEOUT_S", "30")),
+        ai_daily_limit=int(os.environ.get("AI_DAILY_LIMIT", "800")),
         cors_origin=os.environ.get("CORS_ORIGIN", "http://localhost:5173"),
     )

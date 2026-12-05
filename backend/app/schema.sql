@@ -140,3 +140,16 @@ CREATE TABLE IF NOT EXISTS settings (
     key           TEXT PRIMARY KEY,
     value         TEXT NOT NULL
 );
+
+-- ---------- AI usage (no prompt or output text is stored) ----------
+
+CREATE TABLE IF NOT EXISTS ai_calls (
+    id          INTEGER PRIMARY KEY,
+    purpose     TEXT NOT NULL,
+    model       TEXT NOT NULL,
+    outcome     TEXT NOT NULL,
+    latency_ms  INTEGER NOT NULL,
+    tokens      INTEGER,
+    at          TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS ai_calls_at ON ai_calls(at);
