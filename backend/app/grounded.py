@@ -83,7 +83,22 @@ STOPWORDS = {
     "as", "an", "a", "to", "of", "it", "its", "too", "well", "there", "here", "first", "personal",
 }
 SUPERLATIVES = ("best", "leading", "largest", "biggest", "fastest", "world-class", "revolutionary", "unicorn",
-                "pioneer", "pioneering", "industry-leading", "number one", "#1", "top")
+                "pioneer", "pioneering", "industry-leading", "number one", "#1", "top",
+                # self-praise and empty praise the model reaches for when the facts run out
+                "expert", "expertise", "specialize", "specialise", "extensively", "seasoned", "passion",
+                "passionate", "reshaping", "shaping the future", "revolutionizing", "revolutionising",
+                "impressive", "game-changing", "graduate", "graduated", "graduating", "alum", "alumna",
+                "alumnus", "alumni")
+INTEREST = re.compile(r"\bmy (?:own )?(?:interests?|focus|fascination) (?:in|on|with)\s+(?P<obj>[^,;.!?:]+)")
+WORK_AT = (
+    re.compile(r"\b(?:[Aa]t|[Ww]hile at|[Dd]uring my time at)\s+(?P<org>[A-Z][\w.&-]*(?:\s+[A-Z][\w.&-]*)*),?\s+"
+               r"I\s+(?:built|led|developed|created|designed|shipped|wrote|made|implemented|worked on)\s+"
+               r"(?P<obj>[^,;.!?]+)"),
+    re.compile(r"\bI\s+(?:built|led|developed|created|designed|shipped|wrote|made|implemented|worked on)\s+"
+               r"(?P<obj>[^,;.!?]+?)\s+(?:at|while at|during my time at)\s+"
+               r"(?P<org>[A-Z][\w.&-]*(?:\s+[A-Z][\w.&-]*)*)"),
+)
+SHARED = re.compile(r"\b(?:we both|both of us|like you|as did i|same as you)\b")
 
 EXPERIENCE = re.compile(
     r"\b(?:i|i've|i have|i had|i'm|i am)\s+(?:also\s+|recently\s+|previously\s+|already\s+|personally\s+)?"
@@ -243,6 +258,29 @@ def _check_text(text: str, ids: list[str], packet: dict, where: str) -> list[str
         missing = [w for w in content if _stem(w) not in user_ground and w not in _allowed_names(packet)]
         if missing:
             errors.append(f"{where}: claims experience with '{' '.join(missing)}', which isn't in the sender's facts")
+    for m in INTEREST.finditer(low):
+        content = [w for w in _words(OBJECT_CUT.split(f" {m.group('obj')} ")[0]) if len(w) >= 3 and w not in STOPWORDS]
+        missing = [w for w in content if _stem(w) not in user_ground]
+        if missing:
+            errors.append(f"{where}: claims an interest in '{' '.join(missing)}', which isn't in the sender's facts")
+
+    # "At Microsoft I built kube-cost": the employer and the project may each be real but never linked
+    user_facts = [packet["facts"][i]["text"].lower() for i in ids
+                  if i in packet["facts"] and packet["facts"][i]["side"] == "you"]
+    for pattern in WORK_AT:
+        for m in pattern.finditer(text):
+            org = m.group("org").lower()
+            work = {_stem(w) for w in _words(m.group("obj").lower()) if len(w) >= 3 and w not in STOPWORDS}
+            linked = any(org in f and work & {_stem(w) for w in _words(f)} for f in user_facts)
+            if not linked:
+                errors.append(f"{where}: ties '{m.group('obj').strip()}' to {m.group('org')}, "
+                              "which the sender's facts don't")
+
+    if SHARED.search(low):
+        mine = _ground(packet, ids, ("you",))
+        for year in re.findall(r"\b(?:19|20)\d{2}\b", text):
+            if year not in mine:
+                errors.append(f"{where}: says '{year}' of both of you, but it's only in the founder's facts")
     return errors
 
 

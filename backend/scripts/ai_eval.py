@@ -59,8 +59,9 @@ def main(per_persona: int, model: str | None) -> None:
                        f"{meta['tokens']} tokens" + (f" · fallback: {meta['fallback_reason']}"
                                                      if meta["fallback_reason"] else ""), "",
                        f"**{out['subject']}**", "", out["body"], ""]
-            if meta["errors"]:
-                report += ["Last check errors: " + "; ".join(meta["errors"]), ""]
+            for n, errs in enumerate(meta.get("errors_by_attempt", []), 1):
+                if errs:
+                    report += [f"Attempt {n} caught: " + "; ".join(errs), ""]
             print(f"{name:<11} {founder.name:<22} {out['generator']:<8} attempts {meta['attempts']} "
                   f"{meta['latency_ms']:>5} ms")
 
@@ -68,8 +69,11 @@ def main(per_persona: int, model: str | None) -> None:
     latencies = [r["ai"]["latency_ms"] for r in rows if r["ai"]["attempts"]]
     tokens = [r["ai"]["tokens"] for r in rows if r["ai"]["tokens"]]
     first_try = sum(1 for r in ai if r["ai"]["attempts"] == 1)
-    kinds = Counter(re.sub(r"^.*?: ", "", e).split("'")[0].strip()
-                    for r in rows for e in r["ai"]["errors"] if r["generator"] == "template")
+    def kind(error: str) -> str:
+        return re.sub(r"'[^']*'", "…", re.sub(r"^sentence \d+ \((\w+)\): ", r"\1: ", error))
+
+    kinds = Counter(kind(e) for r in rows for e in r["ai"]["errors"] if r["generator"] == "template")
+    caught = Counter(kind(e) for r in rows for errs in r["ai"].get("errors_by_attempt", []) for e in errs)
     summary = [
         "## Summary", "",
         f"- Emails: {len(rows)}; written by AI: {len(ai)} ({100 * len(ai) // max(1, len(rows))}%), "
@@ -80,6 +84,8 @@ def main(per_persona: int, model: str | None) -> None:
         f"- Words per AI email: mean {statistics.mean(len(r['body'].split()) for r in ai):.0f}" if ai else "",
         "- Check failures behind fallbacks: " + (", ".join(f"{k} × {v}" for k, v in kinds.most_common())
                                                   or "none"),
+        "- Everything the checker caught, all attempts: " + (", ".join(f"{k} × {v}" for k, v in caught.most_common())
+                                                             or "none"),
         "- Hand check for unsupported claims: _to do (read every email above)_", "",
     ]
     OUT_DIR.mkdir(parents=True, exist_ok=True)

@@ -92,10 +92,29 @@ def test_good_email_passes(packet):
     ("fit", "I have been coding in Python for years.", ["U4"], "duration"),
     ("common_ground", "Like you, I care about AI.", ["C2"], "chosen angle's evidence"),
     ("ask", "As a long-time user, could we chat?", [], "duration"),
+    # Misses found by reading 24 real Groq emails (E7): each passed the earlier checker.
+    ("fit", "At IIT Madras I built a Kubernetes cost dashboard.", ["U2", "U3"], "ties"),
+    ("fit", "I built PaperPal at Google.", ["U3"], "'Google' isn't in the facts"),
+    ("fit", "I built PaperPal while at IIT Madras.", ["U2", "U3"], "ties"),
+    ("fit", "I specialize in Python and built PaperPal.", ["U3", "U4"], "'specialize'"),
+    ("fit", "I've worked extensively with Python.", ["U4"], "'extensively'"),
+    ("fit", "PaperPal shows my Python expertise.", ["U3", "U4"], "'expertise'"),
+    ("why_them", "Acme is reshaping enterprise knowledge assistants.", ["C1"], "'reshaping'"),
+    ("why_them", "Acme's retrieval assistants match my passion for enterprise AI.", ["C1"], "'passion'"),
+    ("why_them", "Acme's assistants fit my interest in enterprise retrieval.", ["C1"], "claims an interest"),
+    ("intro", "I'm Kavya, a recent IIT Madras graduate.", ["U2"], "'graduate'"),
 ])
 def test_unsupported_claims_are_caught(packet, role, text, ids, expected):
     errors = validate(with_sentence(role, text, ids), packet)
     assert any(expected in e for e in errors), errors
+
+
+def test_founder_year_is_not_shared_with_the_sender():
+    founder = dataclasses.replace(FOUNDER, facts=[_fact(10, "identity", "Asha Bose"),
+                                                  {**_fact(11, "education", "IIT Madras"), "detail": "B.Tech, 2019"}])
+    packet = build_packet(USER, founder, ANGLE, PROFILE)
+    out = with_sentence("common_ground", "We both studied at IIT Madras, class of 2019.", ["U2", "F2"])
+    assert any("'2019'" in e and "both of you" in e for e in validate(out, packet))
 
 
 def test_misleading_subject_is_caught(packet):
