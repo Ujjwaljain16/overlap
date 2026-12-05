@@ -13,6 +13,7 @@ import json
 import re
 import statistics
 import sys
+import time
 from collections import Counter
 from pathlib import Path
 
@@ -52,6 +53,9 @@ def main(per_persona: int, model: str | None) -> None:
             founder = r["founder"]
             angle = angles_for(r, founder)[0]
             out = generate(llm, user, founder, angle, {"name": persona["name"]})
+            if "rate limit" in (out["ai"]["fallback_reason"] or ""):
+                time.sleep(60)  # the free tier's per-minute cap shouldn't count against the model's quality
+                out = generate(llm, user, founder, angle, {"name": persona["name"]})
             rows.append({"persona": name, "founder": founder.name, **out})
             meta = out["ai"]
             report += [f"## {name} → {founder.name} ({founder.company['name']}) · angle: {angle['id']}",
