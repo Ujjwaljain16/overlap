@@ -2,41 +2,58 @@
 
 This repo is built incrementally and pushed after every step. If you are a person or an AI agent picking this up:
 
-1. Read `docs/PLAN.md`: the **frozen** plan (sections 19–20 override earlier sections). Don't re-plan; build.
-2. Read the **Status** and **Next steps** below, then continue from the first unchecked item.
-3. After each meaningful step: run the tests, update this file, commit (small, explicit files, no AI attribution
-   lines), push.
+1. Read `docs/PLAN.md`: the **frozen** plan. §19–20 override earlier sections. Don't re-plan; build.
+2. Read `docs/EXPERIMENTS.md`: what was measured and decided about data sources (E1–E4).
+3. Continue from the first unchecked item under **Status**. After each meaningful step: run the tests, update
+   this file, commit (small commits, explicit file staging, **no AI attribution / Co-Authored-By lines**), push.
 
-Deadline: **Mon 7 Dec 2026, 6 PM IST** (internal target 4 PM). Brief: `docs/PLAN.md` §1. Mapped study: `docs/MAPPED_NOTES.md`.
+Deadline: **Mon 7 Dec 2026, 6 PM IST** (internal target 4 PM). Mapped study: `docs/MAPPED_NOTES.md`.
 
 ## Setup on a fresh machine
 ```powershell
 cd backend
 python -m venv .venv
-.\.venv\Scripts\pip install -r requirements-dev.txt
+.\.venv\Scripts\pip install -r requirements-dev.txt     # macOS/Linux: .venv/bin/pip
 cd ..\frontend
 npm install
 ```
-(Python 3.11, Node 22. On macOS/Linux use `.venv/bin/pip`.)
+Python 3.11, Node 22. Raw third-party datasets are **not** in git. Re-download them into `backend/data/raw/`:
+```bash
+mkdir -p backend/data/raw && cd backend/data/raw
+curl -sSfLo startups_india.json https://raw.githubusercontent.com/yigitmeteozcan/startups/main/data/by-country/india.json
+curl -sSfLo yc_companies_hf.csv https://huggingface.co/datasets/datahiveai/ycombinator-companies/resolve/main/yc-companies.csv
+curl -sSfLo arthaive_funding.ts https://raw.githubusercontent.com/kunthive-Labs/Arthaive/main/data/funding-data.ts
+curl -sSfLo awesome_india.md https://raw.githubusercontent.com/rshetye/AwesomeIndiaStartups/main/README.md
+cd ../../.. && python -I docs/experiments/measure_datasets.py
+```
 
 ## Status
 - [x] Brief analysed, Mapped studied, plan v2 frozen (`docs/PLAN.md`)
 - [x] Repo scaffold: backend venv + pinned deps, Vite React-TS template in `frontend/` (untouched)
-- [x] `backend/app/net.py`: SSRF-safe, robots-respecting, cached fetcher
-- [x] `backend/pipeline/fetch.py` + `backend/data/seed.csv` (first 10 startups)
-- [ ] Run fetch on the 10 → curate `backend/data/curated/<slug>.json` (sourced facts)
-- [ ] Pipeline validate + build `backend/data/startups.json`
-- [ ] Email discovery + `docs/EMAIL_REPORT.md`
-- [ ] Backend API (profile/CV, matching, compose, drafts/deliveries, outreach, data)
-- [ ] Frontend 5 screens
+- [x] `backend/app/net.py`: SSRF-safe, robots-respecting, cached fetcher (+ `get_api` for allowlisted APIs)
+- [x] `backend/pipeline/fetch.py`: official-page fetch for curation (ran on 10 seeds, see E2)
+- [x] Dataset investigation with measured coverage (E4) → discovery = Arthaive (2024+) ∪ accelerator India set
+- [x] `backend/app/schema.sql` drafted (facts + fact_sources, email evidence dimensions, drafts.edited, deliveries
+      idempotency, outreach, events)
+- [ ] **NEXT:** `backend/pipeline/shortlist.py`: merge the two discovery sets → filter (target sectors, not
+      exited/acquired, has website, Bengaluru first, seed→Series C) → `backend/data/shortlist.csv` with source refs
+- [ ] Pick the first 10 → `backend/data/curated/<slug>.json` (company product/sector/stage/city + founders with
+      derived education/employer facts, each fact with source URL + retrieved_at; `why_selected`)
+- [ ] `backend/pipeline/build.py` + validate → `backend/data/startups.json` (committed snapshot) → seed SQLite
+- [ ] Backend API (profile/CV with excerpts, matching, angles, composer, drafts/deliveries, outreach, data)
+- [ ] Frontend 5 screens (Background, Discover, Messages, Outreach, Data)
 - [ ] Expand dataset 10 → 25 → ~40
-- [ ] README, METHODOLOGY.md, WALKTHROUGH.md, screenshots
+- [ ] README, METHODOLOGY.md, WALKTHROUGH.md, screenshots, demo video (user)
 
-## Next steps (in order)
-See `docs/PLAN.md` §17 for the execution order and §20 for the final corrections.
+## On hold (user's instruction)
+- **Founder email discovery / email dataset: do NOT build yet.** The user has their own plan for it. The schema
+  already has `email_findings` / `email_summaries`; leave them unused until told otherwise.
 
 ## Notes for whoever continues
-- Data facts must each carry a source URL + retrieved date. Unknown stays absent. Never invent founder facts.
-- Never send email to a real founder. The send path delivers only to `TEST_INBOX`.
-- Individual founder email findings are gitignored; only redacted summaries are committed.
-- Keep `docs/EXPERIMENTS.md` updated with real numbers from real runs only.
+- Every fact needs a source URL + retrieved date. Unknown stays absent. Never invent founder facts. Store derived
+  facts (e.g. "IIT Bombay", "ex-Google"), not copied bio prose.
+- Seed companies already fetched for E2 (`backend/data/seed.csv`): SigNoz, Appsmith, Sarvam AI, TrueFoundry and
+  Cashfree name founders on their own sites. Zluri was acquired (exclude). Hasura, Juspay, Atlan and Portkey need
+  another founder source.
+- Never send email to a real founder. Delivery goes only to `TEST_INBOX` (capture transport by default).
+- Wikipedia API returns 403 without contact info in the User-Agent. Don't add personal info; Wikipedia isn't needed.
