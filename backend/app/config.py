@@ -32,29 +32,30 @@ LLM_DEFAULTS = {
 class Settings:
     db_path: Path | str  # a SQLite file, or the Postgres URL when DB_BACKEND=postgres
     test_inbox: str
-    mail_transport: str  # "capture" (default, no credentials) or "smtp"
+    mail_transport: str  # "capture" (default, no credentials), "smtp", or "brevo" (HTTPS; for hosts blocking SMTP)
     smtp_host: str
     smtp_port: int
     smtp_user: str
     smtp_password: str
-    smtp_from: str
+    smtp_from: str  # the From address for both smtp and brevo (MAIL_FROM, or SMTP_FROM)
     llm_provider: str  # "groq", "ollama" or "none" (template only)
     llm_base_url: str
     llm_model: str
     llm_api_key: str
     llm_timeout_s: float
     ai_daily_limit: int  # global ceiling on model calls per UTC day; over it, drafts fall back to the template
-    cors_origin: str
+    cors_origins: tuple[str, ...]  # sites allowed to call the API from a browser (CORS_ORIGIN, comma separated)
     auth_mode: str = "none"  # "none" (one local user) or "supabase" (signed-in users; needs Postgres)
     supabase_url: str = ""
+    brevo_api_key: str = ""
     supabase_anon_key: str = ""  # the project's public (publishable/anon) key, for the server-side user lookup
 
 
 def load_settings() -> Settings:
     _load_dotenv(BACKEND_DIR.parent / ".env")
     transport = os.environ.get("MAIL_TRANSPORT", "capture").lower()
-    if transport not in ("capture", "smtp"):
-        raise ValueError("MAIL_TRANSPORT must be 'capture' or 'smtp'")
+    if transport not in ("capture", "smtp", "brevo"):
+        raise ValueError("MAIL_TRANSPORT must be 'capture', 'smtp' or 'brevo'")
     provider = os.environ.get("LLM_PROVIDER", "groq" if os.environ.get("GROQ_API_KEY") else "none").lower()
     if provider not in LLM_DEFAULTS and provider != "none":
         raise ValueError("LLM_PROVIDER must be 'groq', 'ollama' or 'none'")
@@ -86,14 +87,16 @@ def load_settings() -> Settings:
         smtp_port=int(os.environ.get("SMTP_PORT", "465")),
         smtp_user=os.environ.get("SMTP_USER", ""),
         smtp_password=os.environ.get("SMTP_PASSWORD", ""),
-        smtp_from=os.environ.get("SMTP_FROM", os.environ.get("SMTP_USER", "")),
+        smtp_from=os.environ.get("MAIL_FROM") or os.environ.get("SMTP_FROM") or os.environ.get("SMTP_USER", ""),
+        brevo_api_key=os.environ.get("BREVO_API_KEY", ""),
         llm_provider=provider,
         llm_base_url=os.environ.get("LLM_BASE_URL", base_url),
         llm_model=os.environ.get("LLM_MODEL", model),
         llm_api_key=os.environ.get("GROQ_API_KEY", "") if provider == "groq" else "",
         llm_timeout_s=float(os.environ.get("LLM_TIMEOUT_S", "30")),
         ai_daily_limit=int(os.environ.get("AI_DAILY_LIMIT", "800")),
-        cors_origin=os.environ.get("CORS_ORIGIN", "http://localhost:5173"),
+        cors_origins=tuple(o.strip().rstrip("/") for o in os.environ.get(
+            "CORS_ORIGIN", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()),
         auth_mode=auth_mode,
         supabase_url=supabase_url,
         supabase_anon_key=supabase_key,

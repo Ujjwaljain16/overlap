@@ -5,7 +5,9 @@ from __future__ import annotations
 
 import smtplib
 from email.message import EmailMessage
-from email.utils import formatdate, make_msgid
+from email.utils import formatdate, make_msgid, parseaddr
+
+import httpx
 
 from app.config import Settings
 
@@ -28,10 +30,17 @@ REFUSED = (smtplib.SMTPAuthenticationError, smtplib.SMTPRecipientsRefused, smtpl
            smtplib.SMTPDataError, smtplib.SMTPHeloError, smtplib.SMTPNotSupportedError)
 
 
-def deliver(settings: Settings, msg: EmailMessage, transport: str | None = None) -> tuple[str, str | None]:
+BREVO_URL = "https://api.brevo.com/v3/smtp/email"
+
+
+def deliver(settings: Settings, msg: EmailMessage, transport: str | None = None,
+            http: httpx.BaseTransport | None = None) -> tuple[str, str | None]:
     """Return (status, error). status: captured | delivered | failed | unknown (never retried automatically)."""
-    if (transport or settings.mail_transport) == "capture":
+    transport = transport or settings.mail_transport
+    if transport == "capture":
         return "captured", None
+    if transport == "brevo":
+        return _brevo(settings, msg, http)
     if not settings.smtp_user or not settings.smtp_password:
         return "failed", "SMTP_USER and SMTP_PASSWORD must be set in .env for the smtp transport"
     stage = "connect"
@@ -47,3 +56,34 @@ def deliver(settings: Settings, msg: EmailMessage, transport: str | None = None)
     except (TimeoutError, OSError, smtplib.SMTPException) as exc:
         # Before the send step nothing was handed over; during it we can't tell, so say so.
         return ("failed" if stage != "send" else "unknown"), f"{stage}: {exc.__class__.__name__}: {exc}"
+
+
+def _brevo(settings: Settings, msg: EmailMessage, http: httpx.BaseTransport | None) -> tuple[str, str | None]:
+    """Brevo's HTTPS API, for hosts that block outbound SMTP. The recipient is the one build_message was given."""
+    name, sender = parseaddr(settings.smtp_from)
+    if not settings.brevo_api_key or not sender:
+        return "failed", "BREVO_API_KEY and MAIL_FROM must be set for the brevo transport"
+    payload = {
+        "sender": {"email": sender, "name": name or "Overlap"},
+        "to": [{"email": parseaddr(msg["To"])[1]}],
+        "subject": msg["Subject"],
+        "textContent": msg.get_content(),
+        "headers": {"X-Overlap-Intended-For": msg["X-Overlap-Intended-For"]},
+    }
+    try:
+        with httpx.Client(transport=http, timeout=20) as client:
+            r = client.post(BREVO_URL, json=payload, headers={"api-key": settings.brevo_api_key})
+    except httpx.ConnectTimeout as exc:
+        return "failed", f"brevo: {exc.__class__.__name__}: {exc}"
+    except httpx.TimeoutException as exc:
+        # The request may have reached Brevo before the reply was lost: can't tell, so say so.
+        return "unknown", f"brevo: {exc.__class__.__name__}: {exc}"
+    except httpx.HTTPError as exc:
+        return "failed", f"brevo: {exc.__class__.__name__}: {exc}"
+    if r.status_code in (201, 202):
+        return "delivered", None
+    try:
+        detail = r.json().get("message") or r.text
+    except ValueError:
+        detail = r.text
+    return ("unknown" if r.status_code >= 500 else "failed"), f"brevo {r.status_code}: {detail[:300]}"
