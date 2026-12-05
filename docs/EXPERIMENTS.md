@@ -79,3 +79,28 @@ idempotent).
 treat "unknown" as unknown and not as "no match". B2B SaaS is underrepresented, so the next 15 should lean on
 SaaS candidates from the shortlist. Check each one's own site first for acquisition or shutdown.
 
+## E6. Ranking quality on three personas (5 Dec)
+**Question:** does the two-score ranking put relevant founders first, and does it work for a student with no
+work history?
+
+**Method:** three invented personas (`backend/tests/fixtures/personas.py`): a final-year student (IIT Madras, RAG
+and speech projects, wants AI/devtools), a backend engineer (ex-Shadowfax and Microsoft, Kubernetes and
+observability, wants devtools/SaaS), and a product-minded generalist (IIT Delhi, UPI project, wants fintech/SaaS).
+I labelled each persona's relevant companies by hand **before** running the ranking. Run with
+`python -m scripts.persona_eval` from `backend/` (alpha = 0.6, 23 founders).
+
+**Result:**
+| Persona | P@5 | P@10 | Top reason for #1 |
+|---|---|---|---|
+| Student | 1.00 | 1.00 | You both studied at IIT Madras (Clueso) |
+| Backend engineer | 1.00 | 1.00 | You both worked at Shadowfax (DrDroid) |
+| Generalist | 0.80 | 0.70 | You both studied at IIT Delhi (Decentro) |
+
+Top-10 overlap between personas: student/backend 3, student/generalist 5, backend/generalist 1. All of the
+student's top 10 have a career-fit score above 0, even though they have no employers.
+
+**Caveats:** 23 founders and labels written by the same person who wrote the scoring rules. This shows the
+ranking behaves sensibly; it doesn't prove the weights are optimal. With 10 companies, P@10 mostly measures
+whether the irrelevant sector is pushed down. The generalist's #5 (CodeParrot, via React ↔ frontend) is a
+plausible but weak match.
+

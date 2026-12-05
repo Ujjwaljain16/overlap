@@ -3,7 +3,7 @@
 This repo is built incrementally and pushed after every step. If you are a person or an AI agent picking this up:
 
 1. Read `docs/PLAN.md`: the **frozen** plan. §19–20 override earlier sections. Don't re-plan; build.
-2. Read `docs/EXPERIMENTS.md`: what was measured and decided about data sources (E1–E5).
+2. Read `docs/EXPERIMENTS.md`: what was measured and decided about data sources (E1–E6).
 3. Continue from the first unchecked item under **Status**. After each meaningful step: run the tests, update
    this file, commit (small commits, explicit file staging, **no AI attribution / Co-Authored-By lines**), push.
 
@@ -40,10 +40,25 @@ cd ../../.. && python -I docs/experiments/measure_datasets.py
 - [x] `backend/pipeline/build.py` validates -> `backend/data/startups.json` -> `--seed` loads SQLite (E5)
 - [x] `backend/tests/test_pipeline.py` (11 tests). Run from `backend/`: `.venv/Scripts/python -m pytest`,
       `.venv/Scripts/python -m ruff check app pipeline tests`
-- [ ] **NEXT:** Backend API (profile/CV with excerpts, matching, angles, composer, drafts/deliveries, outreach, data)
-- [ ] Frontend 5 screens (Background, Discover, Messages, Outreach, Data)
+- [x] Backend API (`backend/app/`): `cv.py` (extraction + excerpts), `matching.py` (two scores, unknowns, floor),
+      `compose.py` (angles + deterministic composer + facts used), `mailer.py` (capture/smtp, test inbox only),
+      routers `profile_api`, `people_api`, `outreach_api`, `data_api`; `main.py` seeds from `startups.json` on
+      first start. 44 tests. Persona evaluation: `python -m scripts.persona_eval` (E6)
+- [ ] **NEXT:** Frontend 5 screens against the API below
 - [ ] Expand dataset 10 → 25 → ~40
 - [ ] README, METHODOLOGY.md, WALKTHROUGH.md, screenshots, demo video (user)
+
+## Running the backend
+```powershell
+cd backend
+.\.venv\Scripts\python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+The first start creates `backend/data/overlap.db` from `data/startups.json`. Main endpoints (all under `/api`):
+`POST profile/cv` (multipart `file`), `POST profile/text`, `GET|PUT|DELETE profile`, `GET people?alpha=&sector=&stage=&q=`,
+`GET people/{id}` (dossier + angles), `POST drafts {person_id, angle_id?, replace?, confirm_overwrite_edits?}`,
+`POST drafts/bulk`, `PATCH drafts/{id}`, `POST drafts/{id}/regenerate`, `POST drafts/{id}/test-send {idempotency_key}`,
+`GET drafts/{id}/eml`, `GET outbox`, `GET outreach`, `POST outreach/{pid}/status {to}`, `PATCH outreach/{pid}`,
+`GET events?person_id=`, `GET transitions`, `GET data/coverage`, `GET companies`, `GET|PUT settings`, `GET health`.
 
 ## On hold (user's instruction)
 - **Founder email discovery / email dataset: do NOT build yet.** The user has their own plan for it. The schema
