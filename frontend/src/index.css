@@ -49,6 +49,7 @@ pre { white-space: pre-wrap; }
 .nav:hover { background: var(--bg); }
 .nav.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 .sidebar-foot { margin-top: auto; display: flex; flex-direction: column; gap: 6px; }
+.account { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding-bottom: 6px; border-bottom: 1px solid var(--line); margin-bottom: 4px; overflow-wrap: anywhere; }
 .content { padding: 24px 28px; min-width: 0; }
 
 .page { max-width: 1200px; }

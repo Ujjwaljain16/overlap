@@ -163,6 +163,8 @@
 .st-submit:hover:not(:disabled) { background: #185649; }
 .st-submit:disabled { opacity: .6; cursor: default; }
 .st-submit:focus-visible { outline: 2px solid #13201d; outline-offset: 2px; }
+.st-submit.st-secondary { color: #1f6b5c; background: transparent; border: 1px solid #1f6b5c; }
+.st-submit.st-secondary:hover:not(:disabled) { background: #eef5f3; }
 .st-error { color: #a3302a; background: #fbe9e7; border-radius: 8px; padding: 9px 12px; margin: 0 0 14px; font-size: 14px; }
 .st-divider { display: flex; align-items: center; gap: 12px; margin: 28px 0 18px; color: #6b6f76; font-size: 13px; }
 .st-divider::before, .st-divider::after { content: ''; flex: 1; height: 1px; background: #dedbd3; }

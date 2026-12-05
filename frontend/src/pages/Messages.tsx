@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, STATUS_LABEL, type Angle, type Draft } from '../api'
+import { api, download, STATUS_LABEL, type Angle, type Draft } from '../api'
 import type { Go } from '../App'
 import { Avatar, Empty, ErrorBox, Skeleton, SourceLinks, newKey, useLoad, useToast } from '../ui'
 
@@ -70,7 +70,8 @@ function Editor({ id, onChange }: { id: number; onChange: () => void }) {
     try {
       const r = await api.testSend(id, newKey())
       if (r.status === 'failed' || r.status === 'unknown') toast(`Test send ${r.status}: ${r.error}`, 'error')
-      else toast(r.status === 'captured' ? `Captured in the test outbox (to ${r.delivered_to})` : `Delivered to ${r.delivered_to}`)
+      else if (r.status === 'captured') toast(`Kept in the test outbox${r.recipient_note ? `: ${r.recipient_note}` : ''}`)
+      else toast(`Delivered to ${r.delivered_to}`)
       reload()
     } catch (e) {
       toast((e as Error).message, 'error')
@@ -147,15 +148,15 @@ function Editor({ id, onChange }: { id: number; onChange: () => void }) {
           Regenerate wording
         </button>
         <span className="grow" />
-        <a className="btn ghost" href={`/api/drafts/${id}/eml`}>
+        <button className="btn ghost" onClick={() => download(`/drafts/${id}/eml`, `overlap-draft-${id}.eml`).catch((e) => toast((e as Error).message, 'error'))}>
           Export .eml
-        </a>
+        </button>
         <button className="btn primary" disabled={sending || busy} onClick={send}>
           {sending ? 'Sending…' : 'Send test to my inbox'}
         </button>
       </div>
       <p className="muted small">
-        Test sends go only to your configured test inbox, never to the founder. Marking someone as contacted is a separate step on the
+        Test sends go only to you (your test inbox locally, your confirmed sign-in email when hosted), never to the founder. Marking someone as contacted is a separate step on the
         Outreach page.
       </p>
 

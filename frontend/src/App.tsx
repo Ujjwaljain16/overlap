@@ -8,6 +8,8 @@ import Outreach from './pages/Outreach'
 import Data from './pages/Data'
 import Landing from './pages/Landing'
 import Start from './pages/Start'
+import SignIn from './pages/SignIn'
+import { authEnabled, saveDemoWithGoogle, signOut, useSession } from './auth'
 
 const PAGES = [
   { id: 'background', label: 'Background', hint: 'Your CV and goals' },
@@ -41,6 +43,7 @@ export type Go = ReturnType<typeof useRoute>[2]
 
 export default function App() {
   const [page, id, go] = useRoute()
+  const session = useSession()
   const [health, setHealth] = useState<Health | null>(null)
   const [down, setDown] = useState(false)
   useEffect(() => {
@@ -58,7 +61,10 @@ export default function App() {
   }, [page])
 
   if (page === 'home') return <Landing />
+  if (session === undefined) return null
+  if (authEnabled && session === null) return <SignIn />
   if (page === 'start') return <Start />
+  const demo = Boolean(session?.user.is_anonymous)
 
   return (
     <ToastProvider>
@@ -75,12 +81,31 @@ export default function App() {
             </a>
           ))}
           <div className="sidebar-foot">
+            {session && (
+              <div className="account">
+                <span className="small muted">{demo ? 'Demo session (no account)' : session.user.email}</span>
+                {demo && (
+                  <button className="btn small" onClick={() => saveDemoWithGoogle()} title="Keep this work under your Google account">
+                    Save with Google
+                  </button>
+                )}
+                <button className="btn small ghost" onClick={() => signOut()}>
+                  Sign out
+                </button>
+              </div>
+            )}
             {down && <span className="badge danger">Backend offline</span>}
             {health && (
               <>
-                <span className="badge" title="Every message goes only to this address">
-                  Test inbox: {health.test_inbox}
-                </span>
+                {health.test_inbox ? (
+                  <span className="badge" title="Every message goes only to this address">
+                    Test inbox: {health.test_inbox}
+                  </span>
+                ) : (
+                  <span className="badge" title="Test sends go only to your own confirmed sign-in email">
+                    {demo ? 'Test emails: kept in the outbox' : 'Test emails: to you only'}
+                  </span>
+                )}
                 <span className="badge">Transport: {health.transport}</span>
                 <span className="badge" title="Writes the emails; without it the template is used">
                   AI: {health.llm === 'off' ? 'off (template)' : health.llm}

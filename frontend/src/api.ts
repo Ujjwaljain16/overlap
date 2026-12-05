@@ -1,3 +1,5 @@
+import { accessToken, authEnabled } from './auth'
+
 export type Source = { url: string; kind: string; title?: string | null; retrieved_at: string }
 export type Fact = { id: number | null; kind: string; value: string; detail?: string | null; sources: Source[] }
 
@@ -107,6 +109,7 @@ export type Delivery = {
   raw_message?: string | null
   at: string
   duplicate?: boolean
+  recipient_note?: string
 }
 export type Draft = {
   id: number
@@ -161,7 +164,14 @@ export type Company = {
   facts: Fact[]
   people: { id: number; name: string; role: string; facts: Fact[] }[]
 }
-export type Health = { db: string; transport: string; test_inbox: string; smtp_configured: boolean; llm: string }
+export type Health = {
+  db: string
+  transport: string
+  auth: 'none' | 'supabase'
+  test_inbox: string | null
+  smtp_configured: boolean
+  llm: string
+}
 
 export class ApiError extends Error {
   status: number
@@ -171,19 +181,28 @@ export class ApiError extends Error {
   }
 }
 
-async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const init: RequestInit = { method, headers: {} }
+/** Hosted builds point at the API's own domain; locally Vite proxies /api to port 8000. */
+const API_BASE = `${(import.meta.env.VITE_API_BASE as string | undefined) ?? ''}/api`
+
+async function send(method: string, path: string, body?: unknown): Promise<Response> {
+  const headers: Record<string, string> = {}
+  const init: RequestInit = { method, headers }
   if (body instanceof FormData) init.body = body
   else if (body !== undefined) {
     init.body = JSON.stringify(body)
-    init.headers = { 'Content-Type': 'application/json' }
+    headers['Content-Type'] = 'application/json'
   }
-  let res: Response
+  const token = await accessToken()
+  if (token) headers.Authorization = `Bearer ${token}`
   try {
-    res = await fetch(`/api${path}`, init)
+    return await fetch(`${API_BASE}${path}`, init)
   } catch {
-    throw new ApiError(0, "Can't reach the backend. Is it running on port 8000?")
+    throw new ApiError(0, authEnabled ? "Can't reach the server. Try again in a minute." : "Can't reach the backend. Is it running on port 8000?")
   }
+}
+
+async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
+  const res = await send(method, path, body)
   if (!res.ok) {
     let message = `${res.status} ${res.statusText}`
     try {
@@ -196,6 +215,16 @@ async function request<T>(method: string, path: string, body?: unknown): Promise
     throw new ApiError(res.status, message)
   }
   return res.json() as Promise<T>
+}
+
+/** File downloads go through fetch so the session token is sent (a plain link can't carry it). */
+export async function download(path: string, filename: string): Promise<void> {
+  const res = await send('GET', path)
+  if (!res.ok) throw new ApiError(res.status, `${res.status} ${res.statusText}`)
+  const href = URL.createObjectURL(await res.blob())
+  const a = Object.assign(document.createElement('a'), { href, download: filename })
+  a.click()
+  URL.revokeObjectURL(href)
 }
 
 export const api = {
