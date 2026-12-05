@@ -48,7 +48,7 @@ The first start creates `backend/data/overlap.db` (gitignored) from `backend/dat
 curated/imported data: `python -m pipeline.build --seed` (upserts companies, people and facts; leaves the user's
 profile, drafts and outreach alone).
 
-Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (129 on SQLite; the Postgres isolation test is skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
+Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (133 on SQLite; the Postgres isolation test is skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
 From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
 
 The API tests and the two-account isolation test can also run against Postgres: set `TEST_DATABASE_URL` (same
@@ -102,6 +102,10 @@ emptied before each test, so they never touch the real `public` tables.
 - Model second pass (when a provider is configured): it proposes facts with a verbatim excerpt; a fact is kept
   only if the excerpt is in the CV and contains the value (alias-aware for colleges and employers). Merged
   after the rule facts, never replacing them. The user confirms everything. Tests: `tests/test_cv_ai.py`.
+- Prefill (`extract_contact`): the proposal carries `suggested` name, email and city read from the CV header
+  (a name-shaped line in the first three, the first email, a known Indian city; "Bangalore" → Bengaluru), and
+  the form fills those plus interests only where they are still blank. Roles, sectors, stages and the one-line
+  headline are preferences, never guessed.
 
 ### Matching and ranking (`app/matching.py`)
 Two separate scores: career fit (stack 30, domain 20, sector 25, hiring 15, stage 10) and shared background
@@ -185,6 +189,10 @@ understated until the labels are extended (label first, then look at the ranking
   without an account" (anonymous session); sidebar shows the account, "Save with Google" for demo sessions
   (`linkIdentity`) and sign out. The landing page stays public. API calls carry the token; the .eml export is a
   fetch + blob download because a plain link can't send it.
+- OAuth returns to the bare app URL (no `#page`): Supabase appends `#access_token=…`, and a second fragment
+  left the session unread. The page to open after sign-in is kept in `sessionStorage` instead.
+- `SUPABASE_ANON_KEY` / `VITE_SUPABASE_ANON_KEY` hold the project's publishable key (`sb_publishable_…`;
+  Supabase's replacement for the legacy anon JWT, which retires in 2027). Never the secret key.
 - **Who gets a test email** (`recipient_for`): locally `TEST_INBOX`. Hosted: the server calls
   `GET <SUPABASE_URL>/auth/v1/user` with the user's token and uses the email only if `email_confirmed_at` is set
   and the id matches. Demo sessions, unconfirmed emails, lookup errors and network failures keep the email in
@@ -213,13 +221,12 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
 
 ### Needs you (accounts and keys; nothing goes in chat or git)
 1. ~~Groq API key~~ done (in `.env`). ~~Hunter key~~ done (in `.env`).
-2. ~~Supabase project~~ created (Tokyo; session pooler URL in `.env`). **Reset the database password**: the
-   first one was pasted into a chat. Still to do in the dashboard: Authentication → Sign In / Providers →
-   allow anonymous sign-ins and manual linking; URL Configuration → add `http://127.0.0.1:5173` and the hosted
-   URL to redirect URLs. Put `SUPABASE_URL` + `SUPABASE_ANON_KEY` in `.env` and the `VITE_` pair in
-   `frontend/.env.local`.
+2. ~~Supabase project~~ created (Tokyo; session pooler URL in `.env`). ~~Keys~~ in `.env` and
+   `frontend/.env.local`; Google and anonymous sign-ins are on (checked via `/auth/v1/settings`).
+   **Reset the database password**: the first one was pasted into a chat. Still to check in the dashboard:
+   manual linking on (for "Save with Google"), and the hosted URL in redirect URLs once deployed.
    The project's MCP server is configured in `.mcp.json` but needs `/mcp` → Authenticate in a terminal.
-3. **Google OAuth client** (web, scopes `openid email profile`) added to Supabase Auth (PLAN_V3 §10).
+3. ~~Google OAuth client~~ done and added to Supabase Auth.
 4. **Hosting:** static host (Vercel or Cloudflare Pages) and API host (Render or Koyeb).
 5. **Brevo** (or Resend) account with a verified sender: Render's free tier blocks outbound SMTP.
 6. **Cloudflare account** for Workers AI embeddings (bge-small).
@@ -242,9 +249,10 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
 5. **AI founder enrichment:** run the model over imported founders' bios (only 74/181 have a background fact)
    with the same verbatim-excerpt rule; reviewed before committing.
 6. ~~Postgres + multi-user~~ done (see Database). ~~Auth~~ done in code and tests (see Sign-in).
-7. **Sign-in end to end:** once the dashboard settings and keys above are in, run the backend with
-   `DB_BACKEND=postgres AUTH_MODE=supabase` and the frontend with `frontend/.env.local`, then click through:
-   demo session, Google sign-in, save demo with Google, test send to a confirmed email, two browsers isolated.
+7. **Sign-in end to end:** the local servers now run with `DB_BACKEND=postgres AUTH_MODE=supabase`. Google
+   sign-in works in a browser (lands back in the app). Still to click through: demo session, save demo with
+   Google, test send to a confirmed email (records the recipient; real delivery waits for Brevo), two browsers
+   isolated.
 8. **Sending + quotas:** Brevo HTTPS transport behind `deliver()`, per-user and global daily caps, per-user AI
    quotas (lower for anonymous), per-user AI caches keyed by model/prompt/schema versions, delete-account
    clears everything.
