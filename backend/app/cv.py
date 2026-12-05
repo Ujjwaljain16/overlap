@@ -343,6 +343,33 @@ def extract_projects(lines: list[str]) -> list[dict]:
     return facts
 
 
+EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[a-z]{2,}", re.I)
+NAME_LINE = re.compile(r"^[A-Za-z][A-Za-z.'-]*(?:\s+[A-Za-z][A-Za-z.'-]*){1,3}$")
+NOT_A_NAME = re.compile(r"\b(resume|résumé|curriculum|vitae|cv|profile|contact)\b", re.I)
+CITIES = {"bengaluru": "Bengaluru", "bangalore": "Bengaluru", "mumbai": "Mumbai", "bombay": "Mumbai",
+          "delhi": "Delhi", "new delhi": "New Delhi", "gurugram": "Gurugram", "gurgaon": "Gurugram",
+          "noida": "Noida", "pune": "Pune", "hyderabad": "Hyderabad", "chennai": "Chennai",
+          "kolkata": "Kolkata", "ahmedabad": "Ahmedabad", "jaipur": "Jaipur", "kochi": "Kochi",
+          "chandigarh": "Chandigarh", "indore": "Indore"}
+
+
+def extract_contact(header: list[str], text: str) -> dict:
+    """Name, email and city as written at the top of the CV, to prefill the form. Empty when unsure."""
+    name = next((line for line in header[:3] if NAME_LINE.match(line) and not NOT_A_NAME.search(line)), "")
+    if name.isupper():
+        name = name.title()
+    email = EMAIL.search("\n".join(header)) or EMAIL.search(text)
+    city = ""
+    for line in header[:8]:
+        for part in re.split(r"[|•·,;/]", line):
+            if part.strip().lower() in CITIES:
+                city = CITIES[part.strip().lower()]
+                break
+        if city:
+            break
+    return {"name": name, "email": email.group(0) if email else "", "city": city}
+
+
 def extract_facts(text: str) -> dict:
     sections = split_sections(text)
     facts: list[dict] = []
@@ -365,5 +392,6 @@ def extract_facts(text: str) -> dict:
             unique.append(f)
     found = sorted(s for s in sections if s != "header")
     missing = [s for s in SECTIONS if s not in sections]
-    return {"facts": unique, "sections_found": found, "sections_missing": missing,
+    return {"facts": unique, "suggested": extract_contact(sections.get("header", []), text),
+            "sections_found": found, "sections_missing": missing,
             "scanned": len(text.strip()) < MIN_TEXT}

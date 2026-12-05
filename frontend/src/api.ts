@@ -30,6 +30,7 @@ export type Profile = {
 }
 export type Proposal = {
   facts: ProfileFact[]
+  suggested?: { name: string; email: string; city: string }
   sections_found: string[]
   sections_missing: string[]
   scanned: boolean

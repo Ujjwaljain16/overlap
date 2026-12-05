@@ -111,3 +111,20 @@ def test_unsupported_files_get_a_clear_message():
         document_to_text(b"\x89PNG....", "photo.png")
     with pytest.raises(CVError, match="Word file"):
         document_to_text(b"PK\x03\x04garbage", "cv.docx")
+
+
+def test_contact_details_come_from_the_cv_header(cvs):
+    _, result = facts_of(cvs["single_column"], "employer")
+    assert result["suggested"] == {"name": "Asha Verma", "email": "asha.verma@example.com", "city": "Bengaluru"}
+
+
+@pytest.mark.parametrize("header, expected", [
+    ("PRIYA NAIR\npriya@example.com • +91 98765 43210 • Bangalore, India",
+     {"name": "Priya Nair", "email": "priya@example.com", "city": "Bengaluru"}),
+    ("Rohan K. Das\nGurgaon | linkedin.com/in/rohan | rohan.das@example.org",
+     {"name": "Rohan K. Das", "email": "rohan.das@example.org", "city": "Gurugram"}),
+    # Nothing that looks like a name, no email, a country rather than a city: suggest nothing.
+    ("Curriculum Vitae\nIndia | Remote", {"name": "", "email": "", "city": ""}),
+])
+def test_contact_details_are_only_what_the_header_says(header, expected):
+    assert extract_facts(header + "\nEducation\nIIT Delhi, B.Tech 2020 - 2024\n")["suggested"] == expected

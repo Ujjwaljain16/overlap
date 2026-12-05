@@ -61,6 +61,13 @@ export default function Background({ go }: { go: Go }) {
   const applyProposal = (p: Proposal) => {
     setProposal(p)
     setFacts((current) => [...current.filter((f) => f.origin !== 'cv'), ...p.facts])
+    // Fill only what's still blank: anything the user already typed wins over what the CV says.
+    const s = p.suggested
+    if (s?.name && !name.trim()) setName(s.name)
+    if (s?.email && !email.trim()) setEmail(s.email)
+    if (s?.city && !answers.city.trim()) setAnswers((a) => ({ ...a, city: s.city }))
+    const cvInterests = p.facts.filter((f) => f.kind === 'interest').map((f) => f.value)
+    if (cvInterests.length && !interestsText.trim()) setInterestsText(cvInterests.join(', '))
     touch()
     toast(p.message, p.facts.length ? 'ok' : 'error')
   }
