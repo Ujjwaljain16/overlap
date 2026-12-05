@@ -31,8 +31,14 @@ HUBS = ["bengaluru", "bangalore", "mumbai", "gurugram", "gurgaon", "delhi", "hyd
 GOOD_STAGES = {"Pre-Seed", "Seed", "Pre-Series A", "Series A", "Pre-Series B", "Series B", "Series C"}
 
 
+NAME_NOISE = re.compile(r"\b(ai|payments?|technologies|technology|tech|labs|inc|india|pvt|private|ltd|limited|"
+                        r"io|app|hq)\b\.?")
+
+
 def norm(name: str) -> str:
-    return re.sub(r"[^a-z0-9]", "", name.lower().replace("technologies", "").replace("labs", ""))
+    """Match key for the same company across datasets ('Cashfree Payments' == 'Cashfree')."""
+    stripped = NAME_NOISE.sub(" ", name.lower())
+    return re.sub(r"[^a-z0-9]", "", stripped) or re.sub(r"[^a-z0-9]", "", name.lower())
 
 
 def sectors_for(text: str) -> list[str]:

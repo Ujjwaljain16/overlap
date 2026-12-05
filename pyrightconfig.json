@@ -1,0 +1,6 @@
+{
+  "executionEnvironments": [{ "root": "backend", "extraPaths": ["backend"] }],
+  "venvPath": "backend",
+  "venv": ".venv",
+  "exclude": ["frontend", "**/node_modules", "backend/.venv", "backend/data"]
+}
