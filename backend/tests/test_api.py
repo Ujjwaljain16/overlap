@@ -1,21 +1,41 @@
 import dataclasses
 import json
+import os
 import uuid
 
 import pytest
 from fastapi.testclient import TestClient
 
 from app.config import load_settings
+from app.db import connect, init_db
 from app.main import create_app
 from tests.fixtures.make_cvs import build_all
 from tests.fixtures.personas import BACKEND, GENERALIST, STUDENT, payload
 
 TEST_INBOX = "me@example.com"
+USER_TABLES = "profile, profile_facts, drafts, deliveries, outreach, events, settings, ai_calls"
+
+
+def _postgres_test_db() -> str | None:
+    """With TEST_DATABASE_URL set, the API tests run against Postgres in a separate `overlap_test` schema:
+    seeded once by the first app start, with the user's tables emptied before every test."""
+    url = os.environ.get("TEST_DATABASE_URL", "").strip()
+    if not url:
+        return None
+    url += ("&" if "?" in url else "?") + "options=-csearch_path%3Doverlap_test"
+    conn = connect(url)
+    try:
+        conn.execute("CREATE SCHEMA IF NOT EXISTS overlap_test")
+        init_db(conn)
+        conn.execute(f"TRUNCATE {USER_TABLES} RESTART IDENTITY")
+    finally:
+        conn.close()
+    return url
 
 
 def make_client(tmp_path, **overrides):
-    base = {"db_path": tmp_path / "t.db", "mail_transport": "capture", "test_inbox": TEST_INBOX,
-            "llm_provider": "none"}
+    base = {"db_path": _postgres_test_db() or tmp_path / "t.db", "mail_transport": "capture",
+            "test_inbox": TEST_INBOX, "llm_provider": "none"}
     settings = dataclasses.replace(load_settings(), **{**base, **overrides})
     return TestClient(create_app(settings))
 

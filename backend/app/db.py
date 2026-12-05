@@ -1,37 +1,61 @@
-"""SQLite access: one connection per request, foreign keys on, explicit transactions."""
+"""Database access: SQLite locally, Postgres (Supabase) when hosted, behind one small connection interface.
+
+The app's SQL is written once, in SQLite's dialect with `?` placeholders. `PgConnection` translates the few
+differences (placeholders, INSERT OR IGNORE, lastrowid, BEGIN IMMEDIATE) so every query runs on both.
+"""
 
 from __future__ import annotations
 
+import re
 import sqlite3
-from collections.abc import Generator
+from collections.abc import Generator, Iterator, Sequence
 from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
+from typing import Any
 
 SCHEMA = Path(__file__).resolve().parent / "schema.sql"
+SCHEMA_PG = Path(__file__).resolve().parent / "schema_pg.sql"
+
+# Tables with an `id` column, so an INSERT can report the new row's id like sqlite3's lastrowid.
+ID_TABLES = {"sources", "companies", "people", "facts", "email_findings", "profile", "profile_facts", "drafts",
+             "deliveries", "events", "ai_calls"}
+INSERT_INTO = re.compile(r"^\s*INSERT\s+(?:OR\s+IGNORE\s+)?INTO\s+(\w+)", re.I)
 
 
 def now() -> str:
     return datetime.now(UTC).isoformat(timespec="seconds")
 
 
-def connect(path: Path | str) -> sqlite3.Connection:
-    conn = sqlite3.connect(str(path), isolation_level=None, check_same_thread=False)
+def is_postgres(target: Path | str) -> bool:
+    return str(target).startswith(("postgres://", "postgresql://"))
+
+
+def connect(target: Path | str) -> Any:
+    """A SQLite path or a Postgres URL. Both return an object with execute() like sqlite3's."""
+    if is_postgres(target):
+        import psycopg
+
+        return PgConnection(psycopg.connect(str(target), autocommit=True, connect_timeout=15))
+    conn = sqlite3.connect(str(target), isolation_level=None, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
     conn.execute("PRAGMA busy_timeout = 5000")
-    if str(path) != ":memory:":
+    if str(target) != ":memory:":
         conn.execute("PRAGMA journal_mode = WAL")
     return conn
 
 
-def init_db(conn: sqlite3.Connection) -> None:
-    conn.executescript(SCHEMA.read_text(encoding="utf-8"))
+def init_db(conn: Any) -> None:
+    if isinstance(conn, PgConnection):
+        conn.raw.execute(SCHEMA_PG.read_text(encoding="utf-8"))
+    else:
+        conn.executescript(SCHEMA.read_text(encoding="utf-8"))
 
 
 @contextmanager
-def transaction(conn: sqlite3.Connection) -> Generator[sqlite3.Connection]:
-    """BEGIN IMMEDIATE so concurrent writers queue instead of failing half-way."""
+def transaction(conn: Any) -> Generator[Any]:
+    """BEGIN IMMEDIATE (SQLite) so concurrent writers queue instead of failing half-way; plain BEGIN on Postgres."""
     conn.execute("BEGIN IMMEDIATE")
     try:
         yield conn
@@ -40,3 +64,131 @@ def transaction(conn: sqlite3.Connection) -> Generator[sqlite3.Connection]:
         raise
     else:
         conn.execute("COMMIT")
+
+
+@contextmanager
+def open_db(target: Path | str) -> Generator[Any]:
+    """For requests: SQLite opens a file connection; Postgres borrows from a pool (a new TLS connection to
+    the hosted database takes about a second, far too slow per request)."""
+    if not is_postgres(target):
+        conn = connect(target)
+        try:
+            yield conn
+        finally:
+            conn.close()
+        return
+    with _pool(str(target)).connection() as raw:
+        yield PgConnection(raw)
+
+
+_pools: dict[str, Any] = {}
+
+
+def _pool(url: str) -> Any:
+    if url not in _pools:
+        from psycopg_pool import ConnectionPool
+
+        _pools[url] = ConnectionPool(url, min_size=1, max_size=5, open=True, timeout=15,
+                                     kwargs={"autocommit": True, "connect_timeout": 15})
+    return _pools[url]
+
+
+# ---------- Postgres ----------
+
+class Row(tuple):
+    """Readable by index or by column name, and convertible with dict(), like sqlite3.Row."""
+
+    _names: tuple[str, ...] = ()
+
+    def __new__(cls, values: Sequence, names: tuple[str, ...]) -> Row:
+        row = super().__new__(cls, values)
+        row._names = names
+        return row
+
+    def __getitem__(self, key: Any) -> Any:  # type: ignore[override]
+        if isinstance(key, str):
+            return super().__getitem__(self._names.index(key))
+        return super().__getitem__(key)
+
+    def keys(self) -> list[str]:
+        return list(self._names)
+
+
+def _row_factory(cursor: Any) -> Any:
+    names = tuple(d.name for d in cursor.description) if cursor.description else ()
+    return lambda values: Row(values, names)
+
+
+def translate(sql: str) -> str:
+    """SQLite dialect to Postgres: `?` to `%s` outside string literals, literal % escaped, INSERT OR IGNORE."""
+    out, in_str = [], False
+    for ch in sql:
+        if ch == "'":
+            in_str = not in_str
+            out.append(ch)
+        elif ch == "?" and not in_str:
+            out.append("%s")
+        elif ch == "%":
+            out.append("%%")
+        else:
+            out.append(ch)
+    sql = "".join(out)
+    if re.match(r"^\s*INSERT\s+OR\s+IGNORE\s+INTO", sql, re.I):
+        sql = re.sub(r"^\s*INSERT\s+OR\s+IGNORE\s+INTO", "INSERT INTO", sql, flags=re.I) + " ON CONFLICT DO NOTHING"
+    m = INSERT_INTO.match(sql)
+    if m and m.group(1).lower() in ID_TABLES and not re.search(r"\bRETURNING\b", sql, re.I):
+        sql += " RETURNING id"
+    return sql
+
+
+class PgCursor:
+    def __init__(self, cursor: Any, returning_id: bool) -> None:
+        self._cur = cursor
+        self._buffer: list | None = None
+        self.lastrowid = None
+        if returning_id and cursor.description:
+            self._buffer = cursor.fetchall()
+            if self._buffer:
+                self.lastrowid = self._buffer[0][0]
+
+    @property
+    def rowcount(self) -> int:
+        return self._cur.rowcount
+
+    def fetchone(self) -> Row | None:
+        if self._buffer is not None:
+            return self._buffer.pop(0) if self._buffer else None
+        return self._cur.fetchone() if self._cur.description else None
+
+    def fetchall(self) -> list[Row]:
+        if self._buffer is not None:
+            rows, self._buffer = self._buffer, []
+            return rows
+        return self._cur.fetchall() if self._cur.description else []
+
+    def __iter__(self) -> Iterator[Row]:
+        return iter(self.fetchall())
+
+
+class PgConnection:
+    """Wraps a psycopg connection (autocommit; transaction() issues BEGIN/COMMIT itself)."""
+
+    def __init__(self, raw: Any) -> None:
+        self.raw = raw
+        self.raw.row_factory = _row_factory
+
+    def execute(self, sql: str, params: Sequence = ()) -> PgCursor:
+        if re.fullmatch(r"\s*BEGIN\s+IMMEDIATE\s*", sql, re.I):
+            sql = "BEGIN"
+        pg_sql = translate(sql)
+        returning_id = pg_sql.rstrip().endswith("RETURNING id") and not sql.rstrip().upper().endswith("RETURNING ID")
+        cur = self.raw.cursor()
+        cur.execute(pg_sql, tuple(params))
+        return PgCursor(cur, returning_id)
+
+    def executemany(self, sql: str, rows: Sequence[Sequence]) -> None:
+        with self.raw.cursor() as cur:
+            cur.executemany(translate(sql).removesuffix(" RETURNING id"), [tuple(r) for r in rows])
+
+    def close(self) -> None:
+        self.raw.close()

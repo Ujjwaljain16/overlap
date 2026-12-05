@@ -30,7 +30,7 @@ LLM_DEFAULTS = {
 
 @dataclass(frozen=True)
 class Settings:
-    db_path: Path
+    db_path: Path | str  # a SQLite file, or the Postgres URL when DB_BACKEND=postgres
     test_inbox: str
     mail_transport: str  # "capture" (default, no credentials) or "smtp"
     smtp_host: str
@@ -56,8 +56,17 @@ def load_settings() -> Settings:
     if provider not in LLM_DEFAULTS and provider != "none":
         raise ValueError("LLM_PROVIDER must be 'groq', 'ollama' or 'none'")
     base_url, model = LLM_DEFAULTS.get(provider, ("", ""))
+    backend = os.environ.get("DB_BACKEND", "sqlite").lower()
+    if backend == "postgres":
+        if not os.environ.get("DATABASE_URL"):
+            raise ValueError("DB_BACKEND=postgres needs DATABASE_URL")
+        db: Path | str = os.environ["DATABASE_URL"].strip()
+    elif backend == "sqlite":
+        db = Path(os.environ.get("OVERLAP_DB", BACKEND_DIR / "data" / "overlap.db"))
+    else:
+        raise ValueError("DB_BACKEND must be 'sqlite' or 'postgres'")
     return Settings(
-        db_path=Path(os.environ.get("OVERLAP_DB", BACKEND_DIR / "data" / "overlap.db")),
+        db_path=db,
         test_inbox=os.environ.get("TEST_INBOX", "you@example.com"),
         mail_transport=transport,
         smtp_host=os.environ.get("SMTP_HOST", "smtp.gmail.com"),

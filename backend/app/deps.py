@@ -7,7 +7,7 @@ from collections.abc import Generator
 from fastapi import Depends, Request
 
 from app.config import Settings
-from app.db import connect
+from app.db import open_db
 
 
 def get_settings(request: Request) -> Settings:
@@ -15,8 +15,5 @@ def get_settings(request: Request) -> Settings:
 
 
 def get_conn(settings: Settings = Depends(get_settings)) -> Generator:  # noqa: B008
-    conn = connect(settings.db_path)
-    try:
+    with open_db(settings.db_path) as conn:
         yield conn
-    finally:
-        conn.close()
