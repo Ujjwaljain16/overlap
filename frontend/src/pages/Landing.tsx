@@ -178,7 +178,7 @@ export default function Landing() {
           <strong>Overlap</strong> ranks founders worth your time and drafts short, honest emails from the things you genuinely
           have in common.
         </p>
-        <a href="#background" className="lp-cta">
+        <a href="#start" className="lp-cta">
           Try it out <span aria-hidden>→</span>
         </a>
         <div className="lp-hero-window">
@@ -285,7 +285,7 @@ export default function Landing() {
               <span>Statuses, notes, follow-ups and a timeline.</span>
             </li>
           </ul>
-          <a href="#background" className="lp-cta block">
+          <a href="#start" className="lp-cta block">
             Get started
           </a>
         </div>
@@ -303,7 +303,7 @@ export default function Landing() {
 
       <section className="lp-final">
         <h2>Upload your CV and see who you overlap with.</h2>
-        <a href="#background" className="lp-cta">
+        <a href="#start" className="lp-cta">
           Get started <span aria-hidden>→</span>
         </a>
       </section>

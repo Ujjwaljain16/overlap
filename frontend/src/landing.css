@@ -146,3 +146,29 @@
   .lp-hero-window { padding: 10px; margin-top: 50px; }
 }
 @media (prefers-reduced-motion: reduce) { .lp-cta { transition: none; } }
+
+/* Get-started step */
+.st { min-height: 100vh; background: radial-gradient(70% 50% at 50% 0%, #e3f0ec, transparent 70%), #f6f5f1; color: var(--lp-ink, #13201d); }
+.st-head { padding: 24px clamp(20px, 5vw, 48px); }
+.st-logo { color: #13201d; font-weight: 700; font-size: 22px; letter-spacing: -.02em; text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+.st-logo .lp-mark { color: #1f6b5c; }
+.st-main { display: grid; place-items: start center; padding: 4vh 20px 60px; }
+.st-card { width: min(440px, 100%); }
+.st-card h1 { font-family: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif; font-weight: 400; font-size: 36px; margin: 0 0 8px; letter-spacing: -.01em; }
+.st-sub { color: #4d5a57; margin: 0 0 26px; font-size: 15px; }
+.st-field { display: block; margin: 0 0 14px; }
+.st-field input { width: 100%; font: inherit; font-size: 17px; padding: 15px 16px; border-radius: 10px; border: 1px solid #dedbd3; background: white; }
+.st-field input:focus { outline: 2px solid #1f6b5c; outline-offset: 0; border-color: transparent; }
+.st-submit { width: 100%; font: inherit; font-size: 17px; font-weight: 600; color: white; background: #1f6b5c; border: 0; border-radius: 10px; padding: 15px; cursor: pointer; }
+.st-submit:hover:not(:disabled) { background: #185649; }
+.st-submit:disabled { opacity: .6; cursor: default; }
+.st-submit:focus-visible { outline: 2px solid #13201d; outline-offset: 2px; }
+.st-error { color: #a3302a; background: #fbe9e7; border-radius: 8px; padding: 9px 12px; margin: 0 0 14px; font-size: 14px; }
+.st-divider { display: flex; align-items: center; gap: 12px; margin: 28px 0 18px; color: #6b6f76; font-size: 13px; }
+.st-divider::before, .st-divider::after { content: ''; flex: 1; height: 1px; background: #dedbd3; }
+.st-points { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+.st-points li { display: flex; gap: 12px; align-items: flex-start; background: #ecebe6; border-radius: 10px; padding: 12px 14px; font-size: 14px; color: #33403d; }
+.st-points li span { width: 18px; text-align: center; flex: none; }
+.st-alt { margin-top: 22px; font-size: 14px; color: #4d5a57; }
+.st-alt a { color: #13201d; font-weight: 600; text-decoration: underline; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

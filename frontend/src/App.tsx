@@ -7,6 +7,7 @@ import Messages from './pages/Messages'
 import Outreach from './pages/Outreach'
 import Data from './pages/Data'
 import Landing from './pages/Landing'
+import Start from './pages/Start'
 
 const PAGES = [
   { id: 'background', label: 'Background', hint: 'Your CV and goals' },
@@ -15,13 +16,13 @@ const PAGES = [
   { id: 'outreach', label: 'Outreach', hint: 'Pipeline and follow-ups' },
   { id: 'data', label: 'Data', hint: 'Startups and sources' },
 ] as const
-type PageId = (typeof PAGES)[number]['id'] | 'home'
+type PageId = (typeof PAGES)[number]['id'] | 'home' | 'start'
 
 /** Hash routes: #discover, #discover/12 (dossier open), #messages/3 (draft open). */
 function useRoute(): [PageId, number | null, (page: PageId, id?: number | null) => void] {
   const parse = () => {
     const [page, id] = window.location.hash.replace('#', '').split('/')
-    const known = PAGES.some((p) => p.id === page) ? (page as PageId) : 'home'
+    const known = PAGES.some((p) => p.id === page) || page === 'start' ? (page as PageId) : 'home'
     return [known, id ? Number(id) : null] as const
   }
   const [route, setRoute] = useState(parse)
@@ -57,6 +58,7 @@ export default function App() {
   }, [page])
 
   if (page === 'home') return <Landing />
+  if (page === 'start') return <Start />
 
   return (
     <ToastProvider>
