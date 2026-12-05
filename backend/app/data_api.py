@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from app.config import Settings
 from app.db import transaction
 from app.deps import get_conn, get_settings
+from app.llm import LLM
 from app.matching import load_founders
 from app.people_api import current_alpha
 from pipeline.build import BACKGROUND_KINDS
@@ -79,4 +80,5 @@ def health(conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
            settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
     conn.execute("SELECT 1").fetchone()
     return {"db": "ok", "transport": settings.mail_transport, "test_inbox": settings.test_inbox,
-            "smtp_configured": bool(settings.smtp_user and settings.smtp_password), "llm": "off"}
+            "smtp_configured": bool(settings.smtp_user and settings.smtp_password),
+            "llm": LLM(settings).name if LLM(settings).enabled else "off"}

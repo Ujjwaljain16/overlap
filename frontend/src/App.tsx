@@ -82,6 +82,9 @@ export default function App() {
                   Test inbox: {health.test_inbox}
                 </span>
                 <span className="badge">Transport: {health.transport}</span>
+                <span className="badge" title="Writes the emails; without it the template is used">
+                  AI: {health.llm === 'off' ? 'off (template)' : health.llm}
+                </span>
               </>
             )}
           </div>
