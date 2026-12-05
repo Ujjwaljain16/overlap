@@ -68,3 +68,46 @@ def test_institution_aliases(text, expected):
 def test_employer_key_ignores_suffixes_and_aliases():
     assert employer_key("Razorpay Software Pvt. Ltd.") == employer_key("Razorpay")
     assert employer_key("Facebook") == employer_key("Meta")
+
+
+@pytest.mark.parametrize("name", list(__import__("tests.fixtures.cv_texts", fromlist=["CASES"]).CASES))
+def test_real_world_layouts(name):
+    from tests.fixtures.cv_texts import CASES
+    text, must_have, must_not = CASES[name]
+    result = extract_facts(text)
+    got = {(f["kind"], f["value"]) for f in result["facts"]}
+    assert must_have <= got, f"missing {must_have - got}; got {sorted(got)}"
+    values = {f["value"] for f in result["facts"]}
+    assert not (must_not & values), f"should not extract {must_not & values}"
+    assert all(f["excerpt"] for f in result["facts"])
+
+
+def make_docx(paragraphs):
+    import io
+    import zipfile
+    from xml.sax.saxutils import escape
+    body = "".join(f'<w:p><w:r><w:t xml:space="preserve">{escape(p)}</w:t></w:r></w:p>' for p in paragraphs)
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as z:
+        z.writestr("[Content_Types].xml", "<Types/>")
+        z.writestr("word/document.xml", f'<w:document xmlns:w="w"><w:body>{body}</w:body></w:document>')
+    return buf.getvalue()
+
+
+def test_word_and_text_files_are_read():
+    from app.cv import document_to_text
+    from tests.fixtures.cv_texts import COMPANY_FIRST
+    docx = make_docx(COMPANY_FIRST.splitlines())
+    for data, name in ((docx, "cv.docx"), (COMPANY_FIRST.encode(), "cv.txt")):
+        got = {(f["kind"], f["value"]) for f in extract_facts(document_to_text(data, name))["facts"]}
+        assert {("employer", "Razorpay"), ("education", "BITS Pilani")} <= got, name
+
+
+def test_unsupported_files_get_a_clear_message():
+    from app.cv import document_to_text
+    with pytest.raises(CVError, match=r"\.doc files"):
+        document_to_text(b"\xd0\xcf\x11\xe0rest", "cv.doc")
+    with pytest.raises(CVError, match="PDF, a Word file"):
+        document_to_text(b"\x89PNG....", "photo.png")
+    with pytest.raises(CVError, match="Word file"):
+        document_to_text(b"PK\x03\x04garbage", "cv.docx")

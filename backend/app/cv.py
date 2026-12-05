@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import io
 import re
+import zipfile
+from html import unescape
 
 from pypdf import PdfReader
 
@@ -73,9 +75,19 @@ def normalise_institution(text: str) -> str | None:
     for alias, canonical in INSTITUTION_ALIASES.items():
         if re.search(r"\b" + re.escape(alias) + r"\b", low):
             return canonical
+    m = re.search(r"\b(nit|iiit|iim|national institute of technology|indian institute of management)"
+                  r"[\s,\-]+([a-z]+)", low)
+    if m and m.group(2) not in ("of", "in", "and", "the"):
+        short = {"national institute of technology": "nit", "indian institute of management": "iim"}.get(
+            m.group(1), m.group(1))
+        city = NIT_CITY.get(m.group(2), m.group(2))
+        return f"{short.upper()} {city.title()}"
     m = GENERIC_INSTITUTION.search(text)
     return m.group(1).strip() if m else None
 
+
+NIT_CITY = {"karnataka": "surathkal", "nitk": "surathkal", "tiruchirappalli": "trichy", "trichy": "trichy",
+            "kozhikode": "calicut", "bangalore": "bangalore", "bengaluru": "bangalore"}
 
 COMPANY_NOISE = re.compile(r"\b(pvt|private|ltd|limited|inc|llc|technologies|technology|labs|software|india|corp|"
                            r"corporation|co)\b\.?", re.I)
@@ -89,17 +101,98 @@ def employer_key(name: str) -> str:
 
 # ---------- section detection ----------
 
+def docx_to_text(data: bytes) -> str:
+    """Paragraph text from a .docx (a zip of XML), without another dependency."""
+    try:
+        with zipfile.ZipFile(io.BytesIO(data)) as z:
+            info = z.getinfo("word/document.xml")
+            if info.file_size > 20 * MAX_BYTES:  # a zip bomb, not a CV
+                raise CVError("That Word file is too large to read.")
+            xml = z.read(info).decode("utf-8", errors="replace")
+    except (zipfile.BadZipFile, KeyError) as exc:
+        raise CVError("We couldn't read this Word file. Try saving it again as .docx or PDF.") from exc
+    paragraphs = []
+    for para in re.findall(r"<w:p[ >].*?</w:p>", xml, re.S):
+        para = re.sub(r"<w:tab/>|<w:br/>", " ", para)
+        paragraphs.append(unescape("".join(re.findall(r"<w:t[^>]*>([^<]*)</w:t>", para))))
+    return "\n".join(paragraphs)[:MAX_CHARS]
+
+
+def document_to_text(data: bytes, filename: str = "") -> str:
+    """PDF, Word (.docx) or plain text, picked by content rather than by the file name."""
+    if len(data) > MAX_BYTES:
+        raise CVError("The file is larger than 5 MB.")
+    name = filename.lower()
+    if data.startswith(b"%PDF"):
+        return pdf_to_text(data)
+    if data.startswith(b"PK"):
+        return docx_to_text(data)
+    if data.startswith(bytes.fromhex("d0cf11e0")) or name.endswith(".doc"):
+        raise CVError("Old .doc files aren't supported. Save it as .docx or PDF and upload again.")
+    if name.endswith((".txt", ".md")):
+        try:
+            return data.decode("utf-8")[:MAX_CHARS]
+        except UnicodeDecodeError:
+            return data.decode("latin-1")[:MAX_CHARS]
+    raise CVError("Upload a PDF, a Word file (.docx) or a .txt file.")
+
+
 SECTIONS = {
-    "education": ("education", "academics", "academic background", "academic details", "qualifications"),
+    "education": ("education", "academics", "academic background", "academic details", "qualifications",
+                  "academic qualifications", "educational qualifications", "education details"),
     "experience": ("experience", "work experience", "professional experience", "employment", "work history",
-                   "internships", "internship experience", "internship"),
-    "projects": ("projects", "personal projects", "academic projects", "key projects", "side projects"),
-    "skills": ("skills", "technical skills", "tech stack", "technologies", "core competencies", "tools"),
+                   "internships", "internship experience", "internship", "research experience",
+                   "industry experience", "employment history", "career history", "professional background",
+                   "relevant experience", "experience and internships", "work"),
+    "projects": ("projects", "personal projects", "academic projects", "key projects", "side projects",
+                 "selected projects", "research", "research projects", "open source", "open source contributions",
+                 "notable projects", "technical projects"),
+    "skills": ("skills", "technical skills", "tech stack", "technologies", "core competencies", "tools",
+               "skill set", "skillset", "skills and tools", "technical expertise", "key skills", "expertise",
+               "tools and technologies", "programming skills", "frameworks"),
     "interests": ("interests", "hobbies", "hobbies and interests", "extracurricular", "extracurriculars",
-                  "activities", "extra-curricular activities"),
+                  "activities", "extra-curricular activities", "extracurricular activities", "personal interests",
+                  "other interests", "interests and hobbies"),
 }
+# Headings we recognise so their lines don't leak into the section above, but don't extract from.
+IGNORED = ("summary", "profile", "objective", "about", "about me", "career objective", "professional summary",
+           "certifications", "certificates", "certification", "courses", "coursework", "relevant coursework",
+           "achievements", "awards", "honours", "honors", "awards and achievements", "accomplishments",
+           "publications", "papers", "patents", "positions of responsibility", "leadership", "volunteering",
+           "volunteer experience", "languages", "references", "contact", "contact information", "declaration",
+           "teaching", "teaching experience", "talks", "conferences", "scholarships", "personal details",
+           "personal information", "links", "training", "trainings", "workshops")
 HEADER_LOOKUP = {name: section for section, names in SECTIONS.items() for name in names}
-BULLET = re.compile(r"^\s*[•\-*·▪●◦–]\s*")
+HEADER_LOOKUP.update({name: "ignored" for name in IGNORED})
+BULLET = re.compile(r"^\s*[•\-*·▪●◦–►➢✓]\s*")
+DECORATION = re.compile(r"^[\s\d.)(IVX]*[.)]\s+|^[\s#=_*~|►▪●•\-–—:]+|[\s#=_*~|►▪●•\-–—:]+$")
+
+
+def _heading_key(line: str) -> str:
+    text = DECORATION.sub("", line.strip())
+    text = DECORATION.sub("", text)
+    words = re.split(r"\s{2,}", text)
+    if all(re.fullmatch(r"(?:\S )+\S", w) for w in words):  # "E D U C A T I O N" from letter-spaced headings
+        text = " ".join(w.replace(" ", "") for w in words)
+    return re.sub(r"\s+", " ", text.lower().replace("&", "and")).strip(" :")
+
+
+def heading_of(line: str) -> str | None:
+    """The section a heading line starts ('experience', 'ignored', ...), or None if it isn't a heading."""
+    key = _heading_key(line)
+    if not key or len(key.split()) > 5:
+        return None
+    if key in HEADER_LOOKUP:
+        return HEADER_LOOKUP[key]
+    # "Education and Certifications", "Work Experience / Internships": the first part we know decides.
+    parts = [p.strip() for p in re.split(r"\s+and\s+|/|,", key) if p.strip()]
+    known = [HEADER_LOOKUP.get(p) for p in parts]
+    if len(parts) > 1 and all(known):
+        return next((k for k in known if k != "ignored"), "ignored")
+    return None
+
+
+INLINE_HEADING = re.compile(r"^\s*([A-Za-z][A-Za-z &/-]{2,40}?)\s*:\s*(\S.*)$")
 
 
 def split_sections(text: str) -> dict[str, list[str]]:
@@ -109,30 +202,59 @@ def split_sections(text: str) -> dict[str, list[str]]:
         line = raw.strip()
         if not line:
             continue
-        key = re.sub(r"[:\s]+$", "", line).lower()
-        if len(key.split()) <= 4 and key in HEADER_LOOKUP:
-            current = HEADER_LOOKUP[key]
+        section = heading_of(line)
+        if section:
+            current = section
             out.setdefault(current, [])
             continue
+        inline = INLINE_HEADING.match(line)
+        if inline:
+            # "Skills: Python, React" starts a section on the same line. Sub-labels such as "Languages:" or
+            # "Tools:" map to Skills or to an ignored heading, so they keep the current section.
+            section = HEADER_LOOKUP.get(_heading_key(inline.group(1)))
+            if section and section != "ignored":
+                current = section
         out.setdefault(current, []).append(line)
+    out.pop("ignored", None)
     return out
 
 
 # ---------- extractors ----------
 
 MONTH = r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?"
-DATE_RANGE = re.compile(rf"\(?\s*(?:{MONTH}\s*)?(?:19|20)\d\d\s*(?:[-–—to]+\s*(?:(?:{MONTH}\s*)?(?:19|20)\d\d|present|"
-                        rf"current|now))?\s*\)?", re.I)
+_WHEN = rf"(?:(?:{MONTH}|summer|winter|spring|fall|autumn)\s*'?|(?:0?[1-9]|1[0-2])\s*[/.-]\s*)?(?:19|20)\d\d"
+DATE_RANGE = re.compile(rf"\(?\s*{_WHEN}\s*(?:(?:[-–—]|to)+\s*(?:{_WHEN}|present|current|now|till date|ongoing))?"
+                        rf"\s*\)?", re.I)
+DURATION = re.compile(r"[·•]?\s*\d+\s*(?:yrs?|years?|mos?|months?)\b(?:\s*\d+\s*(?:mos?|months?)\b)?", re.I)
 ROLE_WORDS = re.compile(r"\b(engineer|developer|intern|sde|analyst|manager|scientist|lead|consultant|designer|"
                         r"founder|co-founder|researcher|associate|architect|programmer|trainee|fellow|"
                         r"assistant|head|director|specialist)\b", re.I)
-LOCATION_WORDS = re.compile(r"^(remote|hybrid|on-?site|bengaluru|bangalore|mumbai|delhi|new delhi|gurugram|gurgaon|"
-                            r"noida|pune|hyderabad|chennai|kolkata|india|usa|singapore|london|san francisco)$", re.I)
+LOCATION_WORDS = re.compile(
+    r"^(remote|hybrid|on-?site|bengaluru|bangalore|mumbai|delhi|new delhi|gurugram|gurgaon|noida|pune|hyderabad|"
+    r"chennai|kolkata|ahmedabad|jaipur|kochi|chandigarh|indore|india|usa|us|uk|singapore|london|san francisco|"
+    r"new york|seattle|dubai|berlin|toronto|karnataka|tamil nadu|maharashtra|telangana|kerala|west bengal|"
+    r"uttar pradesh|haryana|gujarat|rajasthan|delhi ncr|ncr|california|united states|united kingdom)$", re.I)
 PARTS = re.compile(r"\s+(?:at|@)\s+|\s*[|–—]\s*|\s+-\s+|,\s*")
 
 
 def _strip_dates(line: str) -> str:
-    return DATE_RANGE.sub(" ", line).strip(" ,|–—-")
+    return DURATION.sub(" ", DATE_RANGE.sub(" ", line)).strip(" ,|–—-·•()")
+
+
+SENTENCE_START = re.compile(r"^(?:built|developed|implemented|designed|created|used|using|worked|led|wrote|"
+                            r"deployed|achieved|improved|reduced|increased|integrated|trained|managed|owned|"
+                            r"collaborated|responsible|a|an|the|this|it|my|we|i)\b", re.I)
+
+
+def _is_sentence(line: str) -> bool:
+    body = BULLET.sub("", line).strip()
+    return bool(SENTENCE_START.match(body)) or (body.endswith(".") and len(body.split()) > 4) \
+        or len(body.split()) > 14
+
+
+def _is_location(text: str) -> bool:
+    parts = [p.strip() for p in re.split(r",|·", text) if p.strip()]
+    return bool(parts) and all(LOCATION_WORDS.match(p) for p in parts)
 
 
 def _company_part(line: str) -> tuple[str | None, bool]:
@@ -140,29 +262,44 @@ def _company_part(line: str) -> tuple[str | None, bool]:
     parts = [p.strip() for p in PARTS.split(_strip_dates(line)) if p and p.strip()]
     has_role = any(ROLE_WORDS.search(p) for p in parts)
     for p in parts:
-        if not ROLE_WORDS.search(p) and not LOCATION_WORDS.match(p) and len(p) <= 60 and re.search(r"[A-Za-z]", p):
+        if not ROLE_WORDS.search(p) and not _is_location(p) and len(p) <= 60 and re.search(r"[A-Za-z]", p):
             return p, has_role
     return None, has_role
 
 
 def extract_employers(lines: list[str]) -> list[dict]:
+    """Handles 'Role at Company (dates)', 'Company | Role | dates', and role and company on separate lines
+    in either order (including LinkedIn's role / company / dates / location blocks)."""
     facts = []
-    headers = [ln for ln in lines if not BULLET.match(ln)]
-    i = 0
-    while i < len(headers):
+    headers = [ln for ln in lines if not BULLET.match(ln) and not _is_sentence(ln)]
+    used: set[int] = set()
+
+    def company_line(i: int) -> str | None:
+        if i < 0 or i >= len(headers) or i in used:
+            return None
         line = headers[i]
+        company, has_role = _company_part(line)
+        if has_role or not company or _is_location(_strip_dates(line)):
+            return None
+        return company
+
+    for i, line in enumerate(headers):
+        if i in used:
+            continue
         company, has_role = _company_part(line)
         has_date = bool(DATE_RANGE.search(line))
         if company and (has_role or has_date):
             facts.append({"kind": "employer", "value": company, "excerpt": line, "section": "experience"})
-        elif has_role and not company and i + 1 < len(headers):
-            nxt = headers[i + 1]
-            company, _ = _company_part(nxt)
-            if company:
-                facts.append({"kind": "employer", "value": company, "excerpt": f"{line} / {nxt}",
-                              "section": "experience"})
-                i += 1
-        i += 1
+            used.add(i)
+        elif has_role and not company:
+            for j in (i - 1, i + 1):
+                found = company_line(j)
+                if found:
+                    first, second = sorted((i, j))
+                    facts.append({"kind": "employer", "value": found,
+                                  "excerpt": f"{headers[first]} / {headers[second]}", "section": "experience"})
+                    used.update((i, j))
+                    break
     return facts
 
 
@@ -182,7 +319,7 @@ def _split_list(lines: list[str]) -> list[tuple[str, str]]:
     for line in lines:
         body = BULLET.sub("", line)
         body = body.split(":", 1)[1] if re.match(r"^[\w /&+-]{2,30}:", body) else body
-        for token in re.split(r"[,;|•/]|\s{2,}", body):
+        for token in re.split(r"[,;|•·/]|\s{2,}", body):
             token = token.strip(" .")
             if 1 <= len(token) <= 40 and len(token.split()) <= 4:
                 items.append((token, line))
@@ -193,7 +330,7 @@ def extract_projects(lines: list[str]) -> list[dict]:
     facts: list[dict] = []
     current: dict | None = None
     for line in lines:
-        if BULLET.match(line) and current is not None:
+        if (BULLET.match(line) or _is_sentence(line)) and current is not None:
             current["excerpt"] = (current["excerpt"] + " " + BULLET.sub("", line))[:300]
             continue
         title = re.split(r"\s+[–—|-]\s+|:\s", _strip_dates(BULLET.sub("", line)), maxsplit=1)[0].strip()
