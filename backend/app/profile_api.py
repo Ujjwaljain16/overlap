@@ -10,9 +10,12 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from pydantic import BaseModel, Field, field_validator
 
+from app.config import Settings
 from app.cv import MAX_BYTES, CVError, document_to_text, extract_facts
+from app.cv_ai import ai_facts, merge
 from app.db import now, transaction
-from app.deps import get_conn
+from app.deps import get_conn, get_settings
+from app.llm import LLM
 
 router = APIRouter(tags=["profile"])
 
@@ -82,8 +85,11 @@ def _store_cv_text(conn: sqlite3.Connection, text: str) -> None:
                      (text, now()))
 
 
-def _proposal(text: str) -> dict:
+def _proposal(text: str, llm: LLM) -> dict:
     result = extract_facts(text)
+    if not result["scanned"]:
+        extra, result["ai"] = ai_facts(llm, text)
+        result["facts"] = merge(result["facts"], extra)
     if result["scanned"]:
         result["message"] = ("We couldn't read text from this file (a scanned PDF?). Paste your CV as text "
                              "instead, or enter your details below.")
@@ -102,21 +108,23 @@ def get_profile(conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: 
 
 
 @router.post("/profile/cv")
-async def upload_cv(file: UploadFile, conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
+async def upload_cv(file: UploadFile, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
+                    settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
     data = await file.read(MAX_BYTES + 1)
     try:
         text = document_to_text(data, file.filename or "")
     except CVError as exc:
         raise HTTPException(400, str(exc)) from exc
     _store_cv_text(conn, text)
-    return _proposal(text)
+    return _proposal(text, LLM(settings, conn))
 
 
 @router.post("/profile/text")
-def paste_profile(body: TextIn, conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
-    """For people without a CV PDF: paste a profile or CV as text."""
+def paste_profile(body: TextIn, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
+                  settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
+    """For people without a CV file: paste a profile or CV as text."""
     _store_cv_text(conn, body.text)
-    return _proposal(body.text)
+    return _proposal(body.text, LLM(settings, conn))
 
 
 @router.put("/profile")

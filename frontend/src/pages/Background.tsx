@@ -164,7 +164,7 @@ export default function Background({ go }: { go: Go }) {
           <button className="btn ghost" onClick={() => setShowPaste((s) => !s)}>
             …or paste your profile as text
           </button>
-          <span className="muted small">PDF, Word (.docx) or .txt, up to 5 MB. Nothing leaves your machine.</span>
+          <span className="muted small">PDF, Word (.docx) or .txt, up to 5 MB. Saved only in your local database; if an AI model is switched on (see the sidebar), the text is also sent to it to read your CV.</span>
         </div>
         {showPaste && (
           <div className="paste">
