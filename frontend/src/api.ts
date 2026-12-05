@@ -116,7 +116,8 @@ export type Draft = {
   subject: string
   body: string
   facts_used: { sentence: string; facts: { side: 'you' | 'them'; kind: string; value: string; excerpt?: string | null; sources?: Source[] }[] }[]
-  generator: string
+  generator: 'ai' | 'template'
+  ai: { model: string; attempts: number; latency_ms: number; tokens: number; errors: string[]; fallback_reason: string | null } | null
   edited: boolean
   created_at: string
   updated_at: string

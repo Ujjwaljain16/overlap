@@ -117,6 +117,20 @@ function Editor({ id, onChange }: { id: number; onChange: () => void }) {
         <p className="notice warn">No shared background was found, so this is a company-interest email. It doesn't claim a connection.</p>
       )}
 
+      <p className={`notice ${draft.generator === 'ai' ? '' : 'warn'}`} data-testid="draft-origin">
+        {draft.edited ? (
+          <strong>Edited by you. </strong>
+        ) : null}
+        {draft.generator === 'ai' ? (
+          <>
+            Written by AI ({draft.ai?.model}) and checked against the facts below. The checks lower the risk of an invented claim but
+            can't rule it out, so read it before sending.
+          </>
+        ) : (
+          <>Template email{draft.ai?.fallback_reason ? ` (AI not used: ${draft.ai.fallback_reason})` : ''}. Every sentence comes from a fact.</>
+        )}
+      </p>
+
       <label>
         Subject
         <input value={subject} maxLength={200} onChange={(e) => setSubject(e.target.value)} />
@@ -256,6 +270,7 @@ export default function Messages({ go, openId }: { go: Go; openId: number | null
                         <strong>{d.person.name}</strong>
                         <small>{d.person.company}</small>
                         <small className="muted">
+                          {d.generator === 'ai' ? 'AI · ' : 'template · '}
                           {d.edited ? 'edited · ' : ''}
                           {d.deliveries.length ? `${d.deliveries.length} test sent` : 'not sent'}
                         </small>
