@@ -149,3 +149,40 @@ self/empty-praise words, graduate/alum, interests that only appear in company fa
 **Caveats:** one person wrote the personas, the checker and the hand check. "About 10" is my count; several
 are judgment calls (is "React expertise" an overclaim for someone who lists React as a skill? I counted it).
 The rerun with the new checker and the 120B comparison are E7 run 2.
+
+## E7 run 2. GPT-OSS 20B vs 120B with the stricter checker (5 Dec)
+**Method:** same 30 persona × founder pairs as run 1, both models on Groq's free tier, checker with the run-1
+rules. Rate-limited emails wait 60 s and are generated again, so the free tier's per-minute cap doesn't count
+against a model. I read every email that passed. Reports: `docs/experiments/e7_run2_gpt-oss-20b.md`,
+`e7_run2_gpt-oss-120b.md`.
+
+| | GPT-OSS 20B | GPT-OSS 120B |
+|---|---|---|
+| Passed the checker (AI email) | 22/30 (73%) | 25/30 (83%) |
+| First try / after one retry | 8 / 14 | 8 / 17 |
+| Template fallback (failed checks twice) | 8 | 5 |
+| Latency per email incl. retry, p50 / p95 | 2.1 s / 11.4 s | 3.5 s / 22.3 s |
+| Tokens per email (mean) | 2,175 | 2,454 |
+| Words per AI email (mean) | 77 | 79 |
+| Hand check: passed emails with an unsupported claim | 3/22 | 4/25 |
+| Hand check: skill attached to a project the CV lists separately | ~6 | ~4 |
+
+The stricter checker cut the run-1 hand-check rate (about 10/24) to about 1 in 7 for both models, at the cost of
+more retries and fallbacks for 20B (80% → 73% AI-written).
+
+**What still got through.** 20B: "my enthusiasm for generative video" (borrowed from company facts), "handling
+UPI link generation and user authentication" (invented detail), "is shaping the devtools landscape" (empty
+praise). 120B: "At Microsoft I have worked with Kubernetes, Go, and Prometheus" and "At Microsoft I've been
+working with … and contributed to kube-cost" (skills and project tied to an employer with verbs the rule didn't
+cover), a backend engineer called "a student", "we both spent time at Shadowfax building backend services", and
+PaperPal described as "a full-stack app using React on the frontend and FastAPI on the backend". Three of these
+patterns now have rules and tests (employer + "worked with/contributed to/used", "enthusiasm/excitement for",
+"shaping the"). Invented detail inside an otherwise grounded clause ("user authentication") is not something a
+rule can catch; it is the main remaining risk and why the user reviews every draft before a test send.
+
+**Decision:** keep **GPT-OSS 20B** as the default. Its hand-check error rate is the same as 120B's, its p95
+latency is half, and a failed draft falls back to the template, which is accurate by construction. 120B is one
+setting away (`LLM_MODEL=openai/gpt-oss-120b`) if a higher AI-written share matters more than speed.
+
+**Caveats:** 30 pairs, three invented personas, one reviewer; the skill-to-project count is a judgment call, so
+it is reported separately and approximately. Each run was made once; Groq output varies between runs.

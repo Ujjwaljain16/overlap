@@ -103,6 +103,10 @@ def test_good_email_passes(packet):
     ("why_them", "Acme's retrieval assistants match my passion for enterprise AI.", ["C1"], "'passion'"),
     ("why_them", "Acme's assistants fit my interest in enterprise retrieval.", ["C1"], "claims an interest"),
     ("intro", "I'm Kavya, a recent IIT Madras graduate.", ["U2"], "'graduate'"),
+    # E7 run 2 misses (both models)
+    ("fit", "At IIT Madras I have worked with Python and Kubernetes.", ["U2", "U4"], "ties"),
+    ("why_them", "Acme's assistants match my enthusiasm for enterprise retrieval.", ["C1"], "claims an interest"),
+    ("why_them", "Acme is shaping the knowledge assistant landscape.", ["C1"], "'shaping the'"),
 ])
 def test_unsupported_claims_are_caught(packet, role, text, ids, expected):
     errors = validate(with_sentence(role, text, ids), packet)

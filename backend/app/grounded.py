@@ -86,13 +86,15 @@ SUPERLATIVES = ("best", "leading", "largest", "biggest", "fastest", "world-class
                 "pioneer", "pioneering", "industry-leading", "number one", "#1", "top",
                 # self-praise and empty praise the model reaches for when the facts run out
                 "expert", "expertise", "specialize", "specialise", "extensively", "seasoned", "passion",
-                "passionate", "reshaping", "shaping the future", "revolutionizing", "revolutionising",
+                "passionate", "reshaping", "shaping the", "revolutionizing", "revolutionising",
                 "impressive", "game-changing", "graduate", "graduated", "graduating", "alum", "alumna",
                 "alumnus", "alumni")
-INTEREST = re.compile(r"\bmy (?:own )?(?:interests?|focus|fascination) (?:in|on|with)\s+(?P<obj>[^,;.!?:]+)")
+INTEREST = re.compile(r"\bmy (?:own )?(?:interests?|focus|fascination|enthusiasm|excitement|curiosity) "
+                      r"(?:in|on|with|for|about)\s+(?P<obj>[^,;.!?:]+)")
 WORK_AT = (
     re.compile(r"\b(?:[Aa]t|[Ww]hile at|[Dd]uring my time at)\s+(?P<org>[A-Z][\w.&-]*(?:\s+[A-Z][\w.&-]*)*),?\s+"
-               r"I\s+(?:built|led|developed|created|designed|shipped|wrote|made|implemented|worked on)\s+"
+               r"I(?:'ve|\s+have)?\s+(?:been\s+)?(?:built|led|developed|created|designed|shipped|wrote|made|"
+               r"implemented|worked on|worked with|working with|working on|contributed to|used)\s+"
                r"(?P<obj>[^,;.!?]+)"),
     re.compile(r"\bI\s+(?:built|led|developed|created|designed|shipped|wrote|made|implemented|worked on)\s+"
                r"(?P<obj>[^,;.!?]+?)\s+(?:at|while at|during my time at)\s+"
