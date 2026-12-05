@@ -201,3 +201,13 @@ def test_settings_alpha_changes_ranking_inputs(client):
     client.put("/api/settings", json={"alpha": 0.2})
     assert client.get("/api/people").json()["alpha"] == 0.2
     assert json.loads(json.dumps(client.get("/api/settings").json()))["alpha"] == 0.2
+
+
+def test_browser_calls_allowed_only_from_listed_sites(tmp_path):
+    sites = ("https://overlap.example.app", "http://127.0.0.1:5173")
+    with make_client(tmp_path, cors_origins=sites) as c:
+        for origin in sites:
+            r = c.options("/api/people", headers={"Origin": origin, "Access-Control-Request-Method": "GET"})
+            assert r.headers.get("access-control-allow-origin") == origin
+        r = c.options("/api/people", headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET"})
+        assert "access-control-allow-origin" not in r.headers
