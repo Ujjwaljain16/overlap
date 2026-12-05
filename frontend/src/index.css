@@ -41,7 +41,7 @@ pre { white-space: pre-wrap; }
 
 .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
 .sidebar { background: var(--surface); border-right: 1px solid var(--line); padding: 18px 12px; display: flex; flex-direction: column; gap: 2px; position: sticky; top: 0; height: 100vh; }
-.brand { font-weight: 700; font-size: 18px; padding: 0 8px; }
+.brand { font-weight: 700; font-size: 18px; padding: 0 8px; color: var(--text); text-decoration: none; }
 .logo { color: var(--accent); }
 .tagline { color: var(--muted); font-size: 12px; padding: 0 8px; margin: 4px 0 16px; }
 .nav { display: flex; flex-direction: column; padding: 8px; border-radius: 6px; color: var(--text); text-decoration: none; }

@@ -6,6 +6,7 @@ import Discover from './pages/Discover'
 import Messages from './pages/Messages'
 import Outreach from './pages/Outreach'
 import Data from './pages/Data'
+import Landing from './pages/Landing'
 
 const PAGES = [
   { id: 'background', label: 'Background', hint: 'Your CV and goals' },
@@ -14,13 +15,13 @@ const PAGES = [
   { id: 'outreach', label: 'Outreach', hint: 'Pipeline and follow-ups' },
   { id: 'data', label: 'Data', hint: 'Startups and sources' },
 ] as const
-type PageId = (typeof PAGES)[number]['id']
+type PageId = (typeof PAGES)[number]['id'] | 'home'
 
 /** Hash routes: #discover, #discover/12 (dossier open), #messages/3 (draft open). */
 function useRoute(): [PageId, number | null, (page: PageId, id?: number | null) => void] {
   const parse = () => {
     const [page, id] = window.location.hash.replace('#', '').split('/')
-    const known = PAGES.some((p) => p.id === page) ? (page as PageId) : 'background'
+    const known = PAGES.some((p) => p.id === page) ? (page as PageId) : 'home'
     return [known, id ? Number(id) : null] as const
   }
   const [route, setRoute] = useState(parse)
@@ -51,13 +52,19 @@ export default function App() {
       .catch(() => setDown(true))
   }, [page])
 
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [page])
+
+  if (page === 'home') return <Landing />
+
   return (
     <ToastProvider>
       <div className="layout">
         <nav className="sidebar" aria-label="Main">
-          <div className="brand">
+          <a href="#" className="brand" title="Back to the home page">
             <span className="logo">◐</span> Overlap
-          </div>
+          </a>
           <p className="tagline">Find the right founders. Start conversations worth having.</p>
           {PAGES.map((p) => (
             <a key={p.id} href={`#${p.id}`} className={`nav ${page === p.id ? 'active' : ''}`} aria-current={page === p.id ? 'page' : undefined}>
