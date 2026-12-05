@@ -1,0 +1,36 @@
+{
+  "slug": "sarvam",
+  "name": "Sarvam AI",
+  "website": "https://www.sarvam.ai",
+  "why_selected": "Bengaluru full-stack AI lab building Indian-language foundation models and APIs; hires backend, platform and frontend engineers; work an applied-AI intern can point to.",
+  "discovered_via": "manual (official-site experiment E2)",
+  "sources": {
+    "about": {"url": "https://www.sarvam.ai/about-us", "kind": "official_site", "title": "About us | Sarvam AI", "retrieved_at": "2026-12-05"},
+    "careers": {"url": "https://www.sarvam.ai/careers", "kind": "careers", "title": "Careers | Sarvam AI", "retrieved_at": "2026-12-05"},
+    "home": {"url": "https://www.sarvam.ai/", "kind": "official_site", "title": "Sarvam AI home", "retrieved_at": "2026-12-05"}
+  },
+  "facts": [
+    {"kind": "product", "value": "Full-stack sovereign AI platform: Indian-language LLMs, speech-to-text, text-to-speech, translation and document AI APIs", "sources": ["about", "home"]},
+    {"kind": "sector", "value": "ai", "sources": ["about"]},
+    {"kind": "domain", "value": "llm", "sources": ["home"]},
+    {"kind": "domain", "value": "speech", "sources": ["home"]},
+    {"kind": "domain", "value": "indian languages", "sources": ["about"]},
+    {"kind": "founded", "value": "2023", "detail": "August 2023", "sources": ["about"]},
+    {"kind": "city", "value": "Bengaluru", "detail": "Indiranagar office address on site", "sources": ["about"]},
+    {"kind": "careers", "value": "backend, frontend, platform and software engineer roles listed", "sources": ["careers"]},
+    {"kind": "hiring", "value": "engineering", "sources": ["careers"]},
+    {"kind": "talking_point", "value": "Released a 105B-parameter model checkpoint, announced on its site", "sources": ["home"]}
+  ],
+  "people": [
+    {"slug": "vivek-raghavan", "name": "Vivek Raghavan", "role": "Co-founder", "sources": ["about"],
+     "facts": [
+       {"kind": "background", "value": "built India's digital public infrastructure", "sources": ["about"]},
+       {"kind": "degree", "value": "PhD", "detail": "listed as Dr.", "sources": ["about"]}
+     ]},
+    {"slug": "pratyush-kumar", "name": "Pratyush Kumar", "role": "Co-founder", "sources": ["about"],
+     "facts": [
+       {"kind": "background", "value": "led open-source AI efforts across Indian languages", "sources": ["about"]},
+       {"kind": "degree", "value": "PhD", "detail": "listed as Dr.", "sources": ["about"]}
+     ]}
+  ]
+}

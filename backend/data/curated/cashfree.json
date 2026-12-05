@@ -1,0 +1,27 @@
+{
+  "slug": "cashfree",
+  "name": "Cashfree Payments",
+  "website": "https://www.cashfree.com",
+  "why_selected": "Bengaluru payments and identity infrastructure behind many Indian brands; growth-stage (Series C, 2025) with full-stack roles; a contrast to the early-stage picks.",
+  "discovered_via": "Startup Portfolios API (YC, India) + Arthaive funding records",
+  "sources": {
+    "about": {"url": "https://www.cashfree.com/about-us", "kind": "official_site", "title": "About Us | Cashfree Payments", "retrieved_at": "2026-12-05"},
+    "careers": {"url": "https://www.cashfree.com/careers/", "kind": "careers", "title": "Careers | Cashfree Payments", "retrieved_at": "2026-12-05"},
+    "yc": {"url": "https://www.ycombinator.com/companies/cashfree", "kind": "directory", "title": "YC company page (via Startup Portfolios API snapshot)", "retrieved_at": "2026-12-04"},
+    "round": {"url": "https://entrackr.com/news/cashfree-payments-raises-53-mn-led-by-krafton-8690967", "kind": "press", "title": "Funding round (via Arthaive, CC BY-SA 4.0)", "retrieved_at": "2026-12-05", "published_at": "2025-02-05"}
+  },
+  "facts": [
+    {"kind": "product", "value": "Payments, payouts and identity-verification APIs for Indian businesses", "sources": ["about", "yc"]},
+    {"kind": "sector", "value": "fintech", "sources": ["yc"]},
+    {"kind": "domain", "value": "payments", "sources": ["about"]},
+    {"kind": "domain", "value": "apis", "sources": ["about"]},
+    {"kind": "city", "value": "Bengaluru", "sources": ["yc", "careers"]},
+    {"kind": "stage", "value": "growth", "detail": "Series C, Feb 2025", "sources": ["round"]},
+    {"kind": "careers", "value": "careers page lists full-stack roles", "sources": ["careers"]},
+    {"kind": "hiring", "value": "engineering", "sources": ["careers"]}
+  ],
+  "people": [
+    {"slug": "akash-sinha", "name": "Akash Sinha", "role": "Co-founder & CEO", "sources": ["about", "yc"], "facts": []},
+    {"slug": "reeju-datta", "name": "Reeju Datta", "role": "Co-founder", "sources": ["about", "yc"], "facts": []}
+  ]
+}

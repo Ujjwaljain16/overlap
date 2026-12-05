@@ -1,0 +1,32 @@
+{
+  "slug": "signoz",
+  "name": "SigNoz",
+  "website": "https://signoz.io",
+  "why_selected": "Open-source observability built on OpenTelemetry: deep backend and distributed-systems work, small founder-led team, public codebase a candidate can learn before reaching out.",
+  "discovered_via": "manual (official-site experiment E2)",
+  "sources": {
+    "about": {"url": "https://signoz.io/about-us/", "kind": "official_site", "title": "About us | SigNoz", "retrieved_at": "2026-12-05"},
+    "home": {"url": "https://signoz.io/", "kind": "official_site", "title": "SigNoz home", "retrieved_at": "2026-12-05"},
+    "gh": {"url": "https://github.com/SigNoz/signoz", "kind": "official_site", "title": "SigNoz on GitHub (linked from the site)", "retrieved_at": "2026-12-05"}
+  },
+  "facts": [
+    {"kind": "product", "value": "Open-source observability platform (logs, metrics, traces) built on OpenTelemetry", "sources": ["home"]},
+    {"kind": "sector", "value": "devtools", "sources": ["home"]},
+    {"kind": "domain", "value": "observability", "sources": ["home"]},
+    {"kind": "domain", "value": "opentelemetry", "sources": ["home"]},
+    {"kind": "open_source", "value": "yes", "detail": "public repo linked from the site", "sources": ["gh"]}
+  ],
+  "people": [
+    {"slug": "pranay-prateek", "name": "Pranay Prateek", "role": "Co-founder & CEO", "sources": ["about"],
+     "facts": [
+       {"kind": "employer", "value": "Microsoft", "detail": "led product teams", "sources": ["about"]},
+       {"kind": "interest", "value": "image recognition", "detail": "biometric and image recognition", "sources": ["about"]},
+       {"kind": "interest", "value": "philosophy", "sources": ["about"]}
+     ]},
+    {"slug": "ankit-nayan", "name": "Ankit Nayan", "role": "Co-founder & CTO", "sources": ["about"],
+     "facts": [
+       {"kind": "interest", "value": "distributed systems", "detail": "microservices and distributed systems", "sources": ["about"]},
+       {"kind": "interest", "value": "badminton", "sources": ["about"]}
+     ]}
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "slug": "truefoundry",
+  "name": "TrueFoundry",
+  "website": "https://www.truefoundry.com",
+  "why_selected": "Enterprise AI infrastructure (AI gateway, model deployment on Kubernetes) founded by ex-Meta ML and infra engineers; hires backend and platform engineers; ideal for AI-infra interns.",
+  "discovered_via": "manual (official-site experiment E2)",
+  "sources": {
+    "about": {"url": "https://www.truefoundry.com/about", "kind": "official_site", "title": "About | TrueFoundry", "retrieved_at": "2026-12-05"},
+    "careers": {"url": "https://www.truefoundry.com/careers", "kind": "careers", "title": "Careers | TrueFoundry", "retrieved_at": "2026-12-05"},
+    "home": {"url": "https://www.truefoundry.com/", "kind": "official_site", "title": "TrueFoundry home", "retrieved_at": "2026-12-05"},
+    "blog": {"url": "https://www.truefoundry.com/blog", "kind": "eng_blog", "title": "TrueFoundry blog", "retrieved_at": "2026-12-05"}
+  },
+  "facts": [
+    {"kind": "product", "value": "Enterprise AI platform: AI gateway, LLM and agent deployment, model serving on your own cloud (Kubernetes)", "sources": ["home"]},
+    {"kind": "sector", "value": "ai", "sources": ["home"]},
+    {"kind": "domain", "value": "ai infrastructure", "sources": ["home"]},
+    {"kind": "domain", "value": "llm", "sources": ["home"]},
+    {"kind": "domain", "value": "kubernetes", "sources": ["home"]},
+    {"kind": "careers", "value": "backend and platform engineer roles listed", "sources": ["careers"]},
+    {"kind": "hiring", "value": "engineering", "sources": ["careers"]},
+    {"kind": "talking_point", "value": "CEO's conversation with CVS Health on running agentic AI at 6 trillion tokens a month (Nov 2026)", "sources": ["blog"]}
+  ],
+  "people": [
+    {"slug": "nikunj-bajaj", "name": "Nikunj Bajaj", "role": "Co-founder & CEO", "sources": ["about", "careers"],
+     "facts": [
+       {"kind": "education", "value": "UC Berkeley", "detail": "Master's in Computer Science", "sources": ["about"]},
+       {"kind": "employer", "value": "Meta", "detail": "led ML for a flagship Facebook conversational-AI product", "sources": ["about"]}
+     ]},
+    {"slug": "abhishek-choudhary", "name": "Abhishek Choudhary", "role": "Co-founder & CTO", "sources": ["about", "careers"],
+     "facts": [
+       {"kind": "employer", "value": "Meta", "detail": "Senior Staff Engineer, infrastructure", "sources": ["about"]},
+       {"kind": "interest", "value": "music", "sources": ["about"]},
+       {"kind": "interest", "value": "travel", "sources": ["about"]}
+     ]},
+    {"slug": "anuraag-gutgutia", "name": "Anuraag Gutgutia", "role": "Co-founder & COO", "sources": ["about", "careers"],
+     "facts": [
+       {"kind": "employer", "value": "WorldQuant", "detail": "VP, Portfolio Management", "sources": ["about"]}
+     ]}
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "slug": "appsmith",
+  "name": "Appsmith",
+  "website": "https://www.appsmith.com",
+  "why_selected": "Open-source internal-tool builder used by developers worldwide; fully remote, strong full-stack (Java + React) product with a large public codebase.",
+  "discovered_via": "manual (official-site experiment E2)",
+  "sources": {
+    "about": {"url": "https://www.appsmith.com/about-us", "kind": "official_site", "title": "About Us - Appsmith", "retrieved_at": "2026-12-05"},
+    "team": {"url": "https://www.appsmith.com/team", "kind": "official_site", "title": "People at Appsmith", "retrieved_at": "2026-12-05"},
+    "careers": {"url": "https://www.appsmith.com/careers", "kind": "careers", "title": "Careers - Appsmith", "retrieved_at": "2026-12-05"},
+    "gh": {"url": "https://github.com/appsmithorg/appsmith", "kind": "official_site", "title": "Appsmith on GitHub (linked from the site)", "retrieved_at": "2026-12-05"}
+  },
+  "facts": [
+    {"kind": "product", "value": "Open-source low-code platform for building internal tools, admin panels and AI apps", "sources": ["about"]},
+    {"kind": "sector", "value": "devtools", "sources": ["about"]},
+    {"kind": "domain", "value": "low-code", "sources": ["about"]},
+    {"kind": "domain", "value": "internal tools", "sources": ["about"]},
+    {"kind": "open_source", "value": "yes", "detail": "41k+ GitHub stars shown on the site", "sources": ["gh", "about"]},
+    {"kind": "remote", "value": "fully remote", "detail": "80+ people across 20+ countries", "sources": ["team"]},
+    {"kind": "careers", "value": "careers page with open roles", "sources": ["careers"]},
+    {"kind": "hiring_note", "value": "Looks for technical talent with challenging projects, kindness and good taste", "detail": "CEO quote on careers page", "sources": ["careers"]}
+  ],
+  "people": [
+    {"slug": "abhishek-nayak", "name": "Abhishek Nayak", "role": "Co-founder & CEO", "sources": ["team", "careers"], "facts": []},
+    {"slug": "arpit-mohan", "name": "Arpit Mohan", "role": "Co-founder & CTO", "sources": ["team"], "facts": []},
+    {"slug": "nikhil-nandagopal", "name": "Nikhil Nandagopal", "role": "Co-founder & CPO", "sources": ["team"], "facts": []}
+  ]
+}
