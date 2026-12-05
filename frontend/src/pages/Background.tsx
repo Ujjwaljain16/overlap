@@ -158,13 +158,13 @@ export default function Background({ go }: { go: Go }) {
         </h2>
         <div className="row">
           <label className="btn">
-            {busy ? 'Reading…' : data?.has_cv ? 'Upload a new CV (PDF)' : 'Upload CV (PDF)'}
-            <input type="file" accept="application/pdf,.pdf" className="visually-hidden" disabled={busy} onChange={(e) => upload(e.target.files?.[0])} />
+            {busy ? 'Reading…' : data?.has_cv ? 'Upload a new CV' : 'Upload CV'}
+            <input type="file" accept=".pdf,.docx,.txt,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document,text/plain" className="visually-hidden" disabled={busy} onChange={(e) => upload(e.target.files?.[0])} />
           </label>
           <button className="btn ghost" onClick={() => setShowPaste((s) => !s)}>
             …or paste your profile as text
           </button>
-          <span className="muted small">PDF up to 5 MB and 6 pages. Nothing leaves your machine.</span>
+          <span className="muted small">PDF, Word (.docx) or .txt, up to 5 MB. Nothing leaves your machine.</span>
         </div>
         {showPaste && (
           <div className="paste">

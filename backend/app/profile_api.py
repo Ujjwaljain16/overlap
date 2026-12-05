@@ -10,7 +10,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from pydantic import BaseModel, Field, field_validator
 
-from app.cv import MAX_BYTES, CVError, extract_facts, pdf_to_text
+from app.cv import MAX_BYTES, CVError, document_to_text, extract_facts
 from app.db import now, transaction
 from app.deps import get_conn
 
@@ -85,8 +85,8 @@ def _store_cv_text(conn: sqlite3.Connection, text: str) -> None:
 def _proposal(text: str) -> dict:
     result = extract_facts(text)
     if result["scanned"]:
-        result["message"] = ("We couldn't read text from this PDF (likely scanned). Enter your details manually "
-                             "below.")
+        result["message"] = ("We couldn't read text from this file (a scanned PDF?). Paste your CV as text "
+                             "instead, or enter your details below.")
     elif not result["facts"]:
         result["message"] = "We read the text but found no sections we recognise. Add your details manually."
     else:
@@ -105,7 +105,7 @@ def get_profile(conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: 
 async def upload_cv(file: UploadFile, conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
     data = await file.read(MAX_BYTES + 1)
     try:
-        text = pdf_to_text(data)
+        text = document_to_text(data, file.filename or "")
     except CVError as exc:
         raise HTTPException(400, str(exc)) from exc
     _store_cv_text(conn, text)
