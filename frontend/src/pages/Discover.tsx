@@ -148,9 +148,15 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
       <section>
         <h3>Email</h3>
         <p className="muted small">
-          {d.email.label === 'not_researched'
-            ? "Email discovery hasn't been run for this founder. Drafts are only ever delivered to your own test inbox."
-            : `${d.email.label}${d.email.redacted ? ` · ${d.email.redacted}` : ''}`}
+          {d.email.label === 'not_researched' ? (
+            "Email discovery hasn't been run for this founder."
+          ) : (
+            <>
+              <strong>{EMAIL_LABEL[d.email.label]?.[0] ?? d.email.label}</strong>
+              {d.email.redacted && <> · {d.email.redacted}</>}. {EMAIL_LABEL[d.email.label]?.[1]}
+            </>
+          )}{' '}
+          Overlap never emails founders; drafts go only to your own test inbox.
         </p>
       </section>
       {d.outreach && (
@@ -163,6 +169,14 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
       )}
     </article>
   )
+}
+
+const EMAIL_LABEL: Record<string, [string, string]> = {
+  published: ['Published', "Their own address is on an official company page. That doesn't prove they still read it."],
+  pattern_supported: ['Pattern supported', "A co-founder's published address shows the naming convention; this mailbox itself isn't confirmed."],
+  domain_ok: ['Domain OK, mailbox unknown', 'The domain receives mail, but this address is a guess from common conventions.'],
+  no_mail_routing: ['No mail routing', 'The company domain has no mail (MX) records.'],
+  unknown: ['Unknown', "We couldn't check the domain."],
 }
 
 export default function Discover({ go, openId }: { go: Go; openId: number | null }) {
