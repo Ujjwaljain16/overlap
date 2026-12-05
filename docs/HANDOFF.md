@@ -44,9 +44,19 @@ cd ../../.. && python -I docs/experiments/measure_datasets.py
       `compose.py` (angles + deterministic composer + facts used), `mailer.py` (capture/smtp, test inbox only),
       routers `profile_api`, `people_api`, `outreach_api`, `data_api`; `main.py` seeds from `startups.json` on
       first start. 44 tests. Persona evaluation: `python -m scripts.persona_eval` (E6)
-- [ ] **NEXT:** Frontend 5 screens against the API below
-- [ ] Expand dataset 10 → 25 → ~40
+- [x] Frontend (`frontend/src`): `api.ts` client, `ui.tsx` shared pieces, `pages/` Background, Discover (table +
+      dossier), Messages (editor, facts used, test send, outbox), Outreach (funnel, status, timeline), Data.
+      Plain CSS, hash routes, no extra deps. `npm run build` + `npm run lint` clean (lint: 6 style warnings).
+      Clicked through all 5 screens in a real browser on 5 Dec (paste CV -> save -> rank -> dossier -> draft ->
+      edit -> test send captured to test inbox only -> status drafted/sent/replied -> timeline).
+- [ ] **NEXT:** Expand dataset 10 -> 25 (lean on B2B SaaS from `backend/data/shortlist.csv`), then README
+- [ ] Dataset 25 -> ~40
 - [ ] README, METHODOLOGY.md, WALKTHROUGH.md, screenshots, demo video (user)
+
+## Running the app (two terminals)
+```powershell
+cd frontend; npm run dev        # http://127.0.0.1:5173, proxies /api to :8000
+```
 
 ## Running the backend
 ```powershell
