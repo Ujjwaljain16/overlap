@@ -104,3 +104,48 @@ ranking behaves sensibly; it doesn't prove the weights are optimal. With 10 comp
 whether the irrelevant sector is pushed down. The generalist's #5 (CodeParrot, via React ↔ frontend) is a
 plausible but weak match.
 
+
+## E7. AI-written emails on Groq, run 1: GPT-OSS 20B (5 Dec)
+**Question:** how often does a hosted open-weight model write an email that passes the fact checker, and how
+often does a passed email still say something untrue?
+
+**Method:** `python -m scripts.ai_eval 10` from `backend/`: the three E6 personas × their top 10 founders
+(30 emails), `openai/gpt-oss-20b` on Groq's free tier, reasoning effort low, strict JSON schema, one retry with
+the checker's errors, then the template. I then read every email that passed. Full output with each attempt's
+errors: `docs/experiments/e7_run1_gpt-oss-20b.md`.
+
+**First contact (3 trial emails, before any fix):** 0/3 passed. The model wrote fact ids inline ("(U1, F2)"),
+which the checker read as unsupported names; it dropped `fact_ids` on the ask sentence, so Groq's strict schema
+rejected the reply (HTTP 400 `json_validate_failed`); and the free tier's 8,000 tokens/minute ran out after
+about three emails. Fixed: ids are stripped before checking, the prompt says the ask's list is empty, a schema
+miss gets another attempt, and a short `retry-after` on 429 is waited out once.
+
+**Result (30 emails, after those fixes):**
+| | |
+|---|---|
+| Written by AI (passed the checker) | 24/30 (80%): 13 first try, 11 after one retry |
+| Template fallback | 6: 4 rate limit (free tier), 2 failed the checks twice |
+| Pass rate where the model actually answered | 24/26 (92%) |
+| Latency per email incl. retry | p50 8,981 ms, p95 18,061 ms |
+| Tokens per email | mean 1,779 |
+| Words per AI email | mean 76 |
+
+What the checker caught on first attempts (and the retry fixed): borrowed experience ("scalable services",
+"monitoring solutions", "several applications"), names not in the cited facts (`Microsoft` in a project
+sentence, `Kubernetes` in a subject), "leading", a common-ground sentence not citing the angle's evidence.
+
+**Hand check of the 24 passed emails:** about 10 still contained a claim that would be untrue or unsupported if
+sent. By pattern: a personal project placed at an employer ("At Microsoft I built kube-cost"; one invented "At
+Microsoft I led a Go microservice…") in 4 emails; a student called a graduate, or "we both … graduating in
+2022" using the founder's year (3); self-praise not in the CV ("I specialize in Kubernetes", "worked
+extensively with Prometheus", "my passion for generative video") in several; empty praise ("is reshaping
+fintech in Delhi", "shaping the future of enterprise automation") in 4. None invented a company fact or a
+number.
+
+**What changed:** checker rules for each pattern (employer–project links must be in one sender fact, the
+self/empty-praise words, graduate/alum, interests that only appear in company facts, founder-only years in
+"we both" sentences), each with a regression test that fails on the old checker (10 of 11 new cases).
+
+**Caveats:** one person wrote the personas, the checker and the hand check. "About 10" is my count; several
+are judgment calls (is "React expertise" an overclaim for someone who lists React as a skill? I counted it).
+The rerun with the new checker and the 120B comparison are E7 run 2.

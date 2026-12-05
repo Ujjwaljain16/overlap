@@ -48,8 +48,12 @@ The first start creates `backend/data/overlap.db` (gitignored) from `backend/dat
 curated/imported data: `python -m pipeline.build --seed` (upserts companies, people and facts; leaves the user's
 profile, drafts and outreach alone).
 
-Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (88 tests), `.venv\Scripts\ruff check app pipeline
-tests scripts`. From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
+Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (109 tests on SQLite), `.venv\Scripts\ruff check .`.
+From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
+
+The API tests can also run against Postgres: set `TEST_DATABASE_URL` (same form as `DATABASE_URL`) and run
+`pytest tests/test_api.py`. They use a separate `overlap_test` schema, seeded on first use, with the user's tables
+emptied before each test, so they never touch the real `public` tables.
 
 ### Environment variables (`.env` at the repo root; see `.env.example`)
 | Variable | Default | Purpose |
@@ -61,6 +65,10 @@ tests scripts`. From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build
 | `GROQ_API_KEY` | — | Groq key (free tier). Only in `.env` / host env |
 | `LLM_MODEL`, `LLM_BASE_URL`, `LLM_TIMEOUT_S` | `openai/gpt-oss-20b`, Groq URL, 30 | Overrides |
 | `AI_DAILY_LIMIT` | 800 | Global model calls per UTC day; past it, the template is used and says so |
+| `DB_BACKEND` | sqlite | `sqlite` (local file) or `postgres` (uses `DATABASE_URL`) |
+| `DATABASE_URL` | — | Supabase **session pooler** URL (IPv4, port 5432). The direct `db.<ref>.supabase.co` host is IPv6-only and unreachable from this laptop and from Render |
+| `TEST_DATABASE_URL` | — | Runs `tests/test_api.py` against Postgres in schema `overlap_test` |
+| `HUNTER_API_KEY` | — | Hunter free tier, for the E10 benchmark only |
 | `OVERLAP_DB`, `CORS_ORIGIN` | data/overlap.db, localhost:5173 | |
 
 ## What exists (state at the last commit)
@@ -107,8 +115,21 @@ understated until the labels are extended (label first, then look at the ranking
   "following you" claims, durations, superlatives, links, a misleading subject, > 120 words. Facts that look
   like prompt injection never reach the model. One retry with the errors, then the template.
 - Drafts are labelled AI / template (with the reason) / edited by you; the sidebar shows the active model.
-- `python -m scripts.ai_eval [n] [model]` (E7) writes every email with its check results for a hand review.
-  **Not run yet: needs `GROQ_API_KEY`.**
+- `python -m scripts.ai_eval [n] [model]` (E7) writes every email with each attempt's check errors to
+  `docs/experiments/ai_eval_<model>.md` for a hand review. Run 1 (20B, before the fixes below) is kept as
+  `docs/experiments/e7_run1_gpt-oss-20b.md`; see EXPERIMENTS.md E7.
+- What the first real Groq runs taught us (all fixed, with regression tests):
+  - the model writes fact ids inline, "(U1, F2)": stripped before checking (`strip_citations`);
+  - it dropped `fact_ids` on the ask, and Groq's strict schema rejected the whole reply with HTTP 400
+    `json_validate_failed`: the prompt now says the ask's list is empty, and a schema miss gets another attempt;
+  - the free tier allows 8,000 tokens a minute (about 3 emails at ~1,800 tokens each): a 429 with
+    `retry-after` ≤ 20 s waits once and retries; otherwise the template is used and says "rate limit";
+    provider error text is shown without the Groq org id;
+  - reading all 24 passed emails found ~10 with claims the checker missed. New rules: a project tied to an
+    employer the sender's facts don't link ("At Microsoft I built kube-cost"), self-praise ("specialize",
+    "extensively", "expertise"), empty praise ("reshaping", "shaping the future"), "graduate"/"alum" for a
+    student, interests borrowed from company facts ("my passion for generative video"), and a founder's year
+    stated of both people ("we both … 2022").
 
 ### Founder email discovery (`pipeline/emails.py`, `pipeline/email_report.py`)
 - Official pages only (home, about, team, contact, careers, privacy policy, security.txt + matching links),
@@ -127,6 +148,18 @@ understated until the labels are extended (label first, then look at the ranking
   yearly ($408/yr, 24,000 credits) or $49 monthly; 1 credit per email found (failed searches free), 0.5 per
   verification. Snov.io trial 50 credits, Starter $39 for 1,000 (annual shows $29.25/mo). ZeroBounce 100 free
   validations/month with a business-domain signup; pay-as-you-go minimum $39 for 2,000.
+
+### Database (`app/db.py`, `app/schema.sql`, `app/schema_pg.sql`)
+- SQLite by default; `DB_BACKEND=postgres` uses `DATABASE_URL`. App SQL is written once in SQLite's dialect;
+  `PgConnection` translates `?` placeholders, literal `%`, `INSERT OR IGNORE`, `lastrowid` (adds
+  `RETURNING id` on tables with an id) and `BEGIN IMMEDIATE`, and returns rows readable by index or name.
+- Requests borrow from a psycopg pool (`open_db`): a new TLS connection to the hosted database takes ~1 s.
+- `schema_pg.sql` mirrors `schema.sql` (keep them in step) and turns on row-level security for every table
+  with no policies, so Supabase's public REST API (anon/authenticated roles) can read nothing; only the backend
+  role (table owner) reads and writes.
+- Supabase project: ref `npkefttksrcxznzwtvrj`, region **ap-northeast-1 (Tokyo)**, Postgres 17.12, reached via
+  the session pooler. Tokyo adds ~100 ms+ per round trip from India; host the API in Render's Singapore region.
+- Still single-user: `user_id` columns, per-user RLS policies and the auth layer come next (step 6–7 below).
 
 ### Sending and outreach
 Recipient fixed server-side to `TEST_INBOX`; `[TEST]` subject, intended-recipient header and note; transports
@@ -150,18 +183,20 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
 ## What's left to be production-ready end to end
 
 ### Needs you (accounts and keys; nothing goes in chat or git)
-1. **Groq API key** in `.env` → unblocks E7 (real AI emails, 20B vs 120B) and the AI CV pass.
-2. **Hunter free account** (`HUNTER_API_KEY` in `.env`) → the E10 benchmark (30 founders fit in 50 credits).
-3. **Supabase project** (Mumbai), **Google OAuth client** (scopes `openid email profile`), anonymous sign-ins
-   and manual identity linking on (PLAN_V3 §10).
+1. ~~Groq API key~~ done (in `.env`). ~~Hunter key~~ done (in `.env`).
+2. ~~Supabase project~~ created (Tokyo; session pooler URL in `.env`). **Reset the database password**: the
+   first one was pasted into a chat. Still to switch on: anonymous sign-ins and manual identity linking.
+   The project's MCP server is configured in `.mcp.json` but needs `/mcp` → Authenticate in a terminal.
+3. **Google OAuth client** (web, scopes `openid email profile`) added to Supabase Auth (PLAN_V3 §10).
 4. **Hosting:** static host (Vercel or Cloudflare Pages) and API host (Render or Koyeb).
 5. **Brevo** (or Resend) account with a verified sender: Render's free tier blocks outbound SMTP.
 6. **Cloudflare account** for Workers AI embeddings (bge-small).
 7. Demo video, the Methodology Google Doc (9 headings), the Tally submission, repo visibility / reviewer access.
 
 ### Engineering, in order (PLAN_V3 §9)
-1. **E7:** run `scripts.ai_eval` on Groq, read all 30 emails for unsupported claims, compare 20B vs 120B,
-   record in EXPERIMENTS.md. Also E9: CV extraction precision/recall, rules vs rules+AI, on the fixtures.
+1. **E7:** run 1 on 20B done and hand-checked; checker extended. Next: rerun 20B with the new checker, run
+   120B, hand-check both, record the comparison in EXPERIMENTS.md and pick the default model. Also E9: CV
+   extraction precision/recall, rules vs rules+AI, on the fixtures.
 2. **Email discovery v2 + E10:** `email-validator` for syntax; full DNS outcomes (MX, null MX, implicit A/AAAA
    routing, NXDOMAIN, timeout); check that the founder's name appears next to the address on the page (the
    SigNoz href/display mismatch from E2); use the company's published role inbox as a labelled fallback; dataset
@@ -175,9 +210,12 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
    a semantic-fit signal replacing the keyword domain signal (keyword taxonomy as fallback); ablation.
 5. **AI founder enrichment:** run the model over imported founders' bios (only 74/181 have a background fact)
    with the same verbatim-excerpt rule; reviewed before committing.
-6. **Postgres + multi-user:** `user_id` on profile/facts/drafts/deliveries/outreach/events/ai_calls, plain SQL
-   migrations with a runner, psycopg 3 pool, RLS tested under the deployed role, docker-compose for local,
-   all tests ported plus two-account isolation tests.
+6. **Postgres + multi-user:** done: adapter, pool, `schema_pg.sql` with RLS on, API tests runnable against
+   Postgres. Left: confirm `tests/test_api.py` passes on Supabase, seed the real `public` schema
+   (`DB_BACKEND=postgres python -m pipeline.build --seed`), `user_id` on
+   profile/facts/drafts/deliveries/outreach/events/ai_calls (profile is a single row today), a non-owner app
+   role with per-user policies (`user_id = current_setting('app.user_id')`, set per transaction) so RLS is
+   tested under the deployed role, migrations, two-account isolation tests.
 7. **Auth:** Supabase JWT verification (JWKS), Google + isolated anonymous demo sessions + linking; the send
    recipient comes from the server-side `/auth/v1/user` lookup with a confirmed email, else capture only.
 8. **Sending + quotas:** Brevo HTTPS transport behind `deliver()`, per-user and global daily caps, per-user AI
