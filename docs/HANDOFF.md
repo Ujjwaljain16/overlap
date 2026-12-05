@@ -48,11 +48,12 @@ The first start creates `backend/data/overlap.db` (gitignored) from `backend/dat
 curated/imported data: `python -m pipeline.build --seed` (upserts companies, people and facts; leaves the user's
 profile, drafts and outreach alone).
 
-Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (109 tests on SQLite), `.venv\Scripts\ruff check .`.
+Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (129 on SQLite; the Postgres isolation test is skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
 From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
 
-The API tests can also run against Postgres: set `TEST_DATABASE_URL` (same form as `DATABASE_URL`) and run
-`pytest tests/test_api.py`. They use a separate `overlap_test` schema, seeded on first use, with the user's tables
+The API tests and the two-account isolation test can also run against Postgres: set `TEST_DATABASE_URL` (same
+form as `DATABASE_URL`) and run `pytest tests/test_isolation.py tests/test_api.py`. They use a separate
+`overlap_test` schema (`?schema=overlap_test`, our own URL option), seeded on first use, with the user's tables
 emptied before each test, so they never touch the real `public` tables.
 
 ### Environment variables (`.env` at the repo root; see `.env.example`)
@@ -69,6 +70,9 @@ emptied before each test, so they never touch the real `public` tables.
 | `DATABASE_URL` | — | Supabase **session pooler** URL (IPv4, port 5432). The direct `db.<ref>.supabase.co` host is IPv6-only and unreachable from this laptop and from Render |
 | `TEST_DATABASE_URL` | — | Runs `tests/test_api.py` against Postgres in schema `overlap_test` |
 | `HUNTER_API_KEY` | — | Hunter free tier, for the E10 benchmark only |
+| `AUTH_MODE` | none | `none` (one local user) or `supabase` (signed-in users; requires `DB_BACKEND=postgres`) |
+| `SUPABASE_URL`, `SUPABASE_ANON_KEY` | — | Project URL and public anon key; the key is used only for the server-side user lookup |
+| frontend `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE` | — | In `frontend/.env.local` (see `frontend/.env.example`); unset = local app, no sign-in |
 | `OVERLAP_DB`, `CORS_ORIGIN` | data/overlap.db, localhost:5173 | |
 
 ## What exists (state at the last commit)
@@ -130,6 +134,9 @@ understated until the labels are extended (label first, then look at the ranking
     "extensively", "expertise"), empty praise ("reshaping", "shaping the future"), "graduate"/"alum" for a
     student, interests borrowed from company facts ("my passion for generative video"), and a founder's year
     stated of both people ("we both … 2022").
+  - run 2 (both models, stricter checker): about 1 in 7 passed emails still had an unsupported claim;
+    3 more rules added ("At Microsoft I have worked with…", "my enthusiasm for…", "shaping the…"). Invented
+    detail inside a grounded clause remains the main risk; the user reviews every draft.
 
 ### Founder email discovery (`pipeline/emails.py`, `pipeline/email_report.py`)
 - Official pages only (home, about, team, contact, careers, privacy policy, security.txt + matching links),
@@ -154,15 +161,37 @@ understated until the labels are extended (label first, then look at the ranking
   `PgConnection` translates `?` placeholders, literal `%`, `INSERT OR IGNORE`, `lastrowid` (adds
   `RETURNING id` on tables with an id) and `BEGIN IMMEDIATE`, and returns rows readable by index or name.
 - Requests borrow from a psycopg pool (`open_db`): a new TLS connection to the hosted database takes ~1 s.
-- `schema_pg.sql` mirrors `schema.sql` (keep them in step) and turns on row-level security for every table
-  with no policies, so Supabase's public REST API (anon/authenticated roles) can read nothing; only the backend
-  role (table owner) reads and writes.
+- `schema_pg.sql` mirrors `schema.sql` (keep them in step). RLS is on for every table; Supabase's API roles
+  (anon, authenticated) get no policies, so its auto-generated REST API exposes nothing.
+- **Per user.** profile, profile_facts, drafts, deliveries, outreach, events, settings and ai_calls carry
+  `user_id`; unique keys are per user (one draft per user and founder; profile keyed by user). App SQL doesn't
+  filter by user: on Postgres every request borrows a pooled connection, `SET ROLE overlap_app` (no
+  BYPASSRLS, no login) and `set_config('app.user_id', …)`; `user_id` defaults to that setting and the
+  `own_rows` policy shows and accepts only that user's rows. Shared startup tables are read-only for the role.
+  The pool resets role and user on return. An empty or missing user id means no rows and no inserts (a reset
+  setting reads as '' not NULL, hence `nullif`). Checked by hand on Supabase as two users (read, update,
+  insert-as-other, write shared data, no-user insert: all refused) and by `tests/test_isolation.py`.
+- On SQLite there is one user, `'local'`. Older single-user databases are migrated on start (tables recreated
+  with `user_id = 'local'`, rows and ids kept; `tests/test_db.py`).
 - Supabase project: ref `npkefttksrcxznzwtvrj`, region **ap-northeast-1 (Tokyo)**, Postgres 17.12, reached via
   the session pooler. Tokyo adds ~100 ms+ per round trip from India; host the API in Render's Singapore region.
-- Still single-user: `user_id` columns, per-user RLS policies and the auth layer come next (step 6–7 below).
+- The `public` schema holds the dataset (90 companies, 204 founders, 847 facts).
+
+### Sign-in (`app/auth.py`, `frontend/src/auth.ts`, `frontend/src/pages/SignIn.tsx`)
+- `AUTH_MODE=supabase`: every route except `/api/health` needs `Authorization: Bearer <Supabase access token>`.
+  Tokens are verified against the project's JWKS (ES256 here): signature, expiry, audience `authenticated`,
+  issuer `<SUPABASE_URL>/auth/v1`. Anonymous (demo) sessions are flagged by `is_anonymous`.
+- Frontend (only when `VITE_SUPABASE_*` are set): sign-in screen with "Continue with Google" and "Try it
+  without an account" (anonymous session); sidebar shows the account, "Save with Google" for demo sessions
+  (`linkIdentity`) and sign out. The landing page stays public. API calls carry the token; the .eml export is a
+  fetch + blob download because a plain link can't send it.
+- **Who gets a test email** (`recipient_for`): locally `TEST_INBOX`. Hosted: the server calls
+  `GET <SUPABASE_URL>/auth/v1/user` with the user's token and uses the email only if `email_confirmed_at` is set
+  and the id matches. Demo sessions, unconfirmed emails, lookup errors and network failures keep the email in
+  the outbox (transport forced to `capture`), and the reason is shown. Never a token claim, never a founder.
 
 ### Sending and outreach
-Recipient fixed server-side to `TEST_INBOX`; `[TEST]` subject, intended-recipient header and note; transports
+Recipient decided server-side (see Sign-in); `[TEST]` subject, intended-recipient header and note; transports
 capture/smtp; idempotency key reserved before sending; ambiguous SMTP failures recorded as `unknown`, never
 retried. Outreach states drafted → sent → replied / no_reply → call_booked → closed, labelled simulated, with
 notes, follow-up dates and a timeline. Test delivery never changes outreach status.
@@ -185,7 +214,10 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
 ### Needs you (accounts and keys; nothing goes in chat or git)
 1. ~~Groq API key~~ done (in `.env`). ~~Hunter key~~ done (in `.env`).
 2. ~~Supabase project~~ created (Tokyo; session pooler URL in `.env`). **Reset the database password**: the
-   first one was pasted into a chat. Still to switch on: anonymous sign-ins and manual identity linking.
+   first one was pasted into a chat. Still to do in the dashboard: Authentication → Sign In / Providers →
+   allow anonymous sign-ins and manual linking; URL Configuration → add `http://127.0.0.1:5173` and the hosted
+   URL to redirect URLs. Put `SUPABASE_URL` + `SUPABASE_ANON_KEY` in `.env` and the `VITE_` pair in
+   `frontend/.env.local`.
    The project's MCP server is configured in `.mcp.json` but needs `/mcp` → Authenticate in a terminal.
 3. **Google OAuth client** (web, scopes `openid email profile`) added to Supabase Auth (PLAN_V3 §10).
 4. **Hosting:** static host (Vercel or Cloudflare Pages) and API host (Render or Koyeb).
@@ -194,8 +226,7 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
 7. Demo video, the Methodology Google Doc (9 headings), the Tally submission, repo visibility / reviewer access.
 
 ### Engineering, in order (PLAN_V3 §9)
-1. **E7:** run 1 on 20B done and hand-checked; checker extended. Next: rerun 20B with the new checker, run
-   120B, hand-check both, record the comparison in EXPERIMENTS.md and pick the default model. Also E9: CV
+1. ~~E7~~ done: 20B and 120B both hand-checked (EXPERIMENTS E7 run 2); 20B stays the default. Left: E9, CV
    extraction precision/recall, rules vs rules+AI, on the fixtures.
 2. **Email discovery v2 + E10:** `email-validator` for syntax; full DNS outcomes (MX, null MX, implicit A/AAAA
    routing, NXDOMAIN, timeout); check that the founder's name appears next to the address on the page (the
@@ -210,14 +241,10 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
    a semantic-fit signal replacing the keyword domain signal (keyword taxonomy as fallback); ablation.
 5. **AI founder enrichment:** run the model over imported founders' bios (only 74/181 have a background fact)
    with the same verbatim-excerpt rule; reviewed before committing.
-6. **Postgres + multi-user:** done: adapter, pool, `schema_pg.sql` with RLS on, API tests runnable against
-   Postgres. Left: confirm `tests/test_api.py` passes on Supabase, seed the real `public` schema
-   (`DB_BACKEND=postgres python -m pipeline.build --seed`), `user_id` on
-   profile/facts/drafts/deliveries/outreach/events/ai_calls (profile is a single row today), a non-owner app
-   role with per-user policies (`user_id = current_setting('app.user_id')`, set per transaction) so RLS is
-   tested under the deployed role, migrations, two-account isolation tests.
-7. **Auth:** Supabase JWT verification (JWKS), Google + isolated anonymous demo sessions + linking; the send
-   recipient comes from the server-side `/auth/v1/user` lookup with a confirmed email, else capture only.
+6. ~~Postgres + multi-user~~ done (see Database). ~~Auth~~ done in code and tests (see Sign-in).
+7. **Sign-in end to end:** once the dashboard settings and keys above are in, run the backend with
+   `DB_BACKEND=postgres AUTH_MODE=supabase` and the frontend with `frontend/.env.local`, then click through:
+   demo session, Google sign-in, save demo with Google, test send to a confirmed email, two browsers isolated.
 8. **Sending + quotas:** Brevo HTTPS transport behind `deliver()`, per-user and global daily caps, per-user AI
    quotas (lower for anonymous), per-user AI caches keyed by model/prompt/schema versions, delete-account
    clears everything.
