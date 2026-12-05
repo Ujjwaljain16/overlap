@@ -20,13 +20,27 @@ export function useSession(): Session | null | undefined {
   useEffect(() => {
     if (!supabase) return
     supabase.auth.getSession().then(({ data }) => setSession(data.session))
-    const { data } = supabase.auth.onAuthStateChange((_event, s) => setSession(s))
+    const { data } = supabase.auth.onAuthStateChange((event, s) => {
+      setSession(s)
+      const next = sessionStorage.getItem(NEXT)
+      if (s && next && (event === 'SIGNED_IN' || event === 'INITIAL_SESSION' || event === 'USER_UPDATED')) {
+        sessionStorage.removeItem(NEXT)
+        window.location.hash = next
+      }
+    })
     return () => data.subscription.unsubscribe()
   }, [])
   return session
 }
 
-const back = () => `${window.location.origin}${window.location.pathname}#background`
+const NEXT = 'overlap.after-sign-in'
+
+// Supabase appends the session as "#access_token=…", so the return address can't carry our own "#page":
+// that would leave two fragments and the session unread. The page to open is remembered here instead.
+const back = () => {
+  sessionStorage.setItem(NEXT, 'background')
+  return `${window.location.origin}${window.location.pathname}`
+}
 
 export const signInWithGoogle = () =>
   supabase!.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: back() } })
