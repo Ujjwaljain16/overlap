@@ -1,0 +1,43 @@
+{
+  "slug": "clueso",
+  "name": "Clueso",
+  "website": "https://clueso.io",
+  "why_selected": "Fast-growing Bengaluru AI video and documentation product (YC W23, $10M Series A Oct 2026); young IIT Madras founding team that ships AI features monthly.",
+  "discovered_via": "Startup Portfolios API (YC, India)",
+  "sources": {
+    "about": {"url": "https://www.clueso.io/about", "kind": "official_site", "title": "About Clueso", "retrieved_at": "2026-12-05"},
+    "blog": {"url": "https://www.clueso.io/blog", "kind": "eng_blog", "title": "Clueso blog", "retrieved_at": "2026-12-05"},
+    "yc": {"url": "https://www.ycombinator.com/companies/clueso", "kind": "directory", "title": "YC company page (via Startup Portfolios API snapshot)", "retrieved_at": "2026-12-04"}
+  },
+  "facts": [
+    {"kind": "product", "value": "AI platform that turns screen recordings into polished product videos and documentation", "sources": ["about", "yc"]},
+    {"kind": "sector", "value": "ai", "sources": ["yc"]},
+    {"kind": "sector", "value": "saas", "sources": ["yc"]},
+    {"kind": "domain", "value": "generative video", "sources": ["about"]},
+    {"kind": "domain", "value": "llm", "sources": ["blog"]},
+    {"kind": "city", "value": "Bengaluru", "sources": ["yc"]},
+    {"kind": "founded", "value": "2023", "sources": ["about"]},
+    {"kind": "stage", "value": "early", "detail": "Series A ($10M), Oct 2026", "sources": ["blog"]},
+    {"kind": "talking_point", "value": "Launched Clueso AI v2, an AI video editor with humans in control of creative decisions (Nov 2026)", "sources": ["blog"]}
+  ],
+  "people": [
+    {"slug": "akash-anand", "name": "Akash Anand", "role": "Co-founder & CEO", "sources": ["about", "yc"],
+     "facts": [
+       {"kind": "community", "value": "IIT Madras", "detail": "the founders met at IIT Madras (his degree is not stated)", "sources": ["about"]}
+     ]},
+    {"slug": "neel-balar", "name": "Neel Balar", "role": "Co-founder & CBO", "sources": ["about", "yc"],
+     "facts": [
+       {"kind": "education", "value": "IIT Madras", "detail": "Engineering Design and Data Science", "sources": ["yc"]},
+       {"kind": "interest", "value": "hyperloop", "detail": "led a student Hyperloop team", "sources": ["yc"]},
+       {"kind": "background", "value": "built a consumer note-taking app to 20K+ users in college", "sources": ["yc"]}
+     ]},
+    {"slug": "prajwal-prakash", "name": "Prajwal Prakash", "role": "Co-founder & CTO", "sources": ["about", "yc"],
+     "facts": [
+       {"kind": "education", "value": "IIT Madras", "detail": "Computer Science, 2022", "sources": ["yc"]},
+       {"kind": "employer", "value": "Adobe", "detail": "intern, Adobe AI", "sources": ["yc"]},
+       {"kind": "city", "value": "Bengaluru", "detail": "describes himself as a Bangalorean", "sources": ["yc"]},
+       {"kind": "interest", "value": "stand-up comedy", "sources": ["yc"]},
+       {"kind": "interest", "value": "quantum machine learning", "sources": ["yc"]}
+     ]}
+  ]
+}

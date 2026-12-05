@@ -7,7 +7,7 @@
   "sources": {
     "about": {"url": "https://www.cashfree.com/about-us", "kind": "official_site", "title": "About Us | Cashfree Payments", "retrieved_at": "2026-12-05"},
     "careers": {"url": "https://www.cashfree.com/careers/", "kind": "careers", "title": "Careers | Cashfree Payments", "retrieved_at": "2026-12-05"},
-    "yc": {"url": "https://www.ycombinator.com/companies/cashfree", "kind": "directory", "title": "YC company page (via Startup Portfolios API snapshot)", "retrieved_at": "2026-12-04"},
+    "yc": {"url": "https://www.ycombinator.com/companies/cashfree-payments", "kind": "directory", "title": "YC company page (via Startup Portfolios API snapshot)", "retrieved_at": "2026-12-04"},
     "round": {"url": "https://entrackr.com/news/cashfree-payments-raises-53-mn-led-by-krafton-8690967", "kind": "press", "title": "Funding round (via Arthaive, CC BY-SA 4.0)", "retrieved_at": "2026-12-05", "published_at": "2025-02-05"}
   },
   "facts": [

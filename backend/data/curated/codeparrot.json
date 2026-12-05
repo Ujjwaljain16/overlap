@@ -1,0 +1,33 @@
+{
+  "slug": "codeparrot",
+  "name": "CodeParrot AI",
+  "website": "https://codeparrot.ai",
+  "why_selected": "Early-stage Bengaluru AI devtool (YC W23) that turns designs into frontend code; two-founder team with strong engineering backgrounds; direct fit for full-stack/frontend + AI interns.",
+  "discovered_via": "Startup Portfolios API (YC, India)",
+  "sources": {
+    "home": {"url": "https://codeparrot.ai/", "kind": "official_site", "title": "CodeParrot AI home", "retrieved_at": "2026-12-05"},
+    "yc": {"url": "https://www.ycombinator.com/companies/codeparrot-ai", "kind": "directory", "title": "YC company page (via Startup Portfolios API snapshot)", "retrieved_at": "2026-12-04"}
+  },
+  "facts": [
+    {"kind": "product", "value": "AI tool that helps developers build UI faster, generating frontend code", "sources": ["yc", "home"]},
+    {"kind": "sector", "value": "devtools", "sources": ["yc"]},
+    {"kind": "domain", "value": "frontend", "sources": ["yc"]},
+    {"kind": "domain", "value": "code generation", "sources": ["home"]},
+    {"kind": "domain", "value": "llm", "sources": ["home"]},
+    {"kind": "city", "value": "Bengaluru", "sources": ["yc"]},
+    {"kind": "stage", "value": "early", "detail": "YC Winter 2023", "sources": ["yc"]}
+  ],
+  "people": [
+    {"slug": "royal-jain", "name": "Royal Jain", "role": "Co-founder & CEO", "sources": ["yc"],
+     "facts": [
+       {"kind": "education", "value": "IIT Bombay", "detail": "Computer Science", "sources": ["yc"]},
+       {"kind": "employer", "value": "DeepAffects", "detail": "founding engineer (voice analytics, acquired by RingCentral)", "sources": ["yc"]},
+       {"kind": "background", "value": "previously CTO of a startup acquired by an edtech unicorn", "sources": ["yc"]}
+     ]},
+    {"slug": "vedant-agarwala", "name": "Vedant Agarwala", "role": "Co-founder", "sources": ["yc"],
+     "facts": [
+       {"kind": "employer", "value": "Apna", "detail": "led backend and mobile teams", "sources": ["yc"]},
+       {"kind": "previous_venture", "value": "Instano", "detail": "quick-commerce startup, acqui-hired", "sources": ["yc"]}
+     ]}
+  ]
+}

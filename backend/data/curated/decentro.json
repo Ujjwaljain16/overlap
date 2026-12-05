@@ -1,0 +1,34 @@
+{
+  "slug": "decentro",
+  "name": "Decentro",
+  "website": "https://decentro.tech",
+  "why_selected": "Bengaluru API platform for banking and payments integrations (YC S20): API-first fintech infrastructure where backend interns work on KYC, payments and lending APIs.",
+  "discovered_via": "Startup Portfolios API (YC, India)",
+  "sources": {
+    "about": {"url": "https://decentro.tech/about", "kind": "official_site", "title": "About Decentro", "retrieved_at": "2026-12-05"},
+    "blog": {"url": "https://decentro.tech/blog/", "kind": "eng_blog", "title": "Decentro blog", "retrieved_at": "2026-12-05"},
+    "yc": {"url": "https://www.ycombinator.com/companies/decentro", "kind": "directory", "title": "YC company page (via Startup Portfolios API snapshot)", "retrieved_at": "2026-12-04"}
+  },
+  "facts": [
+    {"kind": "product", "value": "API platform for banking integrations: KYC, payments, collections and lending APIs", "sources": ["yc", "about"]},
+    {"kind": "sector", "value": "fintech", "sources": ["yc"]},
+    {"kind": "domain", "value": "apis", "sources": ["yc"]},
+    {"kind": "domain", "value": "payments", "sources": ["about"]},
+    {"kind": "domain", "value": "kyc", "sources": ["blog"]},
+    {"kind": "city", "value": "Bengaluru", "sources": ["yc"]},
+    {"kind": "talking_point", "value": "CEO writes the 'Life at Decentro' posts on the company blog (Dec 2025)", "sources": ["blog"]}
+  ],
+  "people": [
+    {"slug": "rohit-taneja", "name": "Rohit Taneja", "role": "Co-founder & CEO", "sources": ["about", "yc"],
+     "facts": [
+       {"kind": "education", "value": "IIT Delhi", "sources": ["about"]},
+       {"kind": "employer", "value": "Sony", "detail": "Sony Japan", "sources": ["about"]},
+       {"kind": "previous_venture", "value": "Mypoolin", "detail": "founded and sold to Wibmo, then PayU", "sources": ["about"]}
+     ]},
+    {"slug": "pratik-daudkhane", "name": "Pratik Daudkhane", "role": "Co-founder", "sources": ["about"],
+     "facts": [
+       {"kind": "employer", "value": "Guild Capital", "detail": "venture capital", "sources": ["about"]},
+       {"kind": "employer", "value": "TresVista", "detail": "analyst", "sources": ["about"]}
+     ]}
+  ]
+}

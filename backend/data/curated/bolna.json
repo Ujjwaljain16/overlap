@@ -1,0 +1,38 @@
+{
+  "slug": "bolna",
+  "name": "Bolna AI",
+  "website": "https://bolna.ai",
+  "why_selected": "Early-stage Bengaluru voice-AI infrastructure (YC F25, seed 2026): real-time speech + LLM orchestration, a CTO who scaled systems at Zomato, 1mg, BrowserStack and Atlassian.",
+  "discovered_via": "Startup Portfolios API (YC, India) + Arthaive funding records",
+  "sources": {
+    "home": {"url": "https://www.bolna.ai/", "kind": "official_site", "title": "Bolna AI home", "retrieved_at": "2026-12-05"},
+    "story": {"url": "https://www.bolna.ai/customer-stories/rocket-learning", "kind": "official_site", "title": "Customer story: Rocket Learning", "retrieved_at": "2026-12-05"},
+    "yc": {"url": "https://www.ycombinator.com/companies/bolna-ai", "kind": "directory", "title": "YC company page (via Startup Portfolios API snapshot)", "retrieved_at": "2026-12-04"},
+    "round": {"url": "https://entrackr.com/snippets/voice-ai-startup-bolna-raises-63-mn-in-seed-round-led-by-general-catalyst-11017620", "kind": "press", "title": "Seed round (via Arthaive, CC BY-SA 4.0)", "retrieved_at": "2026-12-05", "published_at": "2026-01-21"}
+  },
+  "facts": [
+    {"kind": "product", "value": "Voice-AI agent platform: orchestration of speech recognition, LLMs and text-to-speech for phone calls at scale", "sources": ["home", "yc"]},
+    {"kind": "sector", "value": "ai", "sources": ["yc"]},
+    {"kind": "domain", "value": "voice ai", "sources": ["home"]},
+    {"kind": "domain", "value": "llm", "sources": ["home"]},
+    {"kind": "domain", "value": "apis", "sources": ["yc"]},
+    {"kind": "city", "value": "Bengaluru", "sources": ["yc"]},
+    {"kind": "stage", "value": "early", "detail": "YC Fall 2025; seed round Jan 2026", "sources": ["yc", "round"]},
+    {"kind": "talking_point", "value": "Rocket Learning ran 500,000 orientation calls in one week on Bolna, tuned to rural dialects", "sources": ["story"]}
+  ],
+  "people": [
+    {"slug": "maitreya-wagh", "name": "Maitreya Wagh", "role": "Co-founder & CEO", "sources": ["yc"],
+     "facts": [
+       {"kind": "background", "value": "engineer turned consultant turned AI founder", "sources": ["yc"]},
+       {"kind": "interest", "value": "sports", "sources": ["yc"]},
+       {"kind": "interest", "value": "travel", "sources": ["yc"]}
+     ]},
+    {"slug": "prateek-sachan", "name": "Prateek Sachan", "role": "Co-founder & CTO", "sources": ["yc"],
+     "facts": [
+       {"kind": "employer", "value": "Zomato", "sources": ["yc"]},
+       {"kind": "employer", "value": "Tata 1mg", "sources": ["yc"]},
+       {"kind": "employer", "value": "BrowserStack", "sources": ["yc"]},
+       {"kind": "employer", "value": "Atlassian", "sources": ["yc"]}
+     ]}
+  ]
+}

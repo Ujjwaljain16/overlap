@@ -1,0 +1,38 @@
+{
+  "slug": "drdroid",
+  "name": "DrDroid",
+  "website": "https://drdroid.io",
+  "why_selected": "Early-stage Bengaluru devtools (YC W23): AI agent for production debugging and on-call across logs, Kubernetes and cloud; small team where an SRE/backend-minded intern ships real work.",
+  "discovered_via": "Startup Portfolios API (YC, India)",
+  "sources": {
+    "about": {"url": "https://drdroid.io/about-us", "kind": "official_site", "title": "About DrDroid", "retrieved_at": "2026-12-05"},
+    "home": {"url": "https://drdroid.io/", "kind": "official_site", "title": "DrDroid home", "retrieved_at": "2026-12-05"},
+    "yc": {"url": "https://www.ycombinator.com/companies/drdroid", "kind": "directory", "title": "YC company page (via Startup Portfolios API snapshot)", "retrieved_at": "2026-12-04"}
+  },
+  "facts": [
+    {"kind": "product", "value": "AI assistant for production incidents: investigates alerts across logs, dashboards and infrastructure, from Slack", "sources": ["home"]},
+    {"kind": "sector", "value": "devtools", "sources": ["yc"]},
+    {"kind": "domain", "value": "observability", "sources": ["home"]},
+    {"kind": "domain", "value": "devops", "sources": ["home"]},
+    {"kind": "domain", "value": "kubernetes", "sources": ["home"]},
+    {"kind": "domain", "value": "ai agents", "sources": ["home"]},
+    {"kind": "city", "value": "Bengaluru", "sources": ["yc"]},
+    {"kind": "stage", "value": "early", "detail": "YC Winter 2023", "sources": ["yc"]}
+  ],
+  "people": [
+    {"slug": "siddarth-jain", "name": "Siddarth Jain", "role": "Co-founder & CEO", "sources": ["about", "yc"],
+     "facts": [
+       {"kind": "education", "value": "IIT Delhi", "detail": "Electrical Engineering", "sources": ["yc"]},
+       {"kind": "employer", "value": "Accel", "detail": "investor", "sources": ["yc"]},
+       {"kind": "employer", "value": "Shadowfax", "detail": "data scientist, chief of staff", "sources": ["yc"]}
+     ]},
+    {"slug": "dipesh-mittal", "name": "Dipesh Mittal", "role": "Co-founder", "sources": ["about", "yc"],
+     "facts": [
+       {"kind": "employer", "value": "Shadowfax", "sources": ["yc"]},
+       {"kind": "employer", "value": "PayPal", "sources": ["yc"]},
+       {"kind": "employer", "value": "Labstreet", "sources": ["yc"]},
+       {"kind": "interest", "value": "science fiction", "sources": ["yc"]},
+       {"kind": "interest", "value": "cycling", "sources": ["yc"]}
+     ]}
+  ]
+}
