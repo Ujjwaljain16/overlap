@@ -104,7 +104,9 @@ deletion removes the auth user through the Supabase admin API, and the cascade r
 - **Backend dependency `current_user`:** verify the token against the project JWKS (asymmetric signing keys).
   Fall back to the legacy HS256 secret only if the project still uses it; decide during setup. Check `iss`,
   `aud = authenticated`, `exp`, then upsert into `users`. Read `is_anonymous` and the verified email from the
-  claims.
+  claims. **Never trust a token claim for the send recipient:** the verified address comes from Supabase's
+  `GET /auth/v1/user` (server-side, `email_confirmed_at` set, provider `google`), never `user_metadata`. If that
+  can't be established, sending fails closed to capture.
 - **Local development:** `AUTH_MODE=dev` gives a fixed dev user, allowed only when `ENV=development` and
   bound to 127.0.0.1. **Startup refuses `AUTH_MODE=dev` when `ENV=production`.**
 - **Abuse:** Supabase limits anonymous sign-ins per IP (default 30/hour, configurable). Cloudflare Turnstile on
@@ -112,10 +114,12 @@ deletion removes the auth user through the Supabase admin API, and the cascade r
 
 ## 5. Sending (supersedes v2 §7.1 where they differ)
 
-- **Recipient:** Google users → their verified email from the token (`email_verified` must be true). Demo
+- **Recipient:** Google users → their confirmed email from the server-side auth lookup (§4), never a JWT claim. Demo
   users → capture only (stored in their test outbox). There is still no recipient field in any API.
-- **Transport:** `capture` always available. `smtp` from one project mailbox (an app password stored as a host
-  secret). The provider is chosen at deploy time.
+- **Transport:** `capture` always available. **Render's free tier blocks outbound SMTP (25/465/587)**, so the
+  hosted app uses an HTTPS email API (Brevo free tier first; Resend as the alternative) behind the same
+  `deliver()` interface. `smtp` stays for local runs. Whichever is chosen is tested from the deployed backend
+  before it's relied on.
 - **Limits:** 10 real test sends per user per day, plus a global daily cap well under the mailbox's limit.
   Exceeding either returns 429 with a clear message and records nothing as sent.
 - **Unchanged:** per-user idempotency keys, `[TEST]` subject, the intended-recipient note in the body, a failed
@@ -168,24 +172,24 @@ deletion removes the auth user through the Supabase admin API, and the cascade r
 | Smoke (deployed) | script hits the public URL: landing 200, `/readyz` 200, demo sign-in → profile → rank → draft → capture |
 | Existing | all 44 v2 tests ported to Postgres, plus persona evaluation |
 
-## 9. Order of work (risk first)
+## 9. Order of work (revised after review: prove AI and emails on the working app first)
 
-| When | Step | Done when |
+The working single-user app is tagged `v2-local` and stays runnable until the hosted version passes E2E.
+
+| Step | What | Done when |
 |---|---|---|
-| Sat night | 1. Postgres port: pool, migrations, multi-user schema, RLS, docker compose. Port all tests | 44 tests + isolation tests green on Postgres |
-| Sat night | 2. AI provider layer + grounded LLM email generation with validator and template fallback (local model on the GPU) | Validator tests green; 30 generated emails checked by hand (E7) |
-| Sun AM | 3. Embeddings + semantic-fit signal + hybrid ranking; LLM CV extraction merged with the rule extractor | Ranking ablation and extraction precision/recall in EXPERIMENTS (E8, E9) |
-| Sun AM | 4. Auth: backend JWT dependency + frontend supabase-js, Google + anonymous + linking | Sign-in works against the real Supabase project |
-| Sun PM | 5. Sending rules + quotas, privacy page (incl. which AI provider sees CV text), delete account, demo cleanup | Tests green; real test mail reaches the signed-in user's inbox |
-| Sun PM | 6. Deploy: Supabase migrations, API container, static app, hosted inference provider, CI, keep-alive | Public URL passes the smoke script, AI path included |
-| Sun night | 7. AI-assisted founder enrichment (offline, reviewed) to grow the dataset 10 → 25. Hardening and full hosted click-through | `pipeline.build` validates; no console errors; isolation verified with two accounts |
-| Mon AM | 8. README, DEPLOY, METHODOLOGY (9 headings), WALKTHROUGH, screenshots. Fresh-clone `docker compose up` test | Every brief line checked |
-| Mon ≤ 4 PM | 9. **You:** demo video, Google Doc, Tally submission. Repo visibility or reviewer access | Links open logged-out |
+| 1 | AI provider layer (Groq GPT-OSS 20B primary, Ollama optional, template fallback) + grounded email generation + validator with adversarial tests, wired into the existing SQLite app | Tests green with a fake provider; real Groq run measured in E7 |
+| 2 | Founder email discovery on the real sample: published / pattern / MX evidence, report, cost per 1,000 | `docs/EMAIL_REPORT.md` from a real run (E10) |
+| 3 | Embeddings (Workers AI bge-small for corpus and user) + semantic-fit signal; LLM CV extraction | E8, E9 measured |
+| 4 | Postgres port, migrations, RLS under the deployed role, two-account isolation tests | Tests green on Postgres |
+| 5 | Auth: Google + isolated anonymous demo sessions | Sign-in works on the real project |
+| 6 | Deploy (static app, API container, Supabase, hosted AI, HTTPS email API), CI, keep-alive | Smoke script passes on the public URL, AI and a real test send included |
+| 7 | Quotas, privacy/delete, dataset 10 → 25, hardening | Two-account click-through clean |
+| 8 | README, DEPLOY, METHODOLOGY (9 headings), WALKTHROUGH. **Fallback submission:** local `docker compose up` if hosting fails | Every brief line checked |
 
-**Cut order if time runs short:** Turnstile → AI ranking of angles (keep exact + semantic angles, ordered by
-strength) → anonymous-to-Google linking → weekly cleanup job (run by hand) → dataset beyond 25.
-**Never cut:** grounded LLM emails with validator + fallback, the semantic-fit signal, isolation + RLS, token
-verification, test-only sending, the ranked list, the public URL, the docs.
+**Cut order:** Turnstile → LLM ranking of angles → anonymous-to-Google linking → hosted deploy (submit local) →
+dataset beyond 25. **Never cut:** founder email discovery report, grounded LLM emails + validator + fallback,
+semantic-fit signal, test-only sending, the ranked list, the docs.
 
 ## 10. What you need to set up (I can't create accounts)
 
@@ -201,8 +205,8 @@ verification, test-only sending, the ranked list, the public URL, the docs.
 6. **SMTP mailbox** for real test sends: a Gmail app password on a project address works.
 6b. **Hosted inference account** for the deployed app (§12.2): Cloudflare (Workers AI) and/or Groq. The token
    goes only into the API host's environment variables. Reviewers need nothing.
-6c. **Local model runtime** for development and offline enrichment: OK to install Ollama (about a 1 GB installer
-   plus a ~5 GB model download) on this laptop? It isn't installed yet.
+6c. **Ollama** is optional (local/private runs). Not a prerequisite.
+6d. **Email API** for hosted test sends: Brevo (or Resend) account with a verified sender.
 7. Decide **repo visibility**: public, or add Proofr's reviewer. The committed data is derived facts with source
    links; raw third-party datasets stay out of git.
 
@@ -223,20 +227,21 @@ One provider interface, `chat(messages, schema) -> json` and `embed(texts) -> ve
 implementations chosen by environment:
 | Provider | Used for | Notes |
 |---|---|---|
-| `ollama` (local, RTX 3050 6 GB) | Development, docker compose, offline founder enrichment, evaluations | 7B instruct at 4-bit fits 6 GB; 3B as the fast option. Not installed yet |
-| Hosted free tier, open-weight models | The deployed app | Candidates: **Cloudflare Workers AI** (10,000 Neurons/day free, resets 00:00 UTC; some heavy models return 403 on the free plan since Jul 2026) and **Groq** (free tier, per-model limits, no card). Pick after measuring which allowed models pass our evaluation and how many requests a day the allowance really covers |
+| `groq` (primary, hosted and dev) | Extraction, angles, email generation | **GPT-OSS 20B** first; 120B compared on the same fixtures. Strict JSON-schema output. Free-tier limits per model are reported by the reviewer as 30 RPM / 1,000 RPD / 8k TPM / 200k TPD; we record real usage from response headers |
+| `ollama` (optional, local GPU) | Private local runs | Qwen2.5 3B/7B quantized; benchmark before relying on it |
+| Cloudflare Workers AI | Embeddings | `bge-small-en-v1.5` for **both** corpus and user text (10,000 Neurons/day free) |
 | `template` | Whenever a provider is unavailable, over quota, or fails validation twice | Today's deterministic composer and rule extractor. Clearly labelled in the UI |
 
 **Embeddings:** `bge-small-en-v1.5` (384 dims, MIT licence) as the default, `all-MiniLM-L6-v2` as the
 comparison. The founder/company side (a few hundred texts) is precomputed offline and stored in Postgres as
 `real[]`. Similarity is NumPy cosine in the API; no vector database at this size. The user side is embedded at
-request time by the same model through the hosted provider. **Check:** vectors for the same text from the local
-and hosted runtimes must agree (cosine ≥ 0.99 on a sample); if not, the corpus is embedded through the hosted
-endpoint too. Supabase Edge Functions also offer built-in `gte-small` embeddings with no external API, as a
-fallback option.
+request time by **the same hosted model**. Each vector row stores `model_id` and `model_version`; changing the
+model (e.g. to Supabase's `gte-small`) means re-embedding the whole corpus, since same-size vectors from
+different models are not comparable.
 
-**Budget guards:** per-user AI call caps (e.g. 30 generations/day), caching by content hash (same CV → same
-extraction; same packet + angle + variant → same email), and a global daily ceiling under the free allowance.
+**Budget guards:** per-user AI call caps (e.g. 30 generations/day, anonymous users lower), a global daily
+ceiling under the free allowance, and no endpoint that forwards arbitrary prompts. **Caches are per user**, keyed
+by `(user_id, content hash, model, prompt version, schema version)`, and deleted with the profile/account.
 Over the ceiling → template path with a visible notice, never an error page.
 
 **Privacy:** CV text goes to the chosen hosted provider for extraction. The upload screen and privacy page say
@@ -280,9 +285,16 @@ so. Self-hosters can keep everything local with `ollama`.
   2. every sentence except greeting, ask and sign-off cites at least one fact;
   3. names, organisations and numbers in a sentence appear in its cited facts (or are the user's or founder's
      name or the company);
-  4. claim blocklist ("I've used your product", "for years", "I've been following", unsupported experience
-     claims);
-  5. ≤ 120 words.
+  4. claim checks: product-usage and "following you" claims, durations ("for years"), experience-transfer
+     claims (the user "built/worked on/shipped" something must match a user fact, so *"I've built enterprise
+     knowledge assistants"* fails when the user fact is a RAG chatbot), superlatives and quantities not in a
+     cited fact;
+  5. subject and angle rationale go through the same checks;
+  6. ≤ 120 words.
+- Fact text from CVs and web pages is passed as quoted data with instructions to ignore any directives inside
+  it; adversarial tests cover prompt injection in a CV and a founder page.
+- This is **hallucination-risk reduction, not a guarantee**: the user reviews every email, and the UI labels each
+  draft `AI`, `Template (fallback)` or `Edited by you`.
 - On failure: one retry with the validator's errors fed back, then the template. Flagged sentences are shown,
   never silently kept. "Facts used" is built from the cited ids, so provenance survives.
 - "Regenerate" changes wording or tone with the same facts. Edited drafts are never overwritten without
@@ -291,8 +303,8 @@ so. Self-hosters can keep everything local with `ollama`.
   latency p50/p95, tokens/Neurons per email. Template vs LLM side by side for the same 5 founders.
 
 ### 12.7 Not doing (and why)
-- **Gmail OAuth sending:** a sensitive scope and Google's unverified-app warning. SMTP to the user's verified
-  address covers the test send.
+- **Gmail OAuth sending:** a sensitive scope and Google's unverified-app warning. An email API sending to the
+  user's confirmed address covers the test send.
 - **Agents or a vector database:** nothing here needs either at a few hundred founders.
 - **Fine-tuning:** no labelled data to justify it.
 
@@ -300,4 +312,4 @@ so. Self-hosters can keep everything local with `ollama`.
 
 Curated, sourced dataset and its validation. Career-fit / shared-background scoring, unknown ≠ mismatch, the
 career-fit floor, persona evaluation. Angles and the fact-grounded composer with "Facts used". Never overwriting
-edits. Outreach state machine (labelled simulated). Email discovery stays **on hold** until you share your plan.
+edits. Outreach state machine (labelled simulated). Founder email discovery follows v2 §4 (evidence levels, real-sample report, cost per 1,000); it is step 2 of §9.
