@@ -1,0 +1,796 @@
+key,name,website,city,sectors,stage,round_date,round_source,accelerator,program,founders_named,founders_with_bio,in_both,score
+gosats,GoSats,https://gosats.io,Bengaluru,fintech,Series A,2026-04-06,https://entrackr.com/snippets/konvoy-leads-5-mn-series-a-round-in-fintech-startup-gosats-11458228,yc,YC Winter 2022,2,0,1,8
+yenmo,Yenmo,https://yenmo.in/,Bengaluru,fintech,Not Disclosed,2025-03-10,https://entrackr.com/snippets/yenmo-raises-rs-92-cr-led-by-y-combinator-8839320,yc,YC Winter 2024,2,2,1,8
+dodopayments,Dodo Payments,https://dodopayments.com/,Bengaluru,fintech,Pre-Seed,2025-02-25,https://entrackr.com/snippets/dodo-payments-raises-11-mn-in-pre-seed-round-8754518,antler,Antler,0,0,1,7
+healthcred,HealthCred,https://healthcred.co.in/,Bengaluru,fintech|saas,Seed,2024-08-12,https://entrackr.com/2024/08/healthcred-raises-1-2-mn-in-seed-round/,antler,Antler,0,0,1,7
+hirebound,Hirebound,https://hirebound.io/,Bengaluru,ai|saas,Seed,2026-02-24,https://entrackr.com/snippets/hirebound-raises-2-mn-in-seed-round-led-by-kalaari-capital-11149693,antler,Antler,0,0,1,7
+redacto,Redacto,https://www.redacto.io/,Bengaluru,ai|saas,Seed,2025-10-30,https://entrackr.com/snippets/redacto-raises-rs-12-cr-in-seed-round-led-by-peercapital-10606066,antler,Antler,0,0,1,7
+rovia,Rovia,https://www.rovia.one/,Bengaluru,fintech,Pre-Seed,2026-06-01,https://entrackr.com/snippets/antler-india-leads-1-mn-pre-seed-round-in-wealthtech-platform-rovia-11895889,antler,Antler,0,0,1,7
+savein,SaveIN,https://www.savein.money/,Delhi,fintech,Not Disclosed,2025-04-23,https://entrackr.com/snippets/healthcare-focused-fintech-startup-savein-raises-rs-37-cr-8992782,yc,YC Winter 2022,2,2,1,7
+segwise,Segwise,https://www.segwise.ai/,Bengaluru,ai|saas,Pre-Seed,2024-02-14,https://entrackr.com/2024/02/segwise-raises-1-6-mn-from-powerhouse-ventures-others/,antler,Antler,0,0,1,7
+100x,100x,https://100x.bot?utm_source=inbound&utm_medium=bookface&utm_campaign=yc&utm_id=122,Bengaluru,ai|saas,,,,yc,YC Summer 2022,2,2,0,7
+adalatai,Adalat AI,https://adalat.ai/,Bengaluru,ai,,,,yc,YC Fall 2026,2,2,0,7
+advantageclub,Advantage Club,https://www.advantageclub.co,Bengaluru,saas,,,,yc,YC Summer 2021,2,1,0,7
+akudo,Akudo,https://www.akudo.in/,Bengaluru,fintech,,,,yc,YC Summer 2021,3,3,0,7
+antwalk,AntWalk,https://www.antwalk.com/,Bengaluru,saas,,,,yc,YC Winter 2022,1,1,0,7
+avairsense,AvairSense,https://www.avairsense.com/,Bengaluru,ai,,,,yc,YC Winter 2022,2,2,0,7
+betteropinions,Better Opinions,https://betteropinions.in/,Bengaluru,fintech,,,,yc,YC Winter 2022,2,2,0,7
+bimaplan,Bimaplan,https://www.bimaplan.co,Bengaluru,fintech,,,,yc,YC Winter 2021,1,1,0,7
+bolnaai,Bolna AI,https://bolna.ai,Bengaluru,ai|devtools,,,,yc,YC Fall 2025,2,2,0,7
+cardboard,Cardboard,https://cardboard.ai,Bengaluru,ai,,,,yc,YC Winter 2026,2,2,0,7
+cashbook,CashBook,https://cashbook.in,Bengaluru,fintech|saas,,,,yc,YC Winter 2021,2,2,0,7
+cashfreepayments,Cashfree Payments,https://www.cashfree.com/,Bengaluru,fintech,,,,yc,YC Summer 2017,2,1,0,7
+castledio,Castled.io,https://castled.io/,Bengaluru,saas,,,,yc,YC Winter 2022,4,4,0,7
+clueso,Clueso,https://clueso.io,Bengaluru,ai|saas,,,,yc,YC Winter 2023,3,3,0,7
+codeparrotai,CodeParrot AI,https://codeparrot.ai/,Bengaluru,ai|devtools|saas,,,,yc,YC Winter 2023,2,2,0,7
+codingal,Codingal,https://www.codingal.com/?utm_source=yc,Bengaluru,ai,,,,yc,YC Winter 2021,2,2,0,7
+compup,CompUp,https://www.compup.io,Bengaluru,saas,,,,yc,YC Summer 2022,3,3,0,7
+core,CORE,https://getcore.me,Bengaluru,ai|devtools|saas,,,,yc,YC Summer 2023,2,2,0,7
+coulombai,Coulomb AI,https://coulomb.ai/,Bengaluru,ai|devtools,,,,yc,YC Summer 2021,2,2,0,7
+cradle,Cradle,https://www.cradlefinance.com,Bengaluru,fintech|saas,,,,yc,YC Summer 2020,1,1,0,7
+decentro,Decentro,https://decentro.tech,Bengaluru,devtools|fintech,,,,yc,YC Summer 2020,1,1,0,7
+dockup,Dockup,https://getdockup.com/,Bengaluru,devtools,,,,yc,YC Winter 2019,2,2,0,7
+drdroid,DrDroid,https://drdroid.io/,Bengaluru,devtools|saas,,,,yc,YC Winter 2023,2,2,0,7
+efficientcomputationinc,Efficient Computation Inc.,https://ecomp.so/,Bengaluru,ai,,,,yc,YC Fall 2025,1,1,0,7
+fampay,FamPay,https://fampay.in,Bengaluru,fintech,,,,yc,YC Summer 2019,2,2,0,7
+fello,Fello,https://fello.in,Bengaluru,fintech,,,,yc,YC Winter 2022,2,2,0,7
+fifthtry,FifthTry,https://www.FifthTry.com,Bengaluru,devtools|saas,,,,yc,YC Winter 2021,1,1,0,7
+flatx,FlatX,https://www.flatx.co/,Bengaluru,ai,,,,yc,YC Summer 2022,2,2,0,7
+fluxauto,Flux Auto,https://fluxauto.ai,Bengaluru,ai,,,,yc,YC Winter 2021,2,2,0,7
+frekil,Frekil,https://www.frekil.com,Bengaluru,ai,,,,yc,YC Spring 2025,2,2,0,7
+frontpage,FrontPage,https://front.page,Bengaluru,fintech,,,,yc,YC Summer 2021,1,1,0,7
+gullakmoney,Gullak Money,https://gullak.money,Bengaluru,fintech,,,,yc,YC Summer 2022,3,1,0,7
+infinity,Infinity,https://www.infinityapp.in/,Bengaluru,fintech,,,,yc,YC Winter 2024,2,2,0,7
+integration,Integration Labs,https://www.integrationlabs.co,Bengaluru,devtools|saas,,,,yc,YC Summer 2022,3,2,0,7
+kailash,Kailash Labs,https://www.kailashlabs.com/,Bengaluru,ai|saas,,,,yc,YC Fall 2026,1,1,0,7
+karboncard,Karbon Card,https://www.karboncard.com/,Bengaluru,fintech,,,,yc,YC Summer 2021,1,1,0,7
+koshex,Koshex,https://www.koshex.com,Bengaluru,fintech,,,,yc,YC Summer 2021,2,2,0,7
+lab0,Lab0,https://lab0.ai,Bengaluru,ai|saas,,,,yc,YC Spring 2026,3,3,0,7
+marketfeed,marketfeed,https://marketfeed.com,Bengaluru,fintech,,,,yc,YC Summer 2021,2,2,0,7
+markupwand,Markupwand,http://markupwand.com,Bengaluru,devtools,,,,yc,YC Summer 2012,3,2,0,7
+maya,Maya Labs,https://mayalabs.io,Bengaluru,ai|saas,,,,yc,YC Summer 2022,2,2,0,7
+medpiperinc,"MedPiper Technologies, Inc",https://www.medpiper.com,Bengaluru,ai|devtools|fintech,,,,yc,YC Summer 2020,2,2,0,7
+mysivi,MySivi,https://www.mysivi.ai/,Bengaluru,ai,,,,yc,YC Winter 2022,3,3,0,7
+namastebusiness,Namaste Business,https://mynamaste.in,Bengaluru,saas,,,,yc,YC Summer 2019,2,1,0,7
+nationalfinanceolympiad,National Finance Olympiad,https://www.nationalfinanceolympiad.com,Bengaluru,ai,,,,yc,YC Winter 2022,3,3,0,7
+onefin,OneFin,https://www.onefin.in,Bengaluru,devtools|fintech|saas,,,,yc,YC Winter 2017,2,1,0,7
+paycrunch,PayCrunch,https://paycrunch.in,Bengaluru,fintech,,,,yc,YC Winter 2022,1,1,0,7
+peopleboxai,Peoplebox.ai,https://www.peoplebox.ai,Bengaluru,ai|saas,,,,yc,YC Summer 2022,2,2,0,7
+primevault,PrimeVault,https://www.primevault.com,Bengaluru,devtools|fintech,,,,yc,YC Summer 2022,2,2,0,7
+ramain,RamAIn,https://ramain.ai,Bengaluru,ai,,,,yc,YC Winter 2026,2,2,0,7
+raven,Raven,https://startraven.com,Bengaluru,ai,,,,yc,YC Summer 2022,2,2,0,7
+redapto,Redapto,https://www.redapto.com/,Bengaluru,ai,,,,yc,YC Fall 2025,1,1,0,7
+rehookai,Rehook.ai,https://rehook.ai/,Bengaluru,saas,,,,yc,YC Winter 2022,4,4,0,7
+retape,Retape,https://www.retape.ai/,Bengaluru,ai|saas,,,,yc,YC Winter 2023,3,3,0,7
+riviaai,Rivia.AI,https://rivia.ai,Bengaluru,saas,,,,yc,YC Summer 2021,1,1,0,7
+rocketsdr,RocketSDR,https://rocketsdr.ai,Bengaluru,ai,,,,yc,YC Winter 2021,2,2,0,7
+rowboat,Rowboat Labs,https://www.rowboatlabs.com,Bengaluru,ai|devtools|saas,,,,yc,YC Summer 2024,2,2,0,7
+salarybook,SalaryBook,https://salarybook.co.in/,Bengaluru,fintech|saas,,,,yc,YC Summer 2021,2,1,0,7
+salt,SALT,https://salt.pe,Bengaluru,fintech|saas,,,,yc,YC Winter 2022,2,2,0,7
+shortloop,ShortLoop,https://shortloop.dev/,Bengaluru,ai,,,,yc,YC Winter 2023,3,3,0,7
+slidelyai,Slidely AI,https://slidely.ai/,Bengaluru,ai|saas,,,,yc,YC Summer 2022,2,2,0,7
+sparkstudio,Spark Studio,https://sparkstudio.co,Bengaluru,ai,,,,yc,YC Summer 2021,4,4,0,7
+sprintai,SprintAI,https://www.getsprint.ai/,Bengaluru,ai|saas,,,,yc,YC Winter 2020,2,1,0,7
+superkalam,SuperKalam,https://superkalam.com,Bengaluru,ai,,,,yc,YC Winter 2023,2,2,0,7
+toolify,Toolify,https://toolify.sh,Bengaluru,ai|devtools,,,,yc,YC Winter 2024,2,2,0,7
+vahan,Vahan,https://vahan.ai,Bengaluru,ai,,,,yc,YC Summer 2019,1,1,0,7
+volopay,Volopay,https://www.volopay.com/,Bengaluru,fintech|saas,,,,yc,YC Summer 2020,2,2,0,7
+waybill,Waybill,https://www.waybill.to/,Bengaluru,ai,,,,yc,YC Summer 2026,2,2,0,7
+weekday,Weekday,https://weekday.works,Bengaluru,ai,,,,yc,YC Winter 2021,3,3,0,7
+xpay,xPay,https://www.xpaycheckout.com/,Bengaluru,fintech|saas,,,,yc,YC Winter 2024,2,2,0,7
+zoko,ZOKO,https://www.zoko.io/,Bengaluru,ai|saas,,,,yc,YC Winter 2021,1,1,0,7
+nurturev,Nurturev,https://www.nurturev.com/,Pune,ai|saas,Pre-Seed,2024-02-29,https://entrackr.com/2024/02/nurturev-raises-1-mn-led-by-antler-india/,antler,Antler,0,0,1,6
+otocapital,Oto Capital,https://www.otocapital.in,Bengaluru,fintech,Not Disclosed,2024-02-06,https://entrackr.com/2024/02/two-wheeler-ev-finance-platform-oto-raises-10-mn/,500,500 Global,5,0,1,6
+spotdraft,SpotDraft,https://www.spotdraft.com,,ai|devtools|fintech|saas,Series B,2026-01-27,https://entrackr.com/news/legal-tech-startup-spotdraft-raises-8-mn-in-series-b-extension-11032844,500,500 Global,3,0,1,6
+sustvest,Sustvest,https://sustvest.com/,Gurugram,fintech,Pre-Series A,2024-12-23,https://entrackr.com/snippets/sustvest-raises-17-mn-in-pre-series-a-8549550,antler,Antler,0,0,1,6
+algotest,AlgoTest,https://algotest.in,Delhi,fintech,,,,yc,YC Summer 2022,1,1,0,6
+anatomic,Anatomic,https://askanatomic.com,Gurugram,ai,,,,yc,YC Winter 2020,1,1,0,6
+appx,AppX,https://appx.co.in,Delhi,saas,,,,yc,YC Summer 2021,1,1,0,6
+cityfurnish,Cityfurnish,https://cityfurnish.com/,Delhi,fintech,,,,yc,YC Winter 2019,2,1,0,6
+cone,Cone,https://www.getcone.io,Hyderabad,saas,,,,yc,YC Summer 2022,2,2,0,6
+craze,Craze,https://www.craze.ai/?utm_source=yc,Mumbai,ai,,,,yc,YC Summer 2022,2,2,0,6
+fieldproxy,Fieldproxy,http://fieldproxy.ai/,Chennai,ai|saas,,,,yc,YC Winter 2022,2,2,0,6
+gromo,GroMo,https://www.gromo.in,Gurugram,ai|fintech,,,,yc,YC Winter 2021,2,2,0,6
+helloverify,Helloverify,https://www.helloverify.ae,Noida,ai,,,,yc,YC Winter 2018,2,1,0,6
+hiration,Hiration,https://www.hiration.com/,Delhi,saas,,,,yc,YC Winter 2020,1,1,0,6
+invoid,Invoid,https://www.invoid.co/,Gurugram,ai|saas,,,,yc,YC Winter 2021,2,2,0,6
+joinsub,JoinSub,https://joinsub.com,Delhi,fintech,,,,yc,YC Winter 2021,2,2,0,6
+kaagaz,Kaagaz,https://kaagaz.app,Gurugram,saas,,,,yc,YC Winter 2022,3,3,0,6
+kosh,Kosh,https://getkosh.com,Gurugram,fintech,,,,yc,YC Winter 2020,2,2,0,6
+landeed,Landeed,https://www.landeed.com/,Hyderabad,ai|devtools|fintech,,,,yc,YC Summer 2022,2,1,0,6
+optifyeai,Optifye.ai,https://www.optifye.ai,Delhi,ai,,,,yc,YC Winter 2025,2,2,0,6
+paasa,Paasa,https://paasa.com,Gurugram,fintech,,,,yc,YC Summer 2024,2,2,0,6
+pensil,Pensil,https://pensil.in,Gurugram,saas,,,,yc,YC Winter 2021,2,1,0,6
+pragmaticleadersankaiinc,Pragmatic Leaders (Ankai Inc),"https://pragmaticleaders.io, https://ostronaut.com",Gurugram,ai|saas,,,,yc,YC Winter 2021,2,2,0,6
+rdash,RDash,https://www.rdash.io,Gurugram,ai|devtools|saas,,,,yc,YC Winter 2022,2,2,0,6
+reclaimprotocol,Reclaim Protocol,https://reclaimprotocol.org,Hyderabad,ai,,,,yc,YC Winter 2021,2,2,0,6
+redcarpetup,RedCarpetUp,http://redcarpetup.com,Gurugram,fintech,,,,yc,YC Summer 2015,1,1,0,6
+salarybox,SalaryBox,https://salarybox.in/,Gurugram,ai|saas,,,,yc,YC Summer 2021,2,2,0,6
+solariai,Solari AI,https://www.usesolari.ai/,Mumbai,ai|saas,,,,yc,YC Winter 2024,1,1,0,6
+spadeworks,SpadeWorks,https://www.spadeworks.co,Hyderabad,ai|saas,,,,yc,YC Winter 2022,1,1,0,6
+surebright,SureBright,https://surebright.com/,Delhi,ai,,,,yc,YC Summer 2024,2,2,0,6
+swipe,Swipe,https://getswipe.in,Hyderabad,ai|fintech|saas,,,,yc,YC Summer 2021,2,2,0,6
+urbankisaan,UrbanKisaan,https://www.urbankisaan.com,Hyderabad,ai,,,,yc,YC Winter 2020,3,1,0,6
+writesonic,Writesonic,https://writesonic.com/,Delhi,ai|saas,,,,yc,YC Summer 2021,1,1,0,6
+mysa,Mysa,https://www.mysa.io/,Bengaluru,fintech|saas,Not Disclosed,2026-01-27,https://entrackr.com/snippets/b2b-fintech-startup-mysa-bags-34-mn-co-led-by-blume-ventures-and-piper-serica-11033678,antler,Antler,0,0,1,5
+50fin,50fin,,Bengaluru,fintech,Seed,2024-05-06,https://entrackr.com/2024/05/50fin-raises-550k-led-by-arali-ventures-and-nitin-gupta/,,,0,0,0,5
+ablecredit,Ablecredit,,Bengaluru,ai|fintech,Seed,2024-05-28,https://entrackr.com/2024/05/ablecredit-raises-seed-round-led-by-merak-ventures/,,,0,0,0,5
+aerchain,Aerchain,,Bengaluru,saas,Series A,2026-03-18,https://entrackr.com/news/enterprise-procurement-platform-aerchain-secures-13-mn-in-series-a-round-11225084,,,0,0,0,5
+affluense,Affluense,,Bengaluru,ai,Pre-Seed,2025-10-06,https://entrackr.com/snippets/affluense-ai-raises-pre-seed-round-led-by-zeropearl-vc-10533601,,,0,0,0,5
+agrizy,Agrizy,,Bengaluru,saas,Series A,2024-08-05,https://entrackr.com/2024/08/b2b-agri-processing-platform-agrizy-raises-9-8-mn-in-series-a/,,,0,0,0,5
+algosurginc,AlgoSurg Inc,http://www.algosurg.ai,,ai,,,,yc,YC Winter 2018,2,2,0,5
+apollo,Apollo,https://www.apollofirst.xyz/,Bengaluru,devtools|fintech,,,,yc,YC Winter 2022,2,0,0,5
+arrowhead,Arrowhead,,Bengaluru,ai,Seed,2026-01-07,https://entrackr.com/snippets/voice-ai-startup-arrowhead-raises-3-mn-in-seed-round-led-by-stellaris-10977766,,,0,0,0,5
+arthalpha,Arthalpha,,Bengaluru,fintech,Seed,2025-02-12,https://entrackr.com/snippets/dsp-leads-2-mn-seed-round-in-arthalpha-8713124,,,0,0,0,5
+aurm,Aurm,,Bengaluru,fintech,Seed,2026-05-04,https://entrackr.com/snippets/aurm-raises-rs-42-cr-in-series-a-round-led-by-earth-fund-and-sattva-ventures-11799095,,,0,0,0,5
+avantifinance,Avantifinance,,Bengaluru,fintech,Series B,2024-12-11,https://inc42.com/buzz/nbfc-avanti-finance-nets-14-2-mn-to-expand-loan-book/,,,0,0,0,5
+banza,Banza,,Bengaluru,ai,Pre-Seed,2026-05-04,https://entrackr.com/snippets/data-sharing-startup-banza-raises-pre-seed-round-led-by-campus-fund-11798690,,,0,0,0,5
+beatoven,Beatoven,,Bengaluru,ai,Pre-Series A,2024-03-18,https://entrackr.com/2024/03/ai-music-startup-beatoven-ai-raises-1-3-mn-in-pre-series-a/,,,0,0,0,5
+bitespeed,Bitespeed,,Bengaluru,saas,Pre-Series A,2024-11-13,https://entrackr.com/snippets/peak-xvs-surge-leads-35-mn-pre-series-a-round-in-bitespeed-7577047,,,0,0,0,5
+businessonbot,BusinessOnBot,https://www.businessonbot.com/,Bengaluru,ai|saas,,,,yc,YC Winter 2021,1,0,0,5
+cashfree,Cashfree,,Bengaluru,fintech,Series C,2025-02-05,https://entrackr.com/news/cashfree-payments-raises-53-mn-led-by-krafton-8690967,,,0,0,0,5
+clear,Clear,https://clear.in/,Bengaluru,fintech|saas,,,,yc,YC Summer 2014,3,0,0,5
+cleartrust,Cleartrust,,Bengaluru,devtools,Pre-Series A,2024-01-29,https://entrackr.com/2024/01/cleartrust-raises-1-9-mn-in-pre-series-a-round/,,,0,0,0,5
+clickpe,ClickPe,https://clickpe.ai/,,fintech,,,,yc,YC Winter 2023,2,2,0,5
+cloudphysician,Cloudphysician,,Bengaluru,ai,Series A,2024-06-25,https://entrackr.com/2024/06/ai-health-startup-cloudphysician-raises-10-5-mn-led-by-peak-xv/,,,0,0,0,5
+codekarma,Codekarma,,Bengaluru,devtools|saas,Pre-Seed,2025-08-06,https://entrackr.com/snippets/prosus-accel-and-xeed-lead-pre-seed-round-in-codekarma-9631126,,,0,0,0,5
+contrails,Contrails,,Bengaluru,ai,Pre-Seed,2025-10-07,https://entrackr.com/snippets/contrails-ai-raises-1-mn-in-pre-seed-round-from-huddle-ventures-and-ian-group-10537705,,,0,0,0,5
+convin,Convin,,Bengaluru,ai,Series A,2024-08-27,https://entrackr.com/2024/08/convin-raises-6-5-mn-in-series-a-round-led-by-india-quotient/,,,0,0,0,5
+corover,Corover,,Bengaluru,ai,Series A,2024-09-24,https://entrackr.com/2024/09/venture-catalysts-leads-4-mn-series-a-round-in-corover/,,,0,0,0,5
+craftifai,CraftifAI,,Bengaluru,ai,Seed,2026-02-17,https://entrackr.com/snippets/craftifai-secures-3-mn-in-seed-round-led-by-ankur-capital-11121741,,,0,0,0,5
+cureskin,Cureskin,,Bengaluru,ai,Series B,2024-03-13,https://economictimes.indiatimes.com/tech/funding/dermatology-startup-cureskin-raises-20-million/articleshow/108468694.cms?from=mdr,,,0,0,0,5
+curie,Curie,,Bengaluru,fintech,Seed,2024-12-19,https://entrackr.com/snippets/fintech-startup-curie-money-raises-12-mn-in-seed-round-8495734,,,0,0,0,5
+cybrilla,Cybrilla,,Bengaluru,fintech,Pre-Series A,2025-10-28,https://entrackr.com/snippets/360-one-asset-invests-in-cybrillas-pre-series-a-round-10600054,,,0,0,0,5
+dripcapital,Drip Capital,http://dripcapital.com,,fintech|saas,,,,yc,YC Summer 2015,1,1,0,5
+elever,Elever,,Bengaluru,fintech,Pre-Series A,2025-08-12,https://entrackr.com/snippets/elever-raises-11-mn-in-pre-series-a-round-led-by-brand-capital-9651899,,,0,0,0,5
+farmtheory,Farmtheory,,Bengaluru,saas,Seed,2024-02-27,https://entrackr.com/2024/02/b2b-agri-food-startup-farmtheory-raises-seed-round-led-by-merak-ventures/,,,0,0,0,5
+finalyzer,Finalyzer,,Bengaluru,saas,Series A,2025-09-16,https://entrackr.com/snippets/beyondsquare-raises-4-mn-in-series-a-led-by-avant-global-10468922,,,0,0,0,5
+finbox,Finbox,,Bengaluru,fintech|saas,Series B,2025-09-17,https://inc42.com/buzz/finbox-raises-40-mn-to-scale-b2b-credit-infrastructure/,,,0,0,0,5
+fisdom,Fisdom,,Bengaluru,fintech,Series C,2024-01-09,https://inc42.com/buzz/exclusive-fisdom-raises-around-5-mn-from-existing-investor-payu/,,,0,0,0,5
+flamapp,Flamapp,,Bengaluru,ai,Pre-Series A,2024-05-28,https://entrackr.com/2024/05/flam-bags-rs-38-cr-in-pre-series-a-round/,,,0,0,0,5
+fyno,Fyno,,Bengaluru,saas,Seed,2025-09-30,https://entrackr.com/snippets/enterprise-messaging-startup-fyno-bags-4-mn-in-seed-round-10516360,,,0,0,0,5
+getalchemystai,Getalchemystai,,Bengaluru,ai|saas,Pre-Seed,2024-10-16,https://entrackr.com/2024/10/alchemyst-ai-raises-300k-in-pre-seed-round-led-by-ipv-and-others/,,,0,0,0,5
+getayna,Getayna,,Bengaluru,ai,Seed,2024-06-18,https://entrackr.com/2024/06/generative-ai-startup-ayna-secures-1-5-mn-in-seed-round/,,,0,0,0,5
+getbelong,Getbelong,,Bengaluru,fintech,Seed,2025-07-09,https://entrackr.com/snippets/nri-focused-fintech-startup-belong-raises-5-mn-led-by-elevation-capital-9476695,,,0,0,0,5
+glamplus,Glamplus,,Bengaluru,saas,Pre-Series A,2024-01-10,https://entrackr.com/2024/01/saas-startup-glamplus-raises-rs-16-5-cr-in-pre-series-a-round/,,,0,0,0,5
+gnani,Gnani,,Bengaluru,ai,Series A,2024-07-30,https://entrackr.com/2024/07/gnani-ai-raises-4-mn-in-series-a-round-from-info-edge-ventures/,,,0,0,0,5
+gnaniai,Gnani.ai,,Bengaluru,ai,Series B,2026-03-30,https://entrackr.com/exclusive/exclusive-gnaniai-kicks-off-series-b-round-led-by-aavishkaar-capital-11433897,,,0,0,0,5
+godutch,goDutch,https://godutchpay.in,,fintech,,,,yc,YC Winter 2020,3,3,0,5
+gokiwi,Gokiwi,,Bengaluru,fintech,Series B,2025-08-25,https://entrackr.com/news/fintech-startup-kiwi-raises-24-mn-in-series-b-round-led-by-vertex-ventures-9730788,,,0,0,0,5
+goodscore,Goodscore,,Bengaluru,fintech,Series A,2025-10-13,https://entrackr.com/news/goodscore-raises-13-mn-in-series-a-round-led-by-peak-xv-10556674,,,0,0,0,5
+greenstitch,Greenstitch,,Bengaluru,saas,Seed,2025-01-15,https://entrackr.com/snippets/greenstitch-bags-12-mn-in-seed-round-8623238,,,0,0,0,5
+inferedge,InferEdge,https://www.inferedge.com,,ai|fintech|saas,,,,yc,YC Winter 2022,3,3,0,5
+inprime,Inprime,,Bengaluru,fintech,Series A,2025-07-07,https://entrackr.com/snippets/inprime-finserv-raises-rs-50-cr-in-series-a1-round-led-by-pravega-ventures-9470068,,,0,0,0,5
+ituring,Ituring,,Bengaluru,ai|fintech,Series A,2025-07-23,https://entrackr.com/snippets/ituring-raises-5-mn-in-series-a-round-led-by-dallas-venture-and-mela-ventures-9527330,,,0,0,0,5
+kalam,Kalam Labs,http://www.kalamlabs.in,,ai,,,,yc,YC Summer 2021,3,2,0,5
+kayesssquare,Kayess Square,,Bengaluru,fintech,Pre-Series A,2026-01-05,https://entrackr.com/snippets/consulting-startup-kayess-square-raises-rs-10-cr-in-pre-series-a-10973198,,,0,0,0,5
+khatabook,Khatabook,https://khatabook.com/,Bengaluru,fintech,,,,yc,YC Summer 2018,1,0,0,5
+kluisz,Kluisz,,Bengaluru,devtools,Seed,2025-07-23,https://inc42.com/buzz/former-oyo-executives-ai-cloud-platform-kluisz-ai-bags-9-6-mn/,,,0,0,0,5
+kodo,Kodo,https://www.kodo.com,,fintech,,,,yc,YC Winter 2021,1,1,0,5
+linkrunner,Linkrunner,,Bengaluru,saas,Pre-Seed,2025-07-08,https://entrackr.com/snippets/linkrunner-raises-pre-seed-round-led-by-titan-capital-9473366,,,0,0,0,5
+loopai,Loop AI,,Bengaluru,ai,Series A,2026-02-03,https://entrackr.com/snippets/enterprise-ai-platform-loop-ai-raises-14-mn-in-series-a-round-11072488,,,0,0,0,5
+lucidity,Lucidity,,Bengaluru,devtools,Series A,2025-02-12,https://entrackr.com/news/lucidity-raises-21-mn-in-series-a-led-by-westbridge-8714913,,,0,0,0,5
+madoverbuildings,Madoverbuildings,,Bengaluru,saas,Seed,2025-10-31,https://entrackr.com/snippets/mad-over-buildings-raises-seed-round-led-by-sig-tattva-10610026,,,0,0,0,5
+meshdefend,Meshdefend,,Bengaluru,ai|devtools|saas,Pre-Seed,2025-11-06,https://entrackr.com/snippets/meshdefend-raises-23-mn-in-pre-seed-round-led-by-kalaari-capital-10626621,,,0,0,0,5
+metaforms,Metaforms,,Bengaluru,ai,Series A,2025-07-31,https://entrackr.com/snippets/metaforms-raises-9-mn-from-peak-xv-nexus-and-together-fund-9610798,,,0,0,0,5
+moveinsync,Moveinsync,,Bengaluru,saas,Series C,2024-01-29,https://yourstory.com/2024/01/employee-commute-platform-moveinsync-raises-15-million-bessemer-venture,,,0,0,0,5
+mudrex,Mudrex,https://mudrex.com,Bengaluru,fintech,,,,yc,YC Winter 2019,1,0,0,5
+multipl,Multipl,,Bengaluru,fintech,Seed,2024-07-17,https://entrackr.com/2024/07/fintech-startup-multipl-raises-1-5-mn/,,,0,0,0,5
+navana,Navana,,Bengaluru,ai,Pre-Series A,2025-07-15,https://entrackr.com/snippets/voice-ai-startup-navanaai-raises-rs-7-cr-in-pre-series-a-round-9500014,,,0,0,0,5
+neodocs,Neodocs,https://www.neodocs.in,,ai,,,,yc,YC Summer 2021,3,3,0,5
+nivarahousing,Nivarahousing,,Bengaluru,fintech,Series B,2025-03-17,https://inc42.com/buzz/nivara-home-finance-bags-inr-245-cr-to-bolster-its-distribution-network/,,,0,0,0,5
+nivasafinance,Nivasa Finance,,Bengaluru,fintech,Seed,2026-05-13,https://entrackr.com/snippets/secured-lending-startup-nivasa-finance-raises-3-mn-from-prime-venture-blume-others-11829897,,,0,0,0,5
+okcredit,OkCredit,https://www.okcredit.in,Bengaluru,fintech,,,,yc,YC Summer 2018,3,0,0,5
+olakrutrim,Olakrutrim,,Bengaluru,ai,Series A,2024-01-27,https://economictimes.indiatimes.com/tech/funding/ola-founder-bhavish-aggarwals-krutrim-ai-turns-unicorn-with-50-million-funding-from-matrix-others/articleshow/107166669.cms,,,0,0,0,5
+onfinance,Onfinance,,Bengaluru,ai|fintech,Pre-Series A,2025-09-22,https://entrackr.com/snippets/onfinance-ai-raises-42-mn-led-by-peak-xvs-surge-10487159,,,0,0,0,5
+oolka,Oolka,,Bengaluru,fintech,Series A,2026-04-24,https://entrackr.com/exclusive/exclusive-oolka-raises-rs-130-cr-in-series-a-led-by-accel-at-rs-730-cr-valuation-11760159,,,0,0,0,5
+optimoloan,Optimoloan,,Bengaluru,fintech,Seed,2024-03-20,https://entrackr.com/2024/03/optimo-loan-raises-10-mn-seed-in-round/,,,0,0,0,5
+origamis,Origamis,,Bengaluru,ai,Seed,2025-02-05,https://entrackr.com/snippets/genai-startup-origamis-ai-raises-500k-in-seed-round-8692523,,,0,0,0,5
+p0,P0,,Bengaluru,ai,Seed,2024-01-31,https://entrackr.com/2024/01/ai-security-startup-p0-raises-6-5-mn-in-seed-round/,,,0,0,0,5
+parseable,Parseable,,Bengaluru,saas,Seed,2024-05-07,https://entrackr.com/2024/05/log-analytics-startup-parseable-raises-2-75-mn-in-seed-round-from-surge-others/,,,0,0,0,5
+pascalai,Pascalailabs,,Bengaluru,ai|fintech|saas,Seed,2025-09-15,https://inc42.com/buzz/pascal-ai-raises-3-1-mn-from-kalaari-info-edge-ventures-to-automate-investment-research/,,,0,0,0,5
+pazy,Pazy,,Bengaluru,fintech,Pre-Seed,2025-06-25,https://entrackr.com/snippets/business-payments-platform-pazy-raises-pre-seed-funding-round-9410494,,,0,0,0,5
+piggy,Piggy,https://piggy.co.in,,fintech,,,,yc,YC Summer 2017,3,2,0,5
+pillarplus,PillarPlus,https://pillarplus.com,,ai,,,,yc,YC Winter 2020,2,1,0,5
+plusgold,Plusgold,,Bengaluru,fintech,Seed,2024-06-25,https://entrackr.com/2024/06/plus-gold-raises-1-2-mn-led-by-jito/,,,0,0,0,5
+pocketatm,Pocketatm,,Bengaluru,fintech,Pre-Seed,2024-02-13,https://entrackr.com/2024/02/fintech-startup-pocketatm-raises-pre-seed-round/,,,0,0,0,5
+popclub,Popclub,,Bengaluru,fintech,Seed,2024-06-19,https://entrackr.com/2024/06/fintech-startup-pop-raises-2-4-mn-led-by-india-quotient/,,,0,0,0,5
+presentations,Presentations,,Bengaluru,ai,Seed,2025-02-04,https://inc42.com/buzz/presentations-ai-bags-3-mn-to-roll-out-worlds-first-ai-powered-presentation-agent/,,,0,0,0,5
+propreturns,PropReturns,https://www.propreturns.com/,,fintech,,,,yc,YC Summer 2021,3,3,0,5
+prosperr,Prosperr,,Bengaluru,fintech|saas,Pre-Seed,2024-06-17,https://entrackr.com/2024/06/prosperr-io-raises-1-55-mn-in-pre-seed-round-led-by-gokul-rajaram/,,,0,0,0,5
+qnu,Qnulabs,,Bengaluru,devtools,Series A,2025-04-30,https://entrackr.com/snippets/qnu-labs-raises-rs-60-cr-in-series-a-round-led-by-nqm-9016730,,,0,0,0,5
+quashbugs,Quashbugs,,Bengaluru,ai,Pre-Seed,2025-01-10,https://entrackr.com/snippets/agentic-ai-startup-quash-raises-pre-seed-round-led-by-arali-ventures-8608038,,,0,0,0,5
+quicklend,Quicklend,,Bengaluru,fintech,Pre-Seed,2025-02-05,https://entrackr.com/snippets/quicklend-raises-rs-675-cr-in-pre-seed-round-8691890,,,0,0,0,5
+quidcash,Quidcash,,Bengaluru,fintech,Pre-Series A,2024-12-19,https://entrackr.com/snippets/fintech-startup-quid-cash-raises-45-mn-in-pre-series-a-round-8496056,,,0,0,0,5
+razorpay,Razorpay,https://razorpay.com,Bengaluru,fintech,,,,yc,YC Winter 2015,2,0,0,5
+recove,Recove,,Bengaluru,saas,Pre-Seed,2025-09-25,https://entrackr.com/snippets/recove-raises-rs-53-cr-in-pre-seed-round-led-by-momentum-capital-10499569,,,0,0,0,5
+revrag,Revrag,,Bengaluru,saas,Pre-Seed,2024-08-21,https://entrackr.com/2024/08/b2b-sales-startup-revrag-raises-600k-in-pre-seed-funding/,,,0,0,0,5
+ringgai,Ringg AI,,Bengaluru,ai,Series A,2026-01-21,https://entrackr.com/snippets/voice-ai-startup-ringg-ai-raises-55-mn-in-series-a-funding-led-by-arkam-ventures-11017504,,,0,0,0,5
+riverline,Riverline,,Bengaluru,fintech,Pre-Seed,2025-11-25,https://entrackr.com/snippets/riverline-ai-raises-825k-in-pre-seed-round-led-by-south-park-commons-10810092,,,0,0,0,5
+rugr,Rugr,,Bengaluru,fintech,Pre-Series A,2025-09-29,https://entrackr.com/snippets/rugr-fintech-raises-5-mn-in-pre-series-a-round-led-by-vikasa-india-eif-i-fund-10513861,,,0,0,0,5
+rupeeflo,Rupeeflo,,Bengaluru,fintech,Pre-Seed,2025-02-10,https://entrackr.com/snippets/rupeeflo-raises-1-mn-from-piper-serica-8706125,,,0,0,0,5
+sahi,Sahi,,Bengaluru,fintech,Series B,2026-04-29,https://entrackr.com/news/dale-vazs-stock-trading-app-sahi-raises-33-mn-in-series-b-round-11776820,,,0,0,0,5
+sapienceautomata,Sapienceautomata,,Bengaluru,ai,Seed,2024-04-18,https://entrackr.com/2024/04/driver-assistance-startup-sapience-automata-raises-seed-round/,,,0,0,0,5
+scapia,Scapia,,Bengaluru,fintech,Series C,2026-05-21,https://entrackr.com/news/travel-fintech-startup-scapia-raises-63-mn-led-by-general-catalyst-11857734,,,0,0,0,5
+sharpsell,Sharpsell,,Bengaluru,saas,Series A,2025-07-29,https://entrackr.com/snippets/sharpsellai-raises-rs-30-cr-in-series-a-led-by-equentis-angel-fund-9601921,,,0,0,0,5
+simplismart,Simplismart,,Bengaluru,saas,Series A,2024-10-18,https://entrackr.com/2024/10/saas-startup-simplismart-raises-7-mn-in-series-a-funding/,,,0,0,0,5
+skydo,Skydo,,Bengaluru,fintech,Pre-Series A,2024-08-13,https://entrackr.com/2024/08/skydo-raises-5-mn-led-by-elevation-capital/,,,0,0,0,5
+spense,Spense,,Bengaluru,fintech,Pre-Seed,2025-06-02,https://entrackr.com/snippets/growthcap-leads-185-mn-pre-seed-round-in-spense-9327516,,,0,0,0,5
+stepout,StepOut,,Bengaluru,ai,Pre-Series A,2026-01-21,https://entrackr.com/snippets/sports-tech-startup-stepout-raises-15-mn-led-by-rainmatter-11017911,,,0,0,0,5
+superapi,SuperAPI,https://trysuperapi.com,Bengaluru,devtools,,,,yc,YC Winter 2023,1,0,0,5
+superfam,Superfam,,Bengaluru,fintech,Pre-Seed,2025-09-30,https://entrackr.com/snippets/superfam-raises-pre-seed-round-led-by-fundamental-vc-10515666,,,0,0,0,5
+synapsicahealthcare,Synapsica Healthcare,https://synapsica.com/,Bengaluru,ai|saas,,,,yc,YC Winter 2020,4,0,0,5
+taqtics,Taqtics,,Bengaluru,saas,Seed,2024-11-20,https://entrackr.com/snippets/saas-startup-taqtics-raises-12-mn-in-seed-round-7594678,,,0,0,0,5
+thunderpod,Thunderpod,https://www.thunderpod.com/,Bengaluru,saas,,,,yc,YC Winter 2020,2,0,0,5
+tonetag,Tonetag,,Bengaluru,fintech,Series B,2025-02-11,https://entrackr.com/news/amazon-backed-tonetag-secures-78-mn-after-7-year-hiatus-8709604,,,0,0,0,5
+trupeer,Trupeer,,Bengaluru,ai,Seed,2025-07-15,https://entrackr.com/snippets/trupeer-bags-3-mn-seed-round-led-by-rtp-global-9498489,,,0,0,0,5
+upliance,Upliance,,Bengaluru,ai,Seed,2024-02-08,https://entrackr.com/2024/02/upliance-ai-raises-4-mn-led-by-khosla-ventures/,,,0,0,0,5
+upswing,Upswing,,Bengaluru,fintech,Pre-Series A,2024-01-17,https://entrackr.com/2024/01/upswing-raises-4-2-mn-in-pre-series-a-round/,,,0,0,0,5
+vaaniresearch,Vaaniresearch,,Bengaluru,ai,Pre-Seed,2025-09-29,https://entrackr.com/snippets/vaani-ai-research-raises-400k-pre-seed-round-led-by-venture-catalysts-10512994,,,0,0,0,5
+valyx,Valyx,,Bengaluru,saas,Pre-Seed,2024-09-04,https://entrackr.com/2024/09/valyx-bags-800k-in-pre-seed-round/,,,0,0,0,5
+venttup,Venttup,,Bengaluru,saas,Seed,2024-09-16,https://entrackr.com/2024/09/venttup-raises-seed-funding-from-unicorn-india-venture/,,,0,0,0,5
+vobizai,Vobiz.ai,,Bengaluru,ai,Seed,2026-05-05,https://entrackr.com/snippets/telephony-infra-startup-vobizai-raises-1-mn-led-by-piper-serica-11801843,,,0,0,0,5
+vodex,Vodex,,Bengaluru,ai,Seed,2024-04-03,https://entrackr.com/2024/04/gen-ai-saas-startup-vodex-raises-2-mn-in-seed-round/,,,0,0,0,5
+vridhihomefinance,Vridhihomefinance,,Bengaluru,fintech,Series B,2024-10-29,https://inc42.com/buzz/vridhi-home-finance-bags-inr-310-cr-from-norwest-others/,,,0,0,0,5
+wealthy,Wealthy,,Bengaluru,fintech,Series B,2025-11-24,https://entrackr.com/news/wealthy-raises-rs-130-cr-led-by-bertelsmann-india-investments-10806350,,,0,0,0,5
+xflow,Xflow,,Bengaluru,fintech,Series A,2026-02-24,https://entrackr.com/news/cross-border-fintech-startup-xflow-raises-166-mn-led-by-general-catalyst-11150374,,,0,0,0,5
+zactortech,Zactortech,,Bengaluru,fintech,Pre-Seed,2024-03-01,https://entrackr.com/2024/03/zactor-tech-raises-pre-seed-round-at-valuation-of-3-mn/,,,0,0,0,5
+zango,Zango,,Bengaluru,ai,Seed,2025-07-01,https://entrackr.com/snippets/zango-ai-raises-48-mn-in-seed-round-led-by-nexus-venture-partners-9452864,,,0,0,0,5
+zillout,Zillout,,Bengaluru,saas,Seed,2025-10-07,https://entrackr.com/snippets/zillout-raises-seed-funding-round-10537272,,,0,0,0,5
+zinc,Zinc,,Bengaluru,fintech,Seed,2024-10-29,https://entrackr.com/news/former-payu-exec-startup-zinc-raises-255-mn-in-seed-funding-7370869,,,0,0,0,5
+zintlr,Zintlr,,Bengaluru,saas,Seed,2024-09-30,https://entrackr.com/2024/09/b2b-saas-platform-zintlr-raises-rs-7-5-cr-in-seed-round/,,,0,0,0,5
+acadru,Acadru,,Gurugram,saas,Pre-Series A,2024-08-23,https://entrackr.com/2024/08/saas-startup-acadru-raises-pre-series-a-round/,,,0,0,0,4
+adya,Adya,,Hyderabad,saas,Pre-Series A,2024-01-16,https://entrackr.com/2024/01/adya-ai-raises-rs-10-5-cr-in-pre-series-a-round/,,,0,0,0,4
+aifire,Ai-fire,,Mumbai,ai,Seed,2025-10-16,https://entrackr.com/snippets/fireai-raises-rs-4-cr-in-seed-round-led-by-ipv-10567350,,,0,0,0,4
+altiushub,Altiushub,,Hyderabad,saas,Seed,2024-09-18,https://entrackr.com/2024/09/altiushub-raises-2-25-mn-led-by-endiya-partners/,,,0,0,0,4
+ambee,Ambee,https://getambee.com,Bengaluru,fintech,,,,techstars,Techstars Bangalore Accelerator,0,0,0,4
+amicco,Amicco,,Gurugram,saas,Seed,2025-04-09,https://entrackr.com/snippets/amicco-raises-1-mn-in-seed-round-led-by-eximius-8941824,,,0,0,0,4
+armurai,Armur Ai,https://armur.ai,Bengaluru,devtools,,,,techstars,Techstars Crypto Boston Powered by Algorand,0,0,0,4
+arthan,Arthan,,Mumbai,fintech,Series B,2024-06-10,https://entrackr.com/2024/06/arthan-finance-raises-rs-50-cr-in-series-b-round/,,,0,0,0,4
+arthum,Arthum,,Gurugram,saas,Seed,2026-01-21,https://entrackr.com/snippets/arthum-raises-rs-10-cr-in-seed-round-led-by-caret-capital-11018048,,,0,0,0,4
+assertai,Assertai,,Mumbai,saas,Series A,2024-04-29,https://entrackr.com/2024/04/computer-vision-saas-startup-assert-ai-raises-4-mn/,,,0,0,0,4
+autodukan,Autodukan,,Pune,ai,Pre-Series A,2025-09-04,https://entrackr.com/snippets/autodukan-raises-1-mn-in-pre-series-a-round-9893438,,,0,0,0,4
+axitrust,Axitrust,,Gurugram,fintech,Seed,2025-11-26,https://entrackr.com/snippets/fintech-startup-axitrust-raises-rs-235-cr-in-seed-round-led-by-general-catalyst-10813938,,,0,0,0,4
+ayekart,Ayekart,,Mumbai,fintech,Series A,2024-02-15,https://entrackr.com/2024/02/ayekart-raises-6-5-mn-in-series-a-led-by-omnivore/,,,0,0,0,4
+basichomeloan,Basichomeloan,,Gurugram,fintech,Series B,2024-09-30,https://entrackr.com/2024/09/basic-home-loan-raises-10-6-mn-in-series-b-round/,,,0,0,0,4
+beyobo,Beyobo,,Delhi,saas,Pre-Series A,2024-05-13,https://entrackr.com/2024/05/b2b-cross-border-e-com-startup-beyobo-raises-rs-6-7-cr/,,,0,0,0,4
+bizloanindia,Bizloanindia,,Gurugram,fintech,Series A,2025-01-28,https://entrackr.com/snippets/nbfc-bizloan-raises-rs-35-cr-in-series-a-funding-8660744,,,0,0,0,4
+bizup,Bizup,,Gurugram,saas,Seed,2025-09-23,https://entrackr.com/snippets/navo-raises-rs-8-cr-in-seed-round-led-by-indiaquotient-10494174,,,0,0,0,4
+blostem,Blostem,,Delhi,fintech,Pre-Series A,2025-11-25,https://entrackr.com/snippets/blostem-raises-pre-series-a-funding-rainmatter-picks-up-9-stake-10811318,,,0,0,0,4
+bluecopa,Bluecopa,,Hyderabad,saas,Series A,2026-01-12,https://entrackr.com/snippets/bluecopa-raises-75-mn-in-series-a-round-led-by-analog-partners-10990859,,,0,0,0,4
+briskpe,Briskpe,,Mumbai,fintech,Seed,2024-04-29,https://entrackr.com/2024/04/payu-invests-5-mn-in-cross-border-payments-startup-briskpe/,,,0,0,0,4
+bulkmroindustrialsupply,Bulk MRO Industrial Supply,http://www.bulkmro.com,Mumbai,fintech,,,,yc,YC Winter 2017,2,0,0,4
+capgrid,Capgrid,,Gurugram,saas,Series A,2025-02-12,https://entrackr.com/snippets/capgrid-solutions-raises-5-mn-led-by-anicut-capital-8712841,,,0,0,0,4
+carefi,Care.fi,,Gurugram,fintech,Series A,2026-02-11,https://entrackr.com/snippets/carefi-raises-8-mn-in-series-a-round-led-by-july-ventures-11096132,,,0,0,0,4
+cargofl,Cargofl,,Pune,saas,Seed,2025-01-02,https://entrackr.com/snippets/cargofl-raises-seed-funding-round-8584928,,,0,0,0,4
+cashinvoice,Cashinvoice,,Mumbai,fintech,Series A,2024-02-07,https://entrackr.com/2024/02/cashinvoice-raises-3-4-mn-in-series-a-round/,,,0,0,0,4
+circlepe,Circlepe,,Gurugram,fintech,Pre-Seed,2024-05-27,https://entrackr.com/2024/05/circlepe-raises-close-to-1-mn-in-pre-seed-round/,,,0,0,0,4
+clickpost,Clickpost,,Gurugram,saas,Series A,2024-04-16,https://entrackr.com/2024/04/clickpost-raises-6-mn-in-series-a-round/,,,0,0,0,4
+clodura,Clodura,,Pune,ai,Pre-Series A,2024-06-06,https://entrackr.com/2024/06/clodura-ai-raises-2-mn-led-by-bharat-innovation-fund/,,,0,0,0,4
+cognisaas,CogniSaaS,https://cognisaas.com,Bengaluru,saas,,,,techstars,Techstars Bangalore Accelerator,0,0,0,4
+consint,Consint,,Noida,ai,Seed,2025-01-06,https://entrackr.com/snippets/genai-startup-consintai-raises-rs-5-cr-in-seed-round-8594981,,,0,0,0,4
+coversure,Coversure,,Mumbai,fintech,Pre-Series A,2024-05-27,https://entrackr.com/2024/05/insurtech-startup-coversure-raises-4-mn-in-pre-series-a-round/,,,0,0,0,4
+credflow,Credflow,,Delhi,fintech,Pre-Series B,2024-11-21,https://entrackr.com/snippets/sme-focused-fintech-startup-credflow-secures-37-mn-7597214,,,0,0,0,4
+credresolve,CredResolve,,Gurugram,fintech,Pre-Series A,2026-04-01,https://entrackr.com/snippets/merak-ventures-leads-pre-series-a-round-in-credresolve-11441882,,,0,0,0,4
+credrightfinance,Credrightfinance,,Hyderabad,fintech,Series B,2025-08-25,https://entrackr.com/snippets/credright-raises-10-mn-in-series-b-led-by-abler-nordic-9731330,,,0,0,0,4
+daranetwork,Dara.network,https://dara.network,Bengaluru,ai,,,,techstars,Techstars Bangalore Accelerator,0,0,0,4
+darwix,Darwix,,Gurugram,ai|saas,Seed,2025-06-17,https://entrackr.com/snippets/darwix-ai-raises-15-mn-in-seed-funding-round-9370903,,,0,0,0,4
+datasutram,Datasutram,,Mumbai,saas,Series A,2025-05-22,https://entrackr.com/news/data-sutram-raises-9-mn-in-series-a-round-9149674,,,0,0,0,4
+dcgpac,Dcgpac,,Gurugram,saas,Pre-Series A,2025-07-17,https://entrackr.com/snippets/gvfl-leads-rs-15-cr-round-in-b2b-packaging-platform-dcg-tech-9505558,,,0,0,0,4
+deciml,Deciml,,Pune,fintech,Seed,2025-03-04,https://entrackr.com/snippets/round-up-investing-platform-deciml-raises-3-mn-is-seed-round-8776381,,,0,0,0,4
+deepalgorithms,Deepalgorithms,,Hyderabad,devtools,Seed,2025-07-16,https://entrackr.com/snippets/cybersecurity-startup-deep-algorithm-raises-rs-108-cr-in-seed-round-9501281,,,0,0,0,4
+dexif,Dexif,,Noida,fintech,Seed,2024-05-02,https://entrackr.com/2024/05/fixed-income-startup-dexif-raises-4-mn/,,,0,0,0,4
+dezerv,Dezerv,,Mumbai,fintech,Series C,2025-10-13,https://entrackr.com/news/wealthtech-firm-dezerv-raises-40-mn-led-by-premji-invest-and-accel-10555803,,,0,0,0,4
+dice,Dice,,Pune,fintech,Series A,2024-07-03,https://inc42.com/buzz/dice-bags-5-mn-to-help-enterprises-manage-expenses-with-ai-solutions/,,,0,0,0,4
+discoverdollar,Discover Dollar,https://discoverdollar.com,Bengaluru,fintech,,,,techstars,METRO Retail Accelerator powered by Techstars,0,0,0,4
+dubpro,Dubpro,,Noida,ai,Seed,2024-03-04,https://entrackr.com/2024/03/dubpro-ai-raises-500k-in-seed-round/,,,0,0,0,4
+dugarfinance,Dugar Finance,,Chennai,fintech,Pre-Series A,2026-03-31,https://entrackr.com/snippets/hegdinvst-leads-5-mn-pre-series-a-round-in-nbfc-dugar-finance-11438290,,,0,0,0,4
+easyhomefinance,Easy Home Finance,,Mumbai,fintech,Series C,2026-01-29,https://entrackr.com/news/easy-home-finance-raises-30-mn-in-series-c-led-by-investcorp-11039108,,,0,0,0,4
+enmovil,Enmovil,,Hyderabad,ai,Series A,2025-08-25,https://entrackr.com/snippets/sorin-investments-leads-6-mn-series-a-round-in-enmovil-9731102,,,0,0,0,4
+equal,Equal,,Hyderabad,saas,Series A,2024-11-11,https://entrackr.com/snippets/id-verification-startup-equal-raises-10-mn-led-by-prosus-others-7570622,,,0,0,0,4
+exly,Exly,https://exlyapp.com/,Delhi,saas,,,,yc,YC Winter 2019,2,0,0,4
+fairdeal,Fairdeal,,Gurugram,saas,Pre-Series A,2025-08-12,https://entrackr.com/snippets/fairdeal-raises-3-mn-led-by-incubate-fund-asia-and-waterbridge-9651122,,,0,0,0,4
+finagg,Finagg,,Noida,fintech,Series A,2024-01-18,https://entrackr.com/2024/01/finagg-raises-11-mn-in-series-a-led-by-blue-orchard-and-tata-capital/,,,0,0,0,4
+finarkein,Finarkein,,Pune,fintech,Pre-Series A,2025-10-06,https://entrackr.com/snippets/finarkein-raises-15-mn-in-pre-series-a-round-led-by-dsp-group-family-office-10534094,,,0,0,0,4
+fixerra,Fixerra,,Mumbai,fintech,Seed,2024-01-24,https://entrackr.com/2024/01/fixerra-raises-rs-14-cr-in-seed-round/,,,0,0,0,4
+flexiloans,Flexiloans,,Mumbai,fintech,Series C,2025-06-12,https://entrackr.com/news/flexiloans-raises-rs-375-cr-in-extended-series-c-round-9352911,,,0,0,0,4
+flexprice,Flexprice,,Delhi,saas,Seed,2026-05-26,https://entrackr.com/snippets/flexprice-raises-15-mn-seed-round-led-by-shastra-vc-11874628,,,0,0,0,4
+fluidanalytics,Fluidanalytics,,Pune,ai,Pre-Series A,2024-03-15,https://entrackr.com/2024/03/fluid-analytics-raises-1-6-mn-in-pre-series-a-round/,,,0,0,0,4
+frammer,Frammer,,Delhi,saas,Seed,2024-10-07,https://entrackr.com/2024/10/lumikai-leads-2-mn-round-in-media-saas-platform-frammer-ai/,,,0,0,0,4
+freestand,Freestand,,Delhi,saas,Seed,2024-03-08,https://entrackr.com/2024/03/vcats-and-nocking-point-lead-400k-seed-round-in-freestand/,,,0,0,0,4
+geniemode,Geniemode,,Gurugram,saas,Series C,2025-02-24,https://entrackr.com/news/geniemode-raises-50-mn-in-series-c-round-led-by-multiples-and-fundamentum-8751618,,,0,0,0,4
+gethelium,Gethelium,,Delhi,ai,Pre-Seed,2024-07-09,https://entrackr.com/2024/07/helium-bags-pre-seed-round-led-by-merak-ventures/,,,0,0,0,4
+gravity,Gravity,,Mumbai,fintech,Pre-Series A,2024-05-28,https://entrackr.com/2024/05/banking-tech-platform-gravity-raises-1-mn-led-by-kettleborough-vc/,,,0,0,0,4
+grayquest,Grayquest,,Mumbai,fintech,Series B,2025-01-09,https://entrackr.com/news/grayquest-raises-93-mn-from-iifl-fintech-fund-claypond-and-pravega-8605812,,,0,0,0,4
+grey,Greylabs,,Mumbai,ai,Series A,2025-10-06,https://entrackr.com/news/greylabs-ai-raises-rs-85-cr-led-by-elevation-to-launch-voice-ai-agents-for-bfsi-10532249,,,0,0,0,4
+gyandhan,Gyandhan,,Delhi,fintech,Series A,2025-06-04,https://entrackr.com/snippets/gyandhan-raises-rs-50-cr-in-series-a-round-from-classplus-and-pravega-9333649,,,0,0,0,4
+heizen,Heizen,,Hyderabad,ai,Pre-Seed,2025-07-30,https://entrackr.com/snippets/software-delivery-startup-heizen-raises-seed-round-led-by-titan-capital-9606453,,,0,0,0,4
+highperformr,Highperformr,,Chennai,saas,Seed,2024-05-14,https://entrackr.com/2024/05/marketing-saas-platform-highperformr-ai-bags-3-5-mn-in-seed-round/,,,0,0,0,4
+hiwipay,Hiwipay,,Mumbai,fintech,Seed,2025-02-26,https://entrackr.com/snippets/hiwipay-raises-2-mn-in-seed-funding-led-by-unicorn-india-ventures-8757888,,,0,0,0,4
+hostbooks,Hostbooks,,Gurugram,saas,Series B,2024-12-16,https://inc42.com/buzz/accounting-startup-hostbooks-bags-5-mn-to-expand-its-ai-product-suite/,,,0,0,0,4
+hyperleap,Hyperleap,,Hyderabad,ai,Pre-Seed,2024-05-27,https://entrackr.com/2024/05/hyderabad-based-hyperleap-ai-launches-generative-ai-platform-post-225k-pre-seed-round/,,,0,0,0,4
+ikonz,Ikonz,,Hyderabad,ai,Pre-Series A,2025-02-17,https://entrackr.com/snippets/ikonz-studios-raises-5-mn-in-pre-series-a-round-8729618,,,0,0,0,4
+ilios72altcap,Ilios72altcap,,Gurugram,fintech,Seed,2025-05-28,https://entrackr.com/snippets/wealth-management-firm-ilios-72-alternative-capital-raises-seed-round-9314010,,,0,0,0,4
+infinityfincorp,Infinityfincorp,,Mumbai,fintech,Series A,2025-04-02,https://entrackr.com/snippets/beams-fintech-fund-participates-in-infinity-fincorps-40-mn-round-8916951,,,0,0,0,4
+intangles,Intangles,,Pune,ai,Series B,2025-10-07,https://entrackr.com/snippets/intangles-raises-30-mn-in-series-b-round-led-by-avataar-venture-10537356,,,0,0,0,4
+intellend,Intellend,,Mumbai,fintech,Seed,2026-01-20,https://entrackr.com/snippets/intellend-raises-12-mn-in-seed-round-led-by-incubate-fund-asia-11014365,,,0,0,0,4
+irame,Irame,,Gurugram,saas,Seed,2025-03-25,https://entrackr.com/snippets/irameai-bags-1-mn-in-seed-round-from-senseai-ventures-8888537,,,0,0,0,4
+irasus,Irasus,,Gurugram,saas,Seed,2024-10-09,https://entrackr.com/2024/10/energy-analytics-company-irasus-technologies-raises-seed-round/,,,0,0,0,4
+kalpi,Kalpi,,Hyderabad,fintech,Seed,2026-05-19,https://entrackr.com/snippets/fintech-startup-kalpi-raises-seed-round-from-rainmatter-capital-11850443,,,0,0,0,4
+kanlet,Kanlet,,Pune,ai,Pre-Seed,2024-02-19,https://entrackr.com/2024/02/knalet-raises-400k-in-pre-seed-round/,,,0,0,0,4
+knightfintech,Knight Fintech,,Mumbai,fintech,Series A,2026-01-02,https://entrackr.com/news/knight-fintech-raises-236-mn-led-by-accel-10965193,,,0,0,0,4
+konprozgpt,Konprozgpt,,Delhi,ai,Seed,2024-05-20,https://entrackr.com/2024/05/gen-ai-startup-konproz-raises-700k/,,,0,0,0,4
+krab,Krab,https://www.krab.in,Hyderabad,fintech|saas,,,,yc,YC Winter 2021,2,0,0,4
+lawyered,Lawyered,,Gurugram,ai,Pre-Series A,2026-04-21,https://entrackr.com/snippets/legal-tech-startup-lawyered-bags-25-mn-led-by-rainmatter-and-turbostart-11747865,,,0,0,0,4
+llumo,Llumo,,Noida,ai,Seed,2024-08-21,https://entrackr.com/2024/08/senseai-ventures-leads-1-mn-round-in-llumo-ai/,,,0,0,0,4
+logicladder,Logicladder,,Gurugram,saas,Series A,2024-06-04,https://entrackr.com/2024/06/logicladder-raises-2-5-mn-in-series-a-round/,,,0,0,0,4
+lxme,Lxme,,Mumbai,fintech,Seed,2024-06-25,https://entrackr.com/2024/06/lxme-raises-1-2-mn-in-seed-round-led-by-kalaaris-cxxo/,,,0,0,0,4
+miclient,Miclient,,Gurugram,ai|saas,Seed,2024-08-12,https://entrackr.com/2024/08/miclient-raises-seed-round-from-ian-group-others/,,,0,0,0,4
+mindcase,Mindcase,,Gurugram,saas,Pre-Seed,2026-02-03,https://entrackr.com/snippets/market-intelligence-startup-mindcase-raises-seed-funding-led-by-ajvc-11069641,,,0,0,0,4
+moneyclubber,Moneyclubber,,Noida,fintech,Series A,2024-12-05,https://entrackr.com/snippets/the-money-club-raises-25-mn-in-series-a-7776809,,,0,0,0,4
+mugafi,Mugafi,,Gurugram,ai,Seed,2025-04-28,https://inc42.com/buzz/mugafi-nets-3-mn-to-deploy-ai-to-help-filmmakers-write-scripts/,,,0,0,0,4
+mushin,Mushinlabs,,Delhi,saas,Seed,2024-11-14,https://entrackr.com/snippets/ipv-invests-saas-startup-mushin-innovative-labs-7579803,,,0,0,0,4
+navadhan,Navadhan,,Mumbai,fintech,Series A,2025-03-19,https://inc42.com/buzz/navadhan-nets-inr-111-cr-to-offer-loans-to-rural-msmes/,,,0,0,0,4
+nayan,Nayan,,Delhi,ai,Pre-Series A,2024-10-07,https://entrackr.com/2024/10/ai-startup-nayan-tech-raises-2-mn-in-pre-series-a-round/,,,0,0,0,4
+neoassetmanagement,Neoassetmanagement,,Mumbai,fintech,Series B,2024-08-03,https://entrackr.com/2024/08/exclusive-neo-kicks-off-series-b-with-26-5-mn/,,,0,0,0,4
+nitrocommerce,Nitro Commerce,,Delhi,saas,Series A,2026-01-08,https://entrackr.com/snippets/nitro-commerce-raises-5-mn-in-series-a-led-by-cornerstone-ventures-10981056,,,0,0,0,4
+omnicard,Omnicard,,Noida,fintech,Pre-Series A,2024-07-17,https://inc42.com/buzz/omnicard-nets-3-mn-to-boost-upi-enabled-corporate-card-offerings-for-enterprises/,,,0,0,0,4
+onestack,Onestack,,Mumbai,fintech,Series A,2025-03-27,https://entrackr.com/snippets/fintech-onestack-raises-2-mn-in-series-a-round-8896264,,,0,0,0,4
+opigo,Opigo,,Mumbai,fintech,Pre-Series A,2024-01-23,https://entrackr.com/2024/01/stock-trading-app-opigo-secures-pre-seed-round/,,,0,0,0,4
+otpless,Otpless,,Delhi,devtools|fintech,Pre-Series A,2024-05-16,https://entrackr.com/2024/05/bhavik-koladiya-led-otpless-raises-3-5-mn-led-by-sidbi/,,,0,0,0,4
+payphi,Payphi,,Pune,fintech,Series B,2025-07-16,https://entrackr.com/exclusive/exclusive-phi-commerce-tops-up-series-b-with-fresh-funding-9501296,,,0,0,0,4
+paytring,Paytring,,Gurugram,fintech,Pre-Seed,2024-04-09,https://entrackr.com/2024/04/fintech-startup-paytring-closes-pre-seed-round-from-unlimit/,,,0,0,0,4
+pelocal,Pelocal,,Chennai,fintech,Series A,2025-09-16,https://entrackr.com/snippets/fintech-startup-pelocal-secures-5-mn-in-series-a-funding-10469141,,,0,0,0,4
+phot,Phot,,Gurugram,ai,Seed,2025-03-06,https://entrackr.com/snippets/photai-raises-27-mn-to-automate-e-commerce-creative-design-8817121,,,0,0,0,4
+planckred,Planckred,,Delhi,devtools,Pre-Seed,2025-04-17,https://entrackr.com/snippets/deep-tech-startup-planck-bags-pre-seed-funding-ok-8971726,,,0,0,0,4
+plane,Plane,,Hyderabad,saas,Seed,2024-04-24,https://entrackr.com/2024/04/tech-startup-plane-raises-4-mn-in-seed-round/,,,0,0,0,4
+plutope,Plutope,,Gurugram,fintech,Pre-Seed,2025-06-12,https://entrackr.com/snippets/defi-startup-plutope-raises-500k-in-pre-seed-round-9357153,,,0,0,0,4
+plutos,Plutos,,Delhi,fintech,Seed,2024-08-27,https://entrackr.com/2024/08/plutos-one-raises-2-mn-in-seed-round-led-by-startupxseed/,,,0,0,0,4
+postud,Postud,,Mumbai,devtools,Pre-Seed,2025-01-21,https://entrackr.com/snippets/postudio-raises-1-mn-in-pre-seed-funding-8639868,,,0,0,0,4
+presageinsights,Presageinsights,,Delhi,ai,Seed,2025-02-05,https://entrackr.com/snippets/presage-insights-raises-seed-funding-round-8692558,,,0,0,0,4
+procmart,Procmart,,Noida,saas,Series B,2024-04-16,https://entrackr.com/2024/04/procmart-raises-30-mn-in-series-b-round-led-by-fundamentum-and-edelweiss/,,,0,0,0,4
+procureyard,Procureyard,,Gurugram,saas,Seed,2025-01-20,https://entrackr.com/snippets/procureyard-raises-172-mn-in-seed-round-8636600,,,0,0,0,4
+profintech,Profintech,,Hyderabad,fintech,Seed,2024-08-28,https://entrackr.com/2024/08/profintech-raises-1-4-mn-in-a-seed-round/,,,0,0,0,4
+prosparity,ProsParity,,Mumbai,fintech,Pre-Seed,2024-05-23,https://entrackr.com/2024/05/prosparity-raises-2-mn-pre-seed-round-from-beenext-others/,,,0,0,0,4
+protectt,Protectt,,Mumbai,devtools,Series A,2025-03-18,https://entrackr.com/snippets/protecttai-raises-rs-76-cr-in-series-a-round-led-by-bessemer-8864142,,,0,0,0,4
+prowrrap,Prowrrap,,Delhi,saas,Seed,2025-09-09,https://entrackr.com/snippets/b2b-procurement-startup-prowrrap-raises-rs-4-cr-in-seed-round-10064332,,,0,0,0,4
+pulsegen,Pulsegen,,Hyderabad,ai,Seed,2024-11-07,https://inc42.com/buzz/saas-focused-ai-startup-pulse-bags-funding-from-endiya-partners/,,,0,0,0,4
+raptorx,Raptorx,,Hyderabad,fintech,Pre-Seed,2024-12-02,https://entrackr.com/snippets/fraud-prevention-software-platform-raptorx-raises-pre-seed-round-7664465,,,0,0,0,4
+rocketlane,Rocketlane,,Chennai,saas,Series C,2026-03-25,https://entrackr.com/news/rocketlane-raises-60-mn-in-series-c-led-by-insight-partners-11263378,,,0,0,0,4
+rupyz,Rupyz,,Gurugram,saas,Seed,2024-02-05,https://entrackr.com/2024/02/merak-ventures-leads-1-2-mn-round-in-saas-platform-rupyz/,,,0,0,0,4
+saara,Saara,https://saara.io,Bengaluru,ai,,,,techstars,Eastern Pacific Accelerator Powered by Techstars,0,0,0,4
+salaryse,Salaryse,,Delhi,fintech,Series A,2025-10-30,https://inc42.com/buzz/salaryse-nets-11-3-mn-to-scale-its-salary-linked-credit-platform/,,,0,0,0,4
+saswatfinance,Saswatfinance,,Mumbai,fintech,Pre-Series A,2025-06-17,https://entrackr.com/snippets/saswat-finance-raises-26-mn-led-by-ankur-capital-9369946,,,0,0,0,4
+savesage,Savesage,,Gurugram,fintech,Pre-Seed,2025-10-29,https://entrackr.com/snippets/savesage-raises-1-mn-in-pre-seed-round-10604410,,,0,0,0,4
+sbcllp,SBC LLP,,Hyderabad,saas,Pre-Series A,2026-01-28,https://entrackr.com/snippets/sbc-llp-raises-pre-series-a-funding-at-rs-100-cr-valuation-11037278,,,0,0,0,4
+scandalousfoods,Scandalousfoods,,Mumbai,saas,Seed,2025-04-29,https://entrackr.com/snippets/scandalous-foods-raises-funds-in-ongoing-seed-round-led-by-new-age-india-fund-9014552,,,0,0,0,4
+scikiq,SCIKIQ,,Gurugram,ai,Pre-Series A,2026-05-12,https://entrackr.com/snippets/enterprise-intelligence-startup-scikiq-secures-15-mn-in-pre-series-a-11826466,,,0,0,0,4
+sculpt,Sculpt,,Pune,ai|saas,,,,yc,YC Summer 2022,1,1,0,4
+seedsfincap,Seedsfincap,,Gurugram,fintech,Series A,2024-07-17,https://entrackr.com/2024/07/seeds-fincap-raises-8-5-mn-led-by-lok-capital-and-z47/,,,0,0,0,4
+seven,Seven,,Mumbai,fintech,Pre-Series A,2025-06-18,https://entrackr.com/snippets/venture-catalysts-leads-pre-series-a-round-in-payment-ring-startup-seven-9374111,,,0,0,0,4
+skyserve,SkySERVE,https://skyserve.ai,Bengaluru,ai,,,,techstars,Techstars Space Accelerator,0,0,0,4
+spyne,Spyne,,Gurugram,ai,Series A,2025-02-18,https://entrackr.com/news/spyne-raises-16-mn-in-series-a-round-led-by-vertex-ventures-8731156,,,0,0,0,4
+stride,Stride,https://stride.ai,Bengaluru,ai,,,,techstars,"Sprint Accelerator, powered by Techstars",0,0,0,4
+stridegreen,Stridegreen,,Gurugram,fintech,Seed,2025-06-05,https://entrackr.com/snippets/stride-green-raises-35-mn-in-seed-round-9336653,,,0,0,0,4
+stupaanalytics,Stupaanalytics,,Delhi,saas,Pre-Series A,2024-05-15,https://entrackr.com/2024/05/stupa-sports-analytics-raises-rs-2-8-cr-in-pre-series-a-round/,,,0,0,0,4
+supermoney,Supermoney,,Mumbai,fintech,Series A,2024-06-19,https://entrackr.com/2024/06/supermoney-raises-3-4-mn-in-series-a-round/,,,0,0,0,4
+superpay,SuperPay,https://superpay.money,Bengaluru,fintech,,,,techstars,Techstars Bangalore Accelerator,0,0,0,4
+swarafincare,Swarafincare,,Gurugram,fintech,Series A,2024-10-09,https://entrackr.com/2024/10/swara-fincare-raises-rs-19-4-cr-in-series-a-funding/,,,0,0,0,4
+threewheelsunited,Three Wheels United,https://threewheelsunited.com,Bengaluru,fintech,,,,techstars,Techstars Dubai Accelerator in Partnership with GINCO,0,0,0,4
+trackk,Trackk,,Mumbai,fintech,Seed,2026-05-18,https://entrackr.com/news/trading-app-trackk-raises-fresh-funds-from-lightspeed-and-info-edge-ventures-11846086,,,0,0,0,4
+transbnk,Transbnk,,Mumbai,devtools|fintech,Series B,2025-08-28,https://entrackr.com/news/transbnk-raises-25-mn-in-series-b-led-by-bessemer-9761128,,,0,0,0,4
+uknowva,Uknowva,,Mumbai,saas,Pre-Series A,2025-09-16,https://entrackr.com/snippets/uknowva-raises-05-mn-in-pre-series-a-round-10469229,,,0,0,0,4
+unifize,Unifize,https://unifize.com,Bengaluru,saas,,,,techstars,Techstars Bangalore Accelerator,0,0,0,4
+univest,Univest,,Gurugram,fintech,Series A,2024-12-23,https://entrackr.com/snippets/retail-advisory-platform-univest-raises-10-mn-in-series-a-8550272,,,0,0,0,4
+vibrium,Vibrium,,Gurugram,ai,Seed,2026-02-04,https://entrackr.com/snippets/agentic-ai-platform-vibrium-raises-1-mn-in-seed-round-11075601,,,0,0,0,4
+vivifin,Vivifin,,Hyderabad,fintech,Series B,2024-01-24,https://entrackr.com/2024/01/fintech-nbfc-vivifi-raises-75-mn-in-series-b-round/,,,0,0,0,4
+xook,Xook,https://xook.io,Bengaluru,ai,,,,techstars,Techstars Bangalore Accelerator,0,0,0,4
+zealthix,Zealthix,,Gurugram,saas,Seed,2025-09-23,https://entrackr.com/snippets/zealthix-raises-11-mn-in-seed-round-led-by-unicorn-india-ventures-10492908,,,0,0,0,4
+zynk,Zynk,,Hyderabad,fintech,Seed,2025-11-06,https://inc42.com/buzz/fintech-startup-zynk-bags-5-mn-to-scale-cross-border-payments/,,,0,0,0,4
+zyod,Zyod,,Gurugram,saas,Series A,2024-06-25,https://entrackr.com/2024/06/b2b-fashion-startup-zyod-raises-18-mn-led-by-rtp-global/,,,0,0,0,4
+1buyai,1Buy.AI,,,ai|saas,Seed,2026-01-29,https://entrackr.com/snippets/1buyai-raises-rs-325-cr-in-seed-round-led-by-100unicorns-11039023,,,0,0,0,3
+aftershoot,AfterShoot,https://aftershoot.co,Delhi,ai|saas,,,,techstars,Techstars Bangalore Accelerator,0,0,0,3
+aggra,Aggra,https://moneytor.in,,ai|devtools|fintech,,,,500,500 Global,3,0,0,3
+agnostai,Agnost AI,,Bengaluru,ai|devtools,,,,ef,Entrepreneur First,2,0,0,3
+ailibrary,AI Library,,,ai,Pre-Seed,2026-05-06,https://entrackr.com/snippets/ai-library-raises-pre-seed-funding-round-11805670,,,0,0,0,3
+aivar,Aivar,,,ai,Seed,2026-01-08,https://entrackr.com/snippets/ai-services-startup-aivar-raises-46-mn-from-sorin-investments-and-bessemer-10980240,,,0,0,0,3
+angoorai,Angoor AI,,,ai,Pre-Seed,2026-04-08,https://entrackr.com/snippets/customer-interaction-platform-angoor-ai-raises-pre-seed-round-led-by-venturizer-11700670,,,0,0,0,3
+atlas,Atlas,,,ai,Seed,2026-04-08,https://entrackr.com/snippets/atlas-raises-6-mn-in-seed-round-co-led-by-accel-and-stellaris-11700765,,,0,0,0,3
+atlys,Atlys,,,saas,Series C,2026-03-16,https://entrackr.com/news/visa-processing-startup-atlys-raises-36-mn-in-series-c-funding-11218314,,,0,0,0,3
+aus,AUS,https://aus.co.in,,devtools|saas,,,,500,500 Global,2,0,0,3
+autoset,Autoset,,Bengaluru,ai,,,,ef,Entrepreneur First,3,0,0,3
+axio,Axio,,Bengaluru,fintech,Not Disclosed,2024-08-23,https://entrackr.com/2024/08/amazon-backed-axio-raises-20-mn-via-right-issue/,,,0,0,0,3
+bachatt,Bachatt,,,fintech,Series A,2026-03-31,https://entrackr.com/news/wealthtech-startup-bachatt-raises-12-mn-in-series-a-led-by-accel-11438527,,,0,0,0,3
+beatovenai,Beatoven.ai,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+bicycleai,Bicycle AI,,Bengaluru,ai,,,,yc,YC Winter 2017,1,0,0,3
+bloq,Bloq,,,ai,Pre-Seed,2024-08-01,https://entrackr.com/2024/08/ipv-leads-pre-seed-round-in-bloq-quantum/,,,0,0,0,3
+blunav,Blunav,,,saas,Seed,2026-05-07,https://entrackr.com/snippets/piper-serica-leads-1-mn-seed-round-in-airport-operations-tech-company-blunav-11808501,,,0,0,0,3
+bolna,Bolna,,,ai,Seed,2026-01-21,https://entrackr.com/snippets/voice-ai-startup-bolna-raises-63-mn-in-seed-round-led-by-general-catalyst-11017620,,,0,0,0,3
+brainsightai,BrainSightAI,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+capillarytech,Capillarytech,,Bengaluru,saas,Series D,2024-02-27,https://www.moneycontrol.com/news/technology/capillary-technologies-raises-95-million-in-extended-series-d-round-12364941.html,,,0,0,0,3
+capitall,Capitall,,Bengaluru,fintech,,,,ef,Entrepreneur First,2,0,0,3
+cars24,Cars24,https://www.cars24.com,,ai,,,,500,500 Global,3,0,0,3
+cautio,Cautio,,Bengaluru,ai,Not Disclosed,2025-08-06,https://entrackr.com/snippets/cautio-raises-3-mn-in-seed-round-led-by-amal-parikh-9631046,,,0,0,0,3
+cheerioai,Cheerio AI,,,ai,Seed,2026-03-05,https://entrackr.com/snippets/cheerio-ai-raises-rs-8-cr-in-seed-round-led-by-artha-venture-fund-11177469,,,0,0,0,3
+cheq,Cheq,,Bengaluru,fintech,Extended Seed,2024-06-24,https://entrackr.com/2024/06/exclusive-fintech-startup-cheq-closes-new-round-at-6-7-mn/,,,0,0,0,3
+clearquote,ClearQuote,,Bengaluru,ai,,,,alchemist,Alchemist Class 25,2,0,0,3
+clinikk,Clinikk,https://www.clinikk.com,,devtools,,,,500,500 Global,3,0,0,3
+codeantai,CodeAnt AI,,Bengaluru,ai|saas,,,,ef,Entrepreneur First,2,0,0,3
+cognitensor,Cognitensor,https://cognitensor.com,Delhi,ai|devtools|saas,,,,techstars,Techstars Alabama EnergyTech Accelerator,0,0,0,3
+companion,Companion Labs,,,ai,Seed,2026-02-26,https://entrackr.com/snippets/peak-xv-leads-25-mn-round-in-companion-labs-11157241,,,0,0,0,3
+constemsaisystems,Constems AI Systems,,,ai,Pre-Series A,2026-03-11,https://entrackr.com/snippets/constems-ai-systems-raises-2-mn-led-by-finvolve-and-india-accelerator-11203937,,,0,0,0,3
+contineu,Contineu,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+controlone,Controlone,,Bengaluru,ai,Not Disclosed,2024-04-25,https://entrackr.com/2024/04/ai-startup-control-one-raises-350k-in-pre-seed-round/,,,0,0,0,3
+coreworksai,Coreworks.AI,,,ai|fintech,Seed,2026-03-10,https://entrackr.com/snippets/together-fund-leads-5-mn-seed-round-in-coreworksai-11191967,,,0,0,0,3
+coupl,Coupl,,Bengaluru,fintech,,,,ef,Entrepreneur First,2,0,0,3
+coutloot,Coutloot,http://coutloot.com,,ai,,,,sosv,Orbit Startups - MOX 06,3,0,0,3
+craon,Craon,https://craon.ai,,ai,,,,500,500 Global,1,0,0,3
+cred,Cred,,Bengaluru,fintech,Not Disclosed,2025-06-09,https://entrackr.com/news/cred-raises-72-mn-from-lathe-kunal-shahs-qed-and-others-9349417,,,0,0,0,3
+credilio,Credilio,,,fintech,Series A,2026-03-18,https://entrackr.com/exclusive/exclusive-credilio-kicks-off-series-a-valuation-jumps-27x-11224086,,,0,0,0,3
+cronsystems,Cron Systems,https://cronsystems.com,Delhi,ai|devtools,,,,techstars,Techstars Adelaide,0,0,0,3
+culture,Culture,,,ai,Seed,2026-01-19,https://entrackr.com/snippets/social-networking-platform-culture-raises-seed-round-led-by-acuvest-infra-11012225,,,0,0,0,3
+curefoods,Curefoods,,Bengaluru,devtools,Not Disclosed,2025-09-26,https://entrackr.com/news/curefoods-raises-rs-160-cr-in-pre-ipo-placement-from-binny-bansals-3state-ventures-10503307,,,0,0,0,3
+dnome,D-Nome,,Bengaluru,devtools,,,,ef,Entrepreneur First,2,0,0,3
+decawork,Decawork,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+deccanai,Deccan AI,,,ai,Series A,2026-03-26,https://entrackr.com/snippets/deccan-ai-raises-25-mn-from-a91-partners-prosus-and-sig-11264952,,,0,0,0,3
+digitory,Digitory,,,saas,Pre-Series A,2026-02-12,https://entrackr.com/snippets/restaurant-tech-startup-digitory-raises-pre-series-a-funding-from-tejas-paresh-lodaya-11099615,,,0,0,0,3
+docsumo,Docsumo,https://docsumo.com,Mumbai,ai|fintech,,,,techstars,"London Barclays Accelerator, powered by Techstars",0,0,0,3
+dpdzero,Dpdzero,,Bengaluru,fintech,Not Disclosed,2025-08-06,https://entrackr.com/snippets/dpdzero-raises-7-mn-led-by-gmo-venture-partners-9631116,,,0,0,0,3
+earthsync,EarthSync,,,ai,Pre-Seed,2026-01-29,https://entrackr.com/snippets/earthsync-raises-1-mn-in-pre-seed-round-led-by-theia-ventures-11038751,,,0,0,0,3
+easyplan,Easyplan,https://easyplan.in/,,ai|fintech,,,,yc,YC Winter 2020,2,0,0,3
+ecofyfinance,Ecofy Finance,,,fintech,Series B,2026-03-09,https://entrackr.com/exclusive/exclusive-ecofy-set-to-raise-rs-380-cr-led-by-british-international-investment-11188904,,,0,0,0,3
+edufund,Edufund,,,fintech,Series A,2025-07-21,https://entrackr.com/snippets/edufund-raises-6-mn-series-a-round-led-by-cercano-management-9518911,,,0,0,0,3
+emergent,Emergent,,,ai,Series B,2026-01-20,https://entrackr.com/news/vibe-coding-startup-emergent-raises-70-mn-led-by-khosla-ventures-and-softbank-11015908,,,0,0,0,3
+enginuity,Enginuity Labs,,Bengaluru,ai,,,,ef,Entrepreneur First,3,0,0,3
+esportsxo,Esports XO,http://esportsxo.gg,,saas,,,,sosv,Orbit Startups - Chinaccelerator 21,3,0,0,3
+expertiaai,Expertia AI,,Bengaluru,ai|saas,,,,ef,Entrepreneur First,2,0,0,3
+fabriclore,Fabriclore,,,saas,Seed,2024-07-02,https://entrackr.com/2024/07/fabric-supply-chain-startup-fabriclore-raises-1-6-mn/,,,0,0,0,3
+fantail,Fantail,,,saas,Seed,2025-06-24,https://entrackr.com/snippets/b2b-textile-manufacturing-startup-fantail-raises-rs-1375-cr-in-seed-round-9396255,,,0,0,0,3
+farmart,FarMart,https://www.farmart.co,,devtools,,,,500,500 Global,2,0,0,3
+fibrai,Fibr AI,,,ai|saas,Seed,2026-02-05,https://entrackr.com/snippets/martech-startup-fibr-ai-raises-57-mn-in-seed-funding-led-by-accel-11077213,,,0,0,0,3
+finanjo,Finanjo,,,fintech,Pre-Seed,2026-02-25,https://entrackr.com/snippets/personal-finance-startup-finanjo-raises-rs-15-cr-pre-seed-funding-led-by-ajvc-11152846,,,0,0,0,3
+finfinity,Finfinity,,,fintech,Seed,2026-03-23,https://entrackr.com/snippets/digital-lending-marketplace-finfinity-raises-24-mn-in-seed-round-11254722,,,0,0,0,3
+finkraft,FinKraft,https://finkraft.ai,Mumbai,fintech,,,,techstars,Techstars Bangalore Accelerator,0,0,0,3
+finnable,Finnable,,Bengaluru,fintech,Not Disclosed,2025-11-11,https://entrackr.com/news/finnable-raises-rs-250-cr-led-by-z47-and-tvs-capital-10646294,,,0,0,0,3
+finodayacapital,Finodayacapital,,,fintech,Seed,2025-04-21,https://entrackr.com/snippets/finodaya-capital-raises-25-mn-in-seed-round-8984043,,,0,0,0,3
+finsall,Finsall,,Bengaluru,fintech,Bridge,2024-06-12,https://entrackr.com/2024/06/finsall-raises-rs-15-cr-led-by-unicorn-india-ventures-and-seafund/,,,0,0,0,3
+finstack,FinStack,,Bengaluru,fintech,,,,ef,Entrepreneur First,1,0,0,3
+fireai,FireAI,,,ai,Seed,2026-01-20,https://entrackr.com/snippets/fireai-raises-early-stage-funding-from-ipv-vcats-and-sucseed-indovation-11015328,,,0,0,0,3
+flashaideasyaspataal,FlashAid (Easy Aspataal),https://flashaid.in/,,fintech,,,,sosv,Orbit Startups 2022,2,0,0,3
+flickstree,Flickstree,https://www.flickstree.com,,ai,,,,sosv,Orbit Startups - MOX 06,3,0,0,3
+floworks,Floworks,,Bengaluru,saas,,,,ef,Entrepreneur First,2,0,0,3
+ftcash,FT Cash,https://www.ftcash.com,,devtools|fintech,,,,500,500 Global,3,0,0,3
+getsatark,Getsatark,,,devtools,Pre-Seed,2025-10-28,https://entrackr.com/snippets/cyber-security-startup-satark-ai-raises-pre-seed-round-10600228,,,0,0,0,3
+gimbooks,GimBooks,https://gimbooks.com/,,fintech|saas,,,,yc,YC Winter 2021,1,0,0,3
+gobblecube,GobbleCube,,,ai,Series A,2026-04-15,https://entrackr.com/news/gobblecube-raises-15-mn-in-series-a-round-led-by-susquehanna-11727235,,,0,0,0,3
+gullak,Gullak,,Bengaluru,fintech,Not Disclosed,2025-09-24,https://entrackr.com/news/gold-savings-app-gullak-raises-75-mn-led-by-chiratae-10495967,,,0,0,0,3
+gushwork,Gushwork,,Bengaluru,ai,Not Disclosed,2026-02-26,https://entrackr.com/snippets/gushwork-secures-9-mn-led-by-susquehanna-asia-vc-11157636,,,0,0,0,3
+hackerearth,Hacker Earth,https://www.hackerearth.com,,ai|devtools|saas,,,,500,500 Global,2,0,0,3
+handypanda,HandyPanda,,,saas,Pre-Seed,2026-01-14,https://entrackr.com/snippets/construction-tech-startup-handypanda-raises-rs-2-cr-led-by-ajvc-10996918,,,0,0,0,3
+headout,HeadOut,https://www.headout.com,,devtools,,,,500,500 Global,3,0,0,3
+healiumintelliscancorporation,Healium Intelliscan Corporation,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+hug,hug,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+humanbit,HumanBit,,Bengaluru,saas,,,,ef,Entrepreneur First,1,0,0,3
+hushl,Hushl,,Bengaluru,ai|saas,,,,ef,Entrepreneur First,2,0,0,3
+hyphenbox,Hyphenbox,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+ignosis,Ignosis,,,fintech,Pre-Series A,2025-09-30,https://entrackr.com/snippets/ignosis-raises-4-mn-in-pre-series-a-led-by-peak-xvs-surge-10515879,,,0,0,0,3
+imagoai,Imago AI,https://imagoai.com,Gurugram,ai,,,,techstars,Techstars Future of Food Powered by Ecolab,0,0,0,3
+immunitoai,immunitoAI,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+incruiter,Incruiter,,Bengaluru,saas,Debt,2024-01-08,https://entrackr.com/2024/01/getvantage-invests-in-hrtech-platform-incruiter/,,,0,0,0,3
+infinyte,Infinyte,,Bengaluru,fintech,Not Disclosed,2024-08-12,https://entrackr.com/2024/08/wealthtech-startup-infinyte-club-raises-3-6-mn-led-by-elevation/,,,0,0,0,3
+infurnia,Infurnia,,Bengaluru,saas,Angel,2024-05-15,https://entrackr.com/2024/05/saas-startup-infurnia-raises-1-2-mn-in-angel-round/,,,0,0,0,3
+innoviti,Innoviti,,Bengaluru,fintech,Series E,2024-04-01,https://entrackr.com/2024/04/innoviti-kicks-off-series-e-round-with-rs-40-cr-led-by-bessemer/,,,0,0,0,3
+instoried,Instoried,http://instoried.com,,ai,,,,sosv,Orbit Startups - Chinaccelerator 17,2,0,0,3
+intellithink,Intellithink,,,ai,Seed,2026-04-16,https://entrackr.com/snippets/pentathlon-ventures-leads-rs-17-cr-seed-round-in-industrial-ai-startup-intellithink-11730716,,,0,0,0,3
+invariantai,Invariant AI,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+iterateai,Iterate AI,,Bengaluru,saas,,,,ef,Entrepreneur First,2,0,0,3
+jiraaf,Jiraaf,,,fintech,Series B,2026-03-19,https://entrackr.com/exclusive/exclusive-wealthtech-startup-jiraaf-to-raise-fresh-money-from-accel-and-others-11227232,,,0,0,0,3
+jobsupi,JobsUPI,,,ai,Pre-Seed,2026-05-06,https://entrackr.com/snippets/jobsupi-raises-pre-seed-round-from-iima-ventures-and-others-11806024,,,0,0,0,3
+jumbotail,Jumbotail,,Bengaluru,saas,Series D,2025-06-30,https://entrackr.com/news/jumbotail-turns-unicorn-after-120-mn-series-d-round-9449623,,,0,0,0,3
+jurisphere,Jurisphere,,,ai,Seed,2026-05-05,https://entrackr.com/snippets/jurisphere-raises-22-mn-led-by-infoedge-ventures-11801587,,,0,0,0,3
+juspay,Juspay,,Bengaluru,fintech,Series D,2026-01-23,https://entrackr.com/news/juspay-raises-50-mn-from-westbridge-capital-at-12-bn-valuation-11023645,,,0,0,0,3
+kaartech,KaarTech,,,saas,Series B,2026-03-03,https://entrackr.com/exclusive/exclusive-kaartech-raises-rs-100-cr-from-playbook-partners-11173037,,,0,0,0,3
+kalagato,KalaGato,http://kalagato.co,,saas,,,,sosv,Orbit Startups - Chinaccelerator 17,2,0,0,3
+kinexcs,Kinexcs,,Bengaluru,ai,,,,ef,Entrepreneur First,1,0,0,3
+kovon,Kovon,,,saas,Pre-Seed,2026-04-28,https://entrackr.com/snippets/workforce-mobility-platform-kovon-raises-pre-seed-led-by-tdv-partners-11771315,,,0,0,0,3
+kriswork,Kris@Work,,,saas,Seed,2026-02-24,https://entrackr.com/snippets/kriswork-raises-3-mn-in-seed-round-led-by-infoedge-ventures-11150272,,,0,0,0,3
+lavenderhealth,Lavender Health,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+lawnguru,LawnGuru,https://lawnguru.co,,ai,,,,500,GA 15,3,0,0,3
+leapfinance,Leapfinance,,Bengaluru,fintech,Debt,2025-03-05,https://entrackr.com/news/leap-finance-raises-100-mn-debt-from-hsbc-8796378,,,0,0,0,3
+leapscholar,Leapscholar,,Bengaluru,fintech,Not Disclosed,2025-01-29,https://entrackr.com/news/edtech-company-leap-raises-65-mn-led-by-apis-partners-8663858,,,0,0,0,3
+localhost,LocalHost,,Bengaluru,saas,Angel,2026-02-16,https://entrackr.com/snippets/localhost-raises-25-mn-from-invideo-redbull-india-and-others-11110610,,,0,0,0,3
+m,M,,,ai,Seed,2026-04-22,https://entrackr.com/exclusive/exclusive-kabeer-biswass-new-startup-raising-rs-102-cr-from-peak-xv-blume-and-cred-11753427,,,0,0,0,3
+medmitraai,Medmitra-ai,,,ai,Pre-Seed,2025-01-28,https://economictimes.indiatimes.com/tech/funding/medmitra-ai-raises-rs-3-crore-led-by-all-in-capital-weh-ventures/articleshow/117626643.cms,,,0,0,0,3
+medpay,MedPay,,Bengaluru,saas,,,,ef,Entrepreneur First,2,0,0,3
+meltplan,MeltPlan,,,ai,Seed,2026-02-26,https://entrackr.com/news/meltplan-raises-10-mn-in-seed-round-led-by-bessemer-11156849,,,0,0,0,3
+memechat,MemeChat,https://memechat.app,,devtools,,,,500,GA 27,3,0,0,3
+mikelegal,MikeLegal,http://mikelegal.com,,ai,,,,sosv,Orbit Startups - Chinaccelerator 18,2,0,0,3
+mochatrade,MochaTrade,,,fintech,Pre-Seed,2026-05-06,https://entrackr.com/snippets/mochatrade-raises-pre-seed-funding-from-y-combinator-pioneer-fund-11804894,,,0,0,0,3
+mojro,Mojro Technologies,,,saas,Series A,2026-04-28,https://entrackr.com/snippets/mojro-technologies-raises-55-mn-led-by-dallas-venture-capital-11774441,,,0,0,0,3
+moneyview,Moneyview,,Bengaluru,fintech,Not Disclosed,2024-09-12,https://entrackr.com/2024/09/exclusive-moneyview-becomes-unicorn-with-new-funding/,,,0,0,0,3
+mozark,Mozark,,,saas,Series B,2026-03-10,https://entrackr.com/news/mozark-raises-40-mn-in-series-b-round-led-by-ifc-and-rmb-capitalworks-11191307,,,0,0,0,3
+multibaggai,Multibagg AI,,,ai|fintech,Pre-Seed,2026-01-08,https://entrackr.com/snippets/equity-research-startup-multibagg-ai-raises-rs-15-cr-in-pre-seed-round-led-by-ajvc-10980823,,,0,0,0,3
+myelinfoundry,Myelinfoundry,,Bengaluru,ai,Not Disclosed,2024-05-08,https://entrackr.com/2024/05/myelin-foundry-raises-4-mn-led-by-sidbi-venture-capital/,,,0,0,0,3
+navi,Navi,,Bengaluru,fintech,Debt,2025-07-28,https://entrackr.com/exclusive/exclusive-sachin-bansals-navi-raises-20-mn-debt-9585170,,,0,0,0,3
+neuraldefend,Neural Defend,https://neuraldefend.com,Delhi,devtools,,,,techstars,Techstars San Francisco,0,0,0,3
+neuropixelai,NeuroPixel.AI,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+niramai,Niramai,https://www.niramai.com,,ai|devtools,,,,500,500 Global,2,0,0,3
+nometria,Nometria,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+novio,Novio,,,fintech,Series A,2026-04-28,https://entrackr.com/snippets/fintech-startup-novio-raises-rs-100-cr-in-series-a-led-by-cornerstone-ventures-11775916,,,0,0,0,3
+nudgebee,NudgeBee,,,ai,Seed,2026-04-21,https://entrackr.com/snippets/nudgebee-raises-3-mn-in-seed-round-led-by-kalaari-capital-11748153,,,0,0,0,3
+nurix,Nurix,,Bengaluru,ai,Seed + Series A,2024-09-24,https://entrackr.com/2024/09/mukesh-bansals-nurix-ai-bags-27-5-mn-from-accel-general-catalyst-meraki-labs/,,,0,0,0,3
+olyv,Olyv,,,fintech,Series C,2026-02-09,https://entrackr.com/exclusive/exclusive-nandan-nilekanis-fundamentum-leads-olyvs-23-mn-series-c-round-11090810,,,0,0,0,3
+optipro,optipro,,Bengaluru,saas,Unknown,2025-07-29,https://entrackr.com/snippets/saas-startup-optipro-ai-raises-fresh-funding-9601217,,,0,0,0,3
+orbi,Orbi,,Bengaluru,ai,,,,ef,Entrepreneur First,3,0,0,3
+ottomoney,Otto Money,,,fintech,Pre-Seed,2026-02-16,https://entrackr.com/snippets/wealthtech-startup-otto-money-raises-13-mn-led-by-pravega-ventures-11110193,,,0,0,0,3
+pandorum,Pandorum Technologies,https://pandorum.com,,devtools,,,,500,500 Global,3,0,0,3
+pencil,Pencil,https://thepencilapp.com/,,saas,,,,sosv,Orbit Startups - MOX 08,1,0,0,3
+pensionbox,PensionBox,,Bengaluru,fintech,Not Disclosed,2026-02-11,https://entrackr.com/news/zerodha-backed-rainmatter-acquires-majority-stake-in-pensionbox-11097118,,,0,0,0,3
+perfios,Perfios,,Bengaluru,fintech|saas,Not Disclosed,2024-03-13,https://entrackr.com/2024/03/perfios-turns-unicorn-with-80-mn-funding-from-teachers-venture/,,,0,0,0,3
+petpooja,Petpooja,,,saas,Series C,2025-09-29,https://entrackr.com/news/petpooja-raises-155-mn-series-c-at-over-3x-valuation-premium-10512396,,,0,0,0,3
+pickmywork,PickMyWork,https://www.pickmywork.com/,,saas,,,,sosv,Orbit Startups - MOX 11,3,0,0,3
+pluminsurance,Plum Insurance,,,fintech,Series B,2026-03-26,https://entrackr.com/news/plum-insurance-raises-205-mn-in-series-b-round-led-by-peak-xv-11264489,,,0,0,0,3
+portkey,Portkey,,,ai,Series A,2026-02-19,https://entrackr.com/news/ai-apps-building-platform-portkey-raises-15-mn-in-series-a-led-by-elevation-11134623,,,0,0,0,3
+powerup,Powerup,,Bengaluru,fintech,Not Disclosed,2025-06-11,https://entrackr.com/snippets/powerup-money-raises-71-mn-from-accel-blume-and-others-9353039,,,0,0,0,3
+prayaancapital,Prayaan Capital,,,fintech,Series A,2026-02-26,https://entrackr.com/snippets/prayaan-capital-raises-rs-110-cr-in-series-a-round-led-by-peak-xv-11157849,,,0,0,0,3
+propelld,Propelld,,Bengaluru,fintech,Debt,2024-05-17,https://entrackr.com/2024/05/propelld-raises-25-mn-debt-for-nbfc-arm-edgro/,,,0,0,0,3
+qusoai,quso.ai,,Bengaluru,ai,,,,ef,Entrepreneur First,2,0,0,3
+reflo,Reflolabs,,Bengaluru,ai|saas,,,,ef,Entrepreneur First,2,0,0,3
+refyne,Refyne,,Bengaluru,fintech,Debt,2025-06-11,https://inc42.com/buzz/exclusive-on-demand-salary-startup-refyne-bags-inr-35-cr-debt/,,,0,0,0,3
+repairmax,RepairMax,,Bengaluru,saas,,,,ef,Entrepreneur First,1,0,0,3
+repelloai,Repello AI,,Bengaluru,ai|devtools,,,,ef,Entrepreneur First,2,0,0,3
+resslai,Ressl AI,,Bengaluru,ai|saas,,,,ef,Entrepreneur First,2,0,0,3
+resulticks,Resulticks,https://interakt.co,,saas,,,,500,500 Global,3,0,0,3
+retailpulse,Retail Pulse,,Bengaluru,saas,,,,ef,Entrepreneur First,2,0,0,3
+ripplehire,RippleHire,https://www.ripplehire.com,,devtools|saas,,,,500,500 Global,1,0,0,3
+rocket,Rocket,,,ai,Seed,2025-09-23,https://entrackr.com/snippets/rocket-raises-15-mn-in-seed-round-led-by-salesforce-ventures-10492642,,,0,0,0,3
+roopya,Roopya,,,fintech,Seed,2026-02-20,https://entrackr.com/snippets/lending-infra-startup-roopya-raises-seed-round-led-by-ipv-11138087,,,0,0,0,3
+rupeek,Rupeek,,Bengaluru,fintech,Not Disclosed,2024-06-26,https://entrackr.com/2024/06/rupeek-raises-15-mn-from-elevation-readies-for-secondary/,,,0,0,0,3
+saral,Saral,https://mysaralapp.com,Mumbai,saas,,,,techstars,Techstars Detroit powered by J.P. Morgan,0,0,0,3
+satarkai,Satark AI,,,ai|devtools,Pre-Seed,2026-04-06,https://entrackr.com/snippets/satark-ai-raises-pre-seed-round-at-4-mn-valuation-11457711,,,0,0,0,3
+saturn,Saturn Labs,,Bengaluru,saas,,,,ef,Entrepreneur First,2,0,0,3
+scoutflo,Scoutflo,,,devtools,Pre-Seed,2025-04-08,https://entrackr.com/snippets/scoutflo-raises-rs-14-cr-in-pre-seed-round-8937512,,,0,0,0,3
+sedna,Sedna,,Bengaluru,saas,Not Disclosed,2025-05-02,https://entrackr.com/snippets/sedna-horeca-raises-rs-50-cr-led-by-anicut-capital-9025275,,,0,0,0,3
+shatterdomeenergy,Shatterdome Energy,,Bengaluru,devtools,,,,ef,Entrepreneur First,1,0,0,3
+sheroes,Sheroes,https://sheroes.com,,devtools,,,,500,500 Global,1,0,0,3
+showroomb2b,Showroom B2B,,,saas,Series A,2026-02-11,https://entrackr.com/news/showroom-b2b-raises-rs-150-cr-in-series-a-round-led-by-cactus-partners-11095517,,,0,0,0,3
+sidecar,Sidecar,,Bengaluru,ai|saas,,,,ef,Entrepreneur First,2,0,0,3
+silveredge,Silveredge,https://www.silverpush.co,,ai,,,,500,GA 7,3,0,0,3
+skillsvest,Skillsvest,,,fintech,Pre-Seed,2026-03-30,https://entrackr.com/snippets/skillsvest-raises-rs-55-cr-pre-seed-round-led-by-plug-and-play-ventures-11436120,,,0,0,0,3
+sliceit,Sliceit,,Bengaluru,fintech,Not Disclosed,2024-10-17,https://entrackr.com/2024/10/exclusive-slice-raises-8-6-mn-from-ceo-rajan-bajaj/,,,0,0,0,3
+specter,Specter,,Bengaluru,ai|devtools,,,,ef,Entrepreneur First,2,0,0,3
+spectorai,Spector.ai,,Bengaluru,ai,Not Disclosed,2026-01-08,https://entrackr.com/snippets/industrial-ai-startup-spectorai-raises-rs-58-cr-led-by-ivycap-ventures-10981113,,,0,0,0,3
+spenny,Spenny,https://spenny.com,,devtools,,,,500,500 Global,1,0,0,3
+spintly,Spintly,,,saas,Series A,2026-02-27,https://entrackr.com/snippets/spintly-raises-8-mn-from-accel-enrission-india-and-others-11160379,,,0,0,0,3
+stablemoney,Stable Money,,Bengaluru,fintech,Pre-Series C,2026-03-17,https://entrackr.com/decoding/stable-money-founders-stake-falls-to-30-after-pre-series-c-round-11219612,,,0,0,0,3
+stackfinance,Stack Finance,http://stackfinance.co,,fintech,,,,sosv,Orbit Startups - MOX 10,2,0,0,3
+stch,STCH,,,ai,Pre-Series A,2026-04-23,https://entrackr.com/snippets/former-zetwerk-executives-startup-stch-raises-7-mn-led-by-omnivore-11756516,,,0,0,0,3
+stellapps,Stellapps,https://www.stellapps.com,,ai|saas,,,,500,500 Global,5,0,0,3
+stockgro,Stockgro,,Bengaluru,fintech,Debt,2024-01-17,https://entrackr.com/2024/01/exclusive-stockgro-raises-rs-205-cr-debt-from-trifecta-and-hindustan-media/,,,0,0,0,3
+subconsciouscompute,Subconscious Compute,,Bengaluru,ai|devtools|saas,,,,ef,Entrepreneur First,2,0,0,3
+suitable,Suitable,https://suitable.ai,,saas,,,,500,500 Global,2,0,0,3
+taketwo,TakeTwo,,,ai,Pre-Seed,2026-01-28,https://entrackr.com/snippets/ai-film-studio-taketwo-secures-funding-at-rs-100-cr-valuation-in-pre-seed-round-11037420,,,0,0,0,3
+tartanhq,TartanHQ,https://www.tartanhq.com,,devtools|fintech,,,,500,GA 29,2,0,0,3
+tattvamai,Tattvam AI,,,ai,Pre-Seed,2026-02-25,https://entrackr.com/snippets/tattvam-ai-secures-17-mn-in-pre-seed-round-led-by-seedcamp-11154738,,,0,0,0,3
+techfino,Techfino,,Bengaluru,fintech,Not Disclosed,2025-06-18,https://entrackr.com/snippets/techfino-raises-rs-65-cr-from-stellaris-saison-capital-9373005,,,0,0,0,3
+terafac,Terafac,,,ai,Pre-Seed,2025-08-05,https://entrackr.com/snippets/terafac-raises-rs-65-cr-in-pre-seed-round-led-by-inuka-capital-9628896,,,0,0,0,3
+testsigma,Testsigma,,Bengaluru,ai,Not Disclosed,2024-06-05,https://entrackr.com/2024/06/testsigma-raises-8-2-mn-led-by-massmutual-ventures/,,,0,0,0,3
+themoneyclub,The Money Club,http://themoneyclub.in,,fintech,,,,sosv,Orbit Startups - MOX 13,2,0,0,3
+tieout,Tieout,,Bengaluru,ai,,,,ef,Entrepreneur First,3,0,0,3
+traqcheck,TraqCheck,,,ai,Series A,2026-04-14,https://entrackr.com/snippets/traqcheck-raises-8-mn-series-a-led-by-ivycap-ventures-11723958,,,0,0,0,3
+treacletech,Treacletech,,,devtools,Pre-Seed,2024-05-09,https://entrackr.com/2024/05/cybersecurity-startup-treacle-raises-pre-seed-round-led-by-ipv/,,,0,0,0,3
+udaan,Udaan,,Bengaluru,saas,Series G,2025-06-02,https://entrackr.com/news/udaan-closes-series-g-round-at-114-mn-9327813,,,0,0,0,3
+uncia,Uncia,,,fintech,Seed,2026-03-27,https://entrackr.com/snippets/pavestone-leads-3-mn-seed-round-in-lending-solutions-platform-uncia-11364581,,,0,0,0,3
+unscriptai,unScript AI,,Bengaluru,ai|saas,,,,ef,Entrepreneur First,2,0,0,3
+unsiloedai,Unsiloed AI,,Bengaluru,ai|saas,,,,ef,Entrepreneur First,2,0,0,3
+vani,Vani,https://www.vaniassistant.com/,,ai,,,,sosv,Orbit Startups - MOX 09,2,0,0,3
+varthana,Varthana,,Bengaluru,fintech,Debt,2025-07-09,https://entrackr.com/snippets/nbfc-varthana-secures-rs-159-cr-in-debt-funding-9477464,,,0,0,0,3
+verbaflo,VerbaFlo,,,ai,Seed,2026-03-18,https://entrackr.com/snippets/conversational-ai-platform-verbaflo-raises-7-mn-in-seed-round-led-by-pi-labs-11224140,,,0,0,0,3
+verismart,Verismart,http://verismart.ai,,fintech|saas,,,,sosv,Orbit Startups - MOX 08,1,0,0,3
+videoverse,Videoverse,https://vverse.ai/#,,ai,,,,sosv,Orbit Startups - Chinaccelerator 18,3,0,0,3
+vijyafintech,Vijyafintech,,,fintech,Seed,2024-03-05,https://entrackr.com/2024/03/vijya-fintech-raise-rs-7-cr-in-an-angel-round/,,,0,0,0,3
+wijungle,WiJungle,http://wijungle.com,,devtools|saas,,,,sosv,Orbit Startups - MOX 12,2,0,0,3
+wintwealth,Wint Wealth,,,fintech,Series B,2026-01-14,https://entrackr.com/news/wint-wealth-raises-rs-250-cr-in-series-b-round-10996768,,,0,0,0,3
+xeno,Xeno,https://myxeno.com,Delhi,ai,,,,techstars,METRO Retail Accelerator powered by Techstars,0,0,0,3
+zanskartechnology,Zanskar Technology,,Bengaluru,fintech,Not Disclosed,2026-04-06,https://entrackr.com/snippets/zanskar-tech-secures-rs-25-cr-from-blacksoil-capital-11458964,,,0,0,0,3
+zetwerk,Zetwerk,,Bengaluru,saas,Not Disclosed,2025-03-05,https://inc42.com/buzz/exclusive-zetwerk-raises-inr-43-cr-ahead-of-ipo/,,,0,0,0,3
+zolnoi,Zolnoi,,Bengaluru,ai,,,,ef,Entrepreneur First,1,0,0,3
+adaptive,Adaptive,https://adaptive.live/,,ai|devtools|saas,,,,antler,Antler,0,0,0,2
+aignosis,Aignosis,https://aignosis.in/,,ai,,,,antler,Antler,0,0,0,2
+altumcredo,Altumcredo,,Pune,fintech,Not Disclosed,2025-08-25,https://entrackr.com/news/altum-credo-raises-over-19-mn-from-british-international-investment-9730805,,,0,0,0,2
+ambak,Ambak,,Gurugram,fintech,Seed + Pre-Series A,2025-01-28,https://entrackr.com/snippets/home-loan-startup-ambak-raises-7-mn-led-by-peak-xv-8661535,,,0,0,0,2
+asanify,Asanify,https://asanify.com,,fintech,,,,techstars,Techstars Bangalore Accelerator,0,0,0,2
+assetplus,AssetPlus,,Chennai,fintech,Not Disclosed,2026-01-19,https://entrackr.com/news/wealth-tech-startup-assetplus-raises-rs-175-cr-led-by-nexus-venture-partners-11011224,,,0,0,0,2
+asvintech,Asvin Tech,https://dentratech.com,,ai,,,,techstars,Techstars Bangalore Accelerator,0,0,0,2
+autodraft,Autodraft,https://autodraft.in/,,ai,,,,antler,Antler,0,0,0,2
+auxilo,Auxilo,,Mumbai,fintech,Debt,2025-11-27,https://entrackr.com/exclusive/exclusive-edu-fintech-company-auxilo-raises-rs-225-cr-debt-10816685,,,0,0,0,2
+avanse,Avanse,,Mumbai,fintech,Not Disclosed,2024-03-26,https://economictimes.indiatimes.com/industry/services/education/avanse-financial-services-secures-rs-1000-crore-investment-from-mubadala-and-avendus-pe/articleshow/108783536.cms?from=mdr,,,0,0,0,2
+aviom,Aviom,,Delhi,fintech,Debt,2024-06-19,https://inc42.com/buzz/aviom-housing-finance-raises-5-mn-debt-from-insuresilience-investment-fund/,,,0,0,0,2
+ayefin,Ayefin,,Gurugram,fintech,Series G,2024-09-20,https://entrackr.com/2024/09/aye-finance-raises-30-mn-in-series-g-round/,,,0,0,0,2
+bankbazaar,Bankbazaar,,Chennai,fintech,Not Disclosed,2025-04-23,https://entrackr.com/snippets/bankbazaar-raises-rs-55-cr-partners-with-muthoot-fincorp-to-enter-gold-loan-segment-8991858,,,0,0,0,2
+bharatpe,Bharatpe,,Gurugram,fintech,Debt,2025-05-06,https://inc42.com/buzz/exclusive-bharatpe-raises-inr-125-cr-debt-from-neo-group-trifecta/,,,0,0,0,2
+bharatsure,Bharatsure,,Mumbai,fintech,Not Disclosed,2025-07-24,https://entrackr.com/snippets/insurtech-startup-bharatsure-raises-rs-6-cr-led-by-ipv-9530132,,,0,0,0,2
+bimapay,Bimapay,,Delhi,fintech,Not Disclosed,2024-05-14,https://inc42.com/buzz/bimapay-nets-2-mn-to-offer-tech-based-insurance-solutions/,,,0,0,0,2
+biryanibykilo,Biryanibykilo,,Gurugram,devtools,Not Disclosed,2024-11-18,https://inc42.com/buzz/biryani-by-kilo-raises-2-mn-from-pulsar-capital/,,,0,0,0,2
+blackopalgroup,Blackopalgroup,,Noida,fintech,Not Disclosed,2024-01-30,https://entrackr.com/2024/01/black-opal-group-raises-3-mn-from-sbi-and-hdfc/,,,0,0,0,2
+blacksoil,Blacksoil,,Mumbai,fintech,Debt,2024-07-19,https://entrackr.com/2024/07/blacksoil-nbfc-raises-over-rs-200-cr-debt/,,,0,0,0,2
+blinkmoney,Blink Money,https://blinkmoney.in/,,fintech,,,,antler,Antler,0,0,0,2
+blueconomyai,Blueconomy AI,https://theblueconomy.ai,,ai|saas,,,,techstars,Techstars Tokyo Accelerator,0,0,0,2
+bridgedai,BridgedAI,,Bengaluru,ai|devtools,,,,techstars,Techstars & Western Union Accelerator,0,0,0,2
+buildoor,Buildoor Labs,https://buildoor.xyz,,devtools,,,,techstars,Techstars London Powered by Polygon,0,0,0,2
+centriti,Centriti,,Delhi,saas,Not Disclosed,2024-07-09,https://entrackr.com/2024/07/centriti-raises-rs-6-cr-led-by-emergent-india-ventures/,,,0,0,0,2
+chainrisk,Chainrisk,https://www.chainrisk.io/,,fintech|saas,,,,antler,Antler,0,0,0,2
+codedamn,codedamn,https://codedamn.com/,,ai,,,,antler,Antler,0,0,0,2
+coindcx,coindcx,,Mumbai,fintech,Unknown,2025-10-15,https://entrackr.com/news/coinbase-backs-coindcx-at-245-bn-valuation-10563224,,,0,0,0,2
+collecto,Collecto,http://collecto.co.in/,,fintech|saas,,,,antler,Antler,0,0,0,2
+covrzy,Covrzy,https://www.covrzy.com/,,fintech,,,,antler,Antler,0,0,0,2
+cravv,Cravv,https://www.cravv.in/,,ai,,,,antler,Antler,0,0,0,2
+credable,Credable,,Mumbai,fintech,Debt,2024-06-12,https://entrackr.com/2024/06/credable-raises-rs-30-cr-from-sidbi/,,,0,0,0,2
+creditfair,Creditfair,,Mumbai,fintech,Debt,2025-02-19,https://inc42.com/buzz/credit-fair-raises-5-mn-in-debt-from-symbiotics-investments/,,,0,0,0,2
+cruisestackai,cruisestack.ai,https://cruisestack.ai,,ai|saas,,,,techstars,Techstars Toronto Accelerator,0,0,0,2
+darwinbox,Darwinbox,,Hyderabad,saas,Not Disclosed,2025-08-14,https://entrackr.com/news/darwinbox-raises-40-mn-funding-from-canadas-otpp-9661041,,,0,0,0,2
+dcoder,Dcoder,https://dcoder.tech,,devtools,,,,techstars,Techstars Bangalore Accelerator,0,0,0,2
+dhan,Dhan,,Mumbai,fintech,Not Disclosed,2025-10-06,https://entrackr.com/news/dhan-turns-unicorn-after-120-mn-fundraise-led-by-hornbill-capital-10532947,,,0,0,0,2
+dimension,Dimension,https://dimension.dev/,,devtools|saas,,,,antler,Antler,0,0,0,2
+dispatch,Dispatch,https://www.dispatchnetwork.co/,,devtools,,,,antler,Antler,0,0,0,2
+dodgeai,Dodge AI,https://www.getdodge.ai/,,ai|saas,,,,antler,Antler,0,0,0,2
+drasice,drasice,,Delhi,devtools,Unknown,2025-01-28,https://economictimes.indiatimes.com/tech/funding/curefoods-makes-strategic-investment-in-dras-ice/articleshow/117624539.cms,,,0,0,0,2
+dvarakgfs,Dvarakgfs,,Chennai,fintech,Debt,2024-05-24,https://entrackr.com/2024/05/dvara-kgfs-bags-10-mn-in-debt-round/,,,0,0,0,2
+easebuzz,Easebuzz,,Pune,fintech,Not Disclosed,2025-04-07,https://entrackr.com/news/easebuzz-raises-30-mn-plans-ipo-in-2-3-years-8933729,,,0,0,0,2
+ecofy,Ecofy,,Mumbai,fintech,Debt,2026-05-06,https://entrackr.com/snippets/ecofy-secures-15-mn-debt-from-mirova-11806321,,,0,0,0,2
+eduvanz,Eduvanz,,Mumbai,fintech,Bridge,2025-02-08,https://entrackr.com/exclusive/exclusive-eduvanz-secures-bridge-round-at-35-lower-valuation-8702252,,,0,0,0,2
+enegma,Enegma,https://enegma.in/,,ai|saas,,,,antler,Antler,0,0,0,2
+fibe,Fibe,,Pune,fintech,Debt,2025-08-05,https://entrackr.com/news/fibes-lending-arm-raises-rs-225-cr-in-debt-9627953,,,0,0,0,2
+figr,Figr,https://figr.design/,,ai|saas,,,,antler,Antler,0,0,0,2
+fincfriends,Fincfriends,,Gurugram,fintech,Debt,2025-07-01,https://entrackr.com/snippets/fincfriends-closes-115-mn-debt-funding-round-9452878,,,0,0,0,2
+finqy,Finqy,,Mumbai,fintech,Not Disclosed,2024-08-07,https://entrackr.com/2024/08/finqy-raises-2-mn-in-fresh-round/,,,0,0,0,2
+finreach,Finreach,,Mumbai,fintech,Not Disclosed,2025-11-24,https://entrackr.com/snippets/finreach-raises-rs-219-cr-led-by-colossa-ventures-10806403,,,0,0,0,2
+freightify,Freightify,,Mumbai,saas,,,,alchemist,Alchemist Class 28,1,0,0,2
+gainhub,Gainhub,,Delhi,saas,Not Disclosed,2025-03-06,https://entrackr.com/snippets/gainhubai-bags-100k-in-pre-series-bridge-round-8827135,,,0,0,0,2
+getastra,Getastra,,Delhi,devtools,Not Disclosed,2025-02-05,https://inc42.com/buzz/astra-security-bags-2-7-mn-to-offer-cybersecurity-solutions-to-enterprises/,,,0,0,0,2
+getonecard,Getonecard,,Pune,fintech,Not Disclosed,2024-11-25,https://entrackr.com/exclusive/exclusive-onecard-to-secure-285-mn-in-new-funding-round-7606257,,,0,0,0,2
+getzype,Getzype,,Mumbai,fintech,Not Disclosed,2025-08-06,https://entrackr.com/snippets/digital-lending-startup-zype-raises-rs-90-cr-led-by-unleash-capital-9631063,,,0,0,0,2
+goyubi,Go-yubi,,Chennai,fintech,Debt + Equity,2025-11-18,https://entrackr.com/news/yubi-group-raises-rs-411-cr-in-new-round-10784431,,,0,0,0,2
+growxcd,Growxcd,,Chennai,fintech,Not Disclosed,2025-10-01,https://economictimes.indiatimes.com/tech/funding/blue-earth-leads-rs-200-crore-investment-in-growxcd/articleshow/124248298.cms,,,0,0,0,2
+heltar,Heltar,https://www.heltar.com/,,ai|saas,,,,antler,Antler,0,0,0,2
+hexo,Hexo,https://hexolabs.com/,,ai|saas,,,,antler,Antler,0,0,0,2
+incredmoney,Incredmoney,,Mumbai,fintech,Not Disclosed,2025-09-16,https://inc42.com/buzz/incred-money-raises-inr-250-cr-at-inr-1650-cr-valuation/,,,0,0,0,2
+indiabonds,Indiabonds,,Mumbai,fintech,Not Disclosed,2025-06-25,https://entrackr.com/snippets/bond-investment-platform-indiabonds-raises-rs-325-cr-in-maiden-funding-9404893,,,0,0,0,2
+indiap2p,IndiaP2P,https://www.indiap2p.com/,,fintech,,,,antler,Antler,0,0,0,2
+inferso,Infer.so,https://www.infer.so/,,ai|fintech,,,,antler,Antler,0,0,0,2
+inkainsurance,Inka Insurance,https://www.inkasure.com/,,fintech,,,,antler,Antler,0,0,0,2
+inspecity,Inspecity,https://www.inspecity.com/,,devtools,,,,antler,Antler,0,0,0,2
+introbot,Introbot,https://www.introbot.co/,,ai,,,,antler,Antler,0,0,0,2
+jaikisan,Jai-kisan,,Mumbai,fintech,Extended Series B,2025-04-04,https://www.jai-kisan.com/,,,0,0,0,2
+jivi,jivi,,Gurugram,ai,Unknown,2024-10-08,https://entrackr.com/2024/10/andrew-ngs-ai-fund-enters-india-with-investment-in-jivi/,,,0,0,0,2
+jupiter,Jupiter,,Mumbai,fintech,Not Disclosed,2025-10-30,https://economictimes.indiatimes.com/tech/funding/jupiter-secures-15-million-from-existing-investors-valuation-remains-flat-at-600-million/articleshow/124908900.cms,,,0,0,0,2
+kaleidofin,Kaleidofin,,Chennai,fintech,Not Disclosed,2025-05-02,https://entrackr.com/snippets/neobanking-platform-kaleidofin-raises-53-mn-led-by-idh-farmfit-fund-9025505,,,0,0,0,2
+keeper,Keeper,https://www.keeper.co.in/,,fintech,,,,antler,Antler,0,0,0,2
+kenko,Kenko,https://www.gokenko.com/,,ai|saas,,,,antler,Antler,0,0,0,2
+kred,Kred,https://kred.in,,fintech,,,,techstars,"Barclays Accelerator, Powered by Techstars - Tel Aviv",0,0,0,2
+kubocare,Kubo Care,https://www.kubocare.com/,,ai,,,,antler,Antler,0,0,0,2
+kusho,Kusho,https://kusho.ai/,,ai|devtools|saas,,,,antler,Antler,0,0,0,2
+lancify,Lancify,,Bengaluru,saas,,,,techstars,Techstars Bangalore Accelerator,0,0,0,2
+leucine,Leucine,https://leucinetech.com,,ai,,,,techstars,Techstars Bangalore Accelerator,0,0,0,2
+loantap,Loantap,,Pune,fintech,Not Disclosed,2025-06-05,https://entrackr.com/snippets/loantap-raises-62-mn-led-by-july-ventures-9336604,,,0,0,0,2
+logx,LogX,https://www.logx.network/,,fintech,,,,antler,Antler,0,0,0,2
+m1xchange,M1xchange,,Gurugram,fintech,Not Disclosed,2025-05-12,https://entrackr.com/news/amazon-backed-m1xchange-raises-10-mn-from-filter-capital-9060318,,,0,0,0,2
+m2pfintech,M2pfintech,,Chennai,devtools,Series D,2024-09-24,https://entrackr.com/2024/09/m2p-fintech-raises-over-100-mn-in-primary-and-secondary-funding/,,,0,0,0,2
+mbgcard,Mbgcard,,Pune,saas,Not Disclosed,2024-12-19,https://entrackr.com/snippets/saas-startup-mbg-card-raises-rs-272-cr-led-by-ipv-8496935,,,0,0,0,2
+metalbook,Metalbook,,Gurugram,saas,Debt,2024-04-03,https://entrackr.com/2024/04/metalbook-raises-rs-25-cr-debt-from-northern-arc/,,,0,0,0,2
+mintoak,Mintoak,,Mumbai,fintech,Secondary,2025-01-09,https://entrackr.com/news/paypal-ventures-backed-mintoak-secures-rs-71-cr-in-secondary-funding-8603722,,,0,0,0,2
+mobikwik,Mobikwik,,Gurugram,fintech,Debt,2024-03-28,https://entrackr.com/2024/03/exclusive-ahead-of-ipo-mobikwik-raises-debt-from-blacksoil-capital-2/,,,0,0,0,2
+mswipe,Mswipe,,Mumbai,fintech,Not Disclosed,2024-02-27,https://economictimes.indiatimes.com/tech/funding/mswipe-raises-20-million-in-ongoing-funding-round-led-by-alpha-wave/articleshow/108047508.cms,,,0,0,0,2
+mufingreenfinance,Mufingreenfinance,,Delhi,fintech,Debt,2024-03-08,https://entrackr.com/2024/03/electric-vehicle-financing-firm-mufin-green-raises-5-mn/,,,0,0,0,2
+mylapay,Mylapay,,Chennai,fintech,Not Disclosed,2026-01-05,https://entrackr.com/snippets/payment-infra-startup-mylapay-raises-1-mn-10972179,,,0,0,0,2
+mywonder,MyWonder,https://mywonder.in/,,ai,,,,antler,Antler,0,0,0,2
+navanaai,Navana.ai,https://navana.ai/,,ai|saas,,,,antler,Antler,0,0,0,2
+navatascs,Navatascs,,Hyderabad,saas,Not Disclosed,2025-10-06,https://entrackr.com/snippets/navata-supply-chain-solutions-raises-rs-135-cr-led-by-abyro-capital-10533000,,,0,0,0,2
+navoformerlybizup,Navo (formerly Bizup),https://bizup.app/,,saas,,,,antler,Antler,0,0,0,2
+neogroup,Neo-group,,Mumbai,fintech,Not Disclosed,2025-11-25,https://entrackr.com/exclusive/exclusive-neo-raises-25-mn-led-by-crystal-investment-10811424,,,0,0,0,2
+neogrowth,Neogrowth,,Mumbai,fintech,Debt,2024-11-26,https://entrackr.com/exclusive/exclusive-neogrowth-raises-debt-from-uti-international-7610573,,,0,0,0,2
+neurofin,Neurofin,https://neurofin.ai/,,ai|fintech,,,,antler,Antler,0,0,0,2
+neysa,Neysa,,Mumbai,ai,Not Disclosed,2026-02-16,https://entrackr.com/news/gen-ai-startup-neysa-turns-unicorn-after-blackstone-led-12-bn-funding-11109995,,,0,0,0,2
+northernarc,Northernarc,,Chennai,fintech,Debt,2024-06-25,https://inc42.com/buzz/ipo-bound-northern-arc-bags-75-mn-debt-from-dutch-fmo/,,,0,0,0,2
+nudge,Nudge,https://www.nudgenow.com/,,ai|saas,,,,antler,Antler,0,0,0,2
+nugenintelligence,Nugen Intelligence,https://nugen.in/,,ai|devtools|saas,,,,antler,Antler,0,0,0,2
+october,October,http://www.october.dev/,,ai|saas,,,,antler,Antler,0,0,0,2
+ofbusiness,Ofbusiness,,Gurugram,saas,Not Disclosed,2025-04-16,https://inc42.com/buzz/ipo-bound-ofbusiness-snags-inr-100-cr-from-cornerstone/,,,0,0,0,2
+officebanao,OfficeBanao,,Gurugram,saas,Not Disclosed,2026-03-16,https://entrackr.com/snippets/officebanao-raises-4-mn-led-by-lightspeed-11216087,,,0,0,0,2
+onarrival,OnArrival,https://onarrival.travel/,,ai,,,,antler,Antler,0,0,0,2
+onecap,OneCap,https://onecap.in/,,ai|devtools|saas,,,,antler,Antler,0,0,0,2
+oxyzo,Oxyzo,,Gurugram,fintech,Debt,2025-05-19,https://inc42.com/buzz/exclusive-oxyzo-raises-inr-533-cr-debt-from-neo-group-others/,,,0,0,0,2
+pascal,Pascal,https://www.pascalailabs.com/,,ai|fintech,,,,antler,Antler,0,0,0,2
+paywithring,Paywithring,,Mumbai,fintech,Debt,2024-04-17,https://entrackr.com/2024/04/consumer-lending-app-ring-raises-rs-100-cr-debt-from-trifecta-capital/,,,0,0,0,2
+plotchai,Plotch.ai,https://plotch.ai/,,ai|saas,,,,antler,Antler,0,0,0,2
+produx,Produx,https://produx.ai,,ai|saas,,,,techstars,Techstars Seattle Accelerator,0,0,0,2
+projectmirage,Project Mirage,http://aina.co/,,ai|saas,,,,antler,Antler,0,0,0,2
+proofofskill,Proof Of Skill,https://proofofskill.org/,,saas,,,,antler,Antler,0,0,0,2
+pyor,PYOR,https://www.pyor.xyz/,,fintech,,,,antler,Antler,0,0,0,2
+qpiai,Qpiai,https://qpiai.tech,,ai,,,,plugandplay,Plug and Play,0,0,0,2
+recotap,Recotap,,Bengaluru,ai,,,,techstars,"SAP.iO Foundry, Powered by Techstars Accelerator",0,0,0,2
+recurclub,Recurclub,,Delhi,fintech,Equity + Debt,2025-09-29,https://inc42.com/buzz/recur-club-raises-50-mn-to-expand-its-debt-marketplace/,,,0,0,0,2
+redfortcapital,Redfortcapital,,Mumbai,fintech,Debt,2024-10-16,https://entrackr.com/2024/10/red-fort-capital-bags-rs-22-6-cr-in-debt-from-major-psu-banks/,,,0,0,0,2
+resollect,Resollect,https://www.resollect.com/,,ai|fintech,,,,antler,Antler,0,0,0,2
+riskcovry,Riskcovry,,Mumbai,saas,Series A bridge,2024-01-08,https://inc42.com/buzz/riskcovry-nets-4-5-mn-funding-from-morphosis-venture-capital-iifl/,,,0,0,0,2
+saarathifinance,Saarathi Finance,,Mumbai,fintech,Not Disclosed,2025-05-28,https://entrackr.com/snippets/saarathi-finance-secures-rs-475-cr-equity-capital-9313667,,,0,0,0,2
+saladdays,Saladdays,,Gurugram,devtools,Not Disclosed,2025-01-30,https://economictimes.indiatimes.com/tech/funding/salad-days-raises-rs-30-crore-in-round-led-by-v3-ventures-caaf/articleshow/117697394.cms,,,0,0,0,2
+samunnati,Samunnati,,Chennai,fintech,Series E,2025-05-27,https://entrackr.com/snippets/samunnati--series-pre-e-at-rs-381-cr-9311435,,,0,0,0,2
+sarasformerlyfinosauras,Saras (formerly Finosauras),https://www.finosauras.com/,,fintech,,,,antler,Antler,0,0,0,2
+sarvagram,Sarvagram,,Pune,fintech,Series D,2024-11-14,https://yourstory.com/2024/11/rural-lending-startup-sarvagram-rs-565-crore-series-d-funding-peak-xv,,,0,0,0,2
+shivalikbank,Shivalikbank,,Delhi,fintech,Not Disclosed,2025-08-14,https://entrackr.com/snippets/shivalik-small-finance-bank-raises-rs-100-cr-from-smbc-accel-lightspeed-others-9658708,,,0,0,0,2
+sign3,Sign3,,Gurugram,fintech,Not Disclosed,2026-03-30,https://entrackr.com/snippets/cedar-hill-capital-leads-15-mn-round-in-fraud-intelligence-startup-sign3-11434197,,,0,0,0,2
+signalshq,SignalsHQ,https://signalshq.io/,,ai|saas,,,,antler,Antler,0,0,0,2
+sindhujamicrocredit,Sindhuja Microcredit,,Noida,fintech,Pre-Series D,2026-05-11,https://entrackr.com/snippets/sindhuja-microcredit-raises-5-mn-in-pre-series-d-round-11822503,,,0,0,0,2
+singleinterface,Singleinterface,,Gurugram,saas,Not Disclosed,2024-04-04,https://entrackr.com/2024/04/marketing-saas-startup-singleinterface-raises-30-mn-led-by-asia-partners/,,,0,0,0,2
+snapmint,Snapmint,,Mumbai,fintech,Debt + Equity,2024-12-12,https://www.moneycontrol.com/news/business/snapmint-secures-18-mn-in-a-mix-of-debt-and-equity-to-expand-its-no-cost-emi-platform-12888089.html,,,0,0,0,2
+sonar,Sonar Labs,https://www.sonarlabs.ai/,,saas,,,,antler,Antler,0,0,0,2
+sportsseam,SportsSeam,http://www.sportsseam.com,,ai,,,,plugandplay,Plug and Play,0,0,0,2
+stampmyvisa,Stampmyvisa,,Mumbai,saas,Not Disclosed,2025-10-29,https://entrackr.com/snippets/stampmyvisa-raises-rs-4-cr-in-bridge-round-led-by-unicorn-india-ventures-10602971,,,0,0,0,2
+stashfin,Stashfin,,Gurugram,fintech,Debt,2025-05-13,https://inc42.com/buzz/exclusive-stashfin-raises-inr-79-cr-debt-from-northern-arc-others/,,,0,0,0,2
+storefoxai,Storefox.ai,https://www.storefox.ai/,,ai|devtools,,,,antler,Antler,0,0,0,2
+sufinn,Sufinn,,Delhi,fintech,Not Disclosed,2024-03-20,https://economictimes.indiatimes.com/tech/funding/non-bank-lender-sugmya-finance-raises-3-million-from-existing-investors/articleshow/108649894.cms,,,0,0,0,2
+toolsvilla,Toolsvilla,https://toolsvilla.com,,devtools,,,,techstars,Techstars Future of Food Powered by Ecolab,0,0,0,2
+tradecredit,TradeCredit,https://tradecredit.in/,,fintech,,,,antler,Antler,0,0,0,2
+tradeface,Tradeface,https://tradeface.in/,,saas,,,,antler,Antler,0,0,0,2
+tradomate,Tradomate,https://tradomate.one/,,fintech,,,,antler,Antler,0,0,0,2
+trinzz,Trinzz,https://trinzz.com,,ai,,,,techstars,Techstars San Francisco,0,0,0,2
+truboardpartners,Truboard Partners,,Mumbai,saas,Not Disclosed,2026-02-18,https://entrackr.com/snippets/truboard-partners-raises-rs-20-cr-led-by-earth-fund-11125735,,,0,0,0,2
+tyreplex,Tyreplex,,Delhi,saas,Not Disclosed,2025-01-15,https://inc42.com/buzz/tyreplex-pockets-inr-20-cr-to-digitise-indias-tyre-space/,,,0,0,0,2
+ummeedhfc,Ummeedhfc,,Gurugram,fintech,Series F,2024-06-19,https://economictimes.indiatimes.com/markets/stocks/news/ummeed-housing-finance-raises-rs-630-cr-equity/articleshow/111099046.cms,,,0,0,0,2
+vayana,Vayana,,Pune,fintech,Series D,2024-07-29,https://entrackr.com/2024/07/payu-backed-vayana-network-raises-20-mn-in-series-d/,,,0,0,0,2
+vegapay,Vegapay,,Gurugram,fintech,Not Disclosed,2024-05-30,https://economictimes.indiatimes.com/tech/startups/b2b-fintech-startup-vegapay-raises-5-5-million-from-elevation-capital/articleshow/110541182.cms,,,0,0,0,2
+vehant,Vehant,,Noida,devtools,Debt,2025-01-08,https://entrackr.com/snippets/vehant-technologies-raises-9-mn-from-true-north-8601401,,,0,0,0,2
+vivritiamc,Vivritiamc,,Chennai,fintech,Not Disclosed,2025-05-19,https://entrackr.com/snippets/vivriti-asset-management-raises-20-mn-from-development-bank-of-austria-9083487,,,0,0,0,2
+waterfieldadvisors,Waterfieldadvisors,,Mumbai,fintech,Not Disclosed,2025-02-19,https://entrackr.com/exclusive/exclusive-waterfield-advisors-raises-rs-123-cr-at-rs-723-cr-valuation-8735322,,,0,0,0,2
+wavelength,Wavelength,https://www.heywavelength.com/,,ai,,,,antler,Antler,0,0,0,2
+zopper,Zopper,,Noida,fintech,Series D,2024-11-21,https://entrackr.com/news/insurtech-firm-zopper-raises-25-mn-led-by-elevation-dharana-and-blume-7597743,,,0,0,0,2
+zvolv,Zvolv,,Pune,saas,Not Disclosed,2024-02-28,https://economictimes.indiatimes.com/tech/funding/hyperautomation-platform-zvolv-secures-2-million-from-silverneedle-jsw-ventures/articleshow/108064259.cms,,,0,0,0,2
+altdrx,Alt DRX,,,fintech,Not Disclosed,2026-02-04,https://entrackr.com/snippets/nila-spaces-acquires-minority-stake-in-fintech-startup-alt-drx-11074996,,,0,0,0,1
+assessli,Assessli,,,ai,Not Disclosed,2025-09-30,https://inc42.com/buzz/ai-startup-assessli-nets-inr-44-cr-to-build-large-behavioural-models/,,,0,0,0,1
+bamboobox,BambooBox,,,saas,Not Disclosed,2026-03-17,https://entrackr.com/snippets/peak-xv-leads-66-mn-funding-round-in-bamboobox-11219662,,,0,0,0,1
+bewelldigital,BeWell Digital,,,saas,,,,yc,YC Winter 2021,2,0,0,1
+blacksoilcapital,BlackSoil Capital,,,fintech,Debt,2026-03-18,https://entrackr.com/snippets/blacksoil-capital-raises-rs-200-cr-from-impact-fund-denmark-11224120,,,0,0,0,1
+botgaugeai,BotGauge AI,,,ai|saas,Not Disclosed,2026-02-10,https://entrackr.com/snippets/ai-software-testing-startup-botgauge-ai-raises-2-mn-led-by-surface-ventures-11092144,,,0,0,0,1
+cometchat,CometChat,,,saas,Not Disclosed,2026-03-18,https://entrackr.com/snippets/cometchat-raises-65-mn-from-run-ventures-11223504,,,0,0,0,1
+eunimart,Eunimart,,Hyderabad,ai,,,,techstars,Techstars Space Accelerator,0,0,0,1
+finova,Finova,,,fintech,Series E,2024-10-29,https://inc42.com/buzz/nbfc-finova-capital-nets-135-mn-to-expand-loan-book/,,,0,0,0,1
+freed,FREED,,,fintech,Not Disclosed,2026-02-26,https://entrackr.com/snippets/aavishkaar-capital-leads-rs-60-cr-round-in-debt-relief-platform-freed-11158185,,,0,0,0,1
+grapevine,Grapevine,,,ai,Not Disclosed,2026-03-17,https://entrackr.com/snippets/grapevine-raises-41-mn-from-kae-capital-peak-xv-others-11219589,,,0,0,0,1
+growthpal,GrowthPal,,,saas,Not Disclosed,2026-01-15,https://entrackr.com/snippets/growthpal-raises-26-mn-led-by-ideaspring-capital-11000928,,,0,0,0,1
+heymojo,HeyMojo,,Gurugram,ai|saas,,,,techstars,METRO Accelerator for Hospitality powered by Techstars,0,0,0,1
+idfy,IDfy,,,saas,Series F,2026-02-13,https://entrackr.com/news/idfy-raises-53-mn-led-by-neo-secondaries-fund-11102270,,,0,0,0,1
+infra,Infra,,,saas,Debt,2025-06-30,https://entrackr.com/news/inframarket-secures-150-mn-from-mars-growth-capital-9449081,,,0,0,0,1
+kreditbee,KreditBee,,,fintech,Series E,2026-04-08,https://entrackr.com/news/kreditbee-enters-unicorn-club-with-280-mn-series-e-round-11700184,,,0,0,0,1
+lendingkart,Lendingkart,,,fintech,Debt + Equity,2024-06-03,https://entrackr.com/2024/06/exclusive-lendingkart-raises-rs-100-cr-debt-from-stride-ventures/,,,0,0,0,1
+metafin,Metafin,,,fintech,Debt,2026-03-24,https://entrackr.com/snippets/solar-financing-platform-metafin-secures-10-mn-debt-from-lendable-11257776,,,0,0,0,1
+metisintel,Metisintel,,,ai,Not Disclosed,2024-06-20,https://entrackr.com/2024/06/metis-raises-rs-1-3-cr-led-by-inflection-point-ventures/,,,0,0,0,1
+mpokket,Mpokket,,,fintech,Debt,2024-03-05,https://entrackr.com/2024/03/lending-company-mpokket-raises-60-mn-debt-from-bpea-credit/,,,0,0,0,1
+namdevfinvest,Namdev Finvest,,,fintech,Debt,2026-01-19,https://entrackr.com/news/nbfc-namdev-finvest-raises-37-mn-from-fmo-iix-others-11011476,,,0,0,0,1
+namfin,Namfin,,,fintech,Debt,2025-01-22,https://inc42.com/buzz/namdev-finvest-bags-38-mn-debt-funding-to-diversify-operations/,,,0,0,0,1
+nava,Nava,,,ai,Not Disclosed,2026-04-09,https://entrackr.com/news/enterprise-ai-startup-nava-raises-22-mn-led-by-greenoaks-capital-11703910,,,0,0,0,1
+navikenz,Navikenz,,,ai,Not Disclosed,2026-02-17,https://entrackr.com/snippets/ai-consulting-startup-navikenz-raises-75-mn-in-seed-round-led-by-sekar-prc-and-sudip-nandy-11121504,,,0,0,0,1
+nimbleboxai,NimbleBox.ai,,Chennai,ai,,,,techstars,Techstars Montréal AI Accelerator,0,0,0,1
+nxtqube,nxtqube,,,devtools,Unknown,2024-08-21,https://yourstory.com/2024/08/startup-news-update-daily-roundup-august-21-2024,,,0,0,0,1
+opencfo,OpenCFO,,,fintech,Not Disclosed,2026-03-11,https://entrackr.com/snippets/opencfo-raises-2-mn-in-round-led-by-endiya-partners-11193954,,,0,0,0,1
+openfx,OpenFX,,,fintech,Not Disclosed,2026-03-31,https://entrackr.com/news/cross-border-payments-infra-startup-openfx-raises-94-mn-from-accel-lightspeed-others-11439901,,,0,0,0,1
+optimocapital,Optimo Capital,,,fintech,Debt,2026-03-18,https://entrackr.com/snippets/prashant-pittis-optimo-capital-raises-rs-100-cr-from-pnb-11224352,,,0,0,0,1
+origa,Origa,,,ai,Not Disclosed,2026-02-27,https://entrackr.com/snippets/voice-ai-startup-origa-raises-450k-led-by-antler-singapore-11160381,,,0,0,0,1
+paxcredit,Pax Credit,,Hyderabad,fintech,,,,techstars,Techstars Hub71 Accelerator,0,0,0,1
+perpetuitycapital,Perpetuitycapital,,,fintech,Not Disclosed,2024-07-15,https://entrackr.com/2024/07/ev-financing-startup-perpetuity-capital-raises-rs-7-cr/,,,0,0,0,1
+pneucons,pneucons,,,saas,Unknown,2024-07-24,https://entrackr.com/2024/07/pneucons-bags-pre-series-funding-from-ather-ceo-tarun-mehta-others/,,,0,0,0,1
+primeinvestor,PrimeInvestor,,,fintech,Not Disclosed,2026-04-21,https://entrackr.com/news/zerodha-backed-rainmatter-invests-in-wealth-tech-startup-primeinvestor-11750659,,,0,0,0,1
+s2dev,S2.dev,,,saas,Not Disclosed,2026-02-25,https://entrackr.com/snippets/data-infrastructure-startup-s2dev-raises-385-mn-led-by-accel-11152721,,,0,0,0,1
+sessionm,Session M,,,saas,Not Disclosed,2026-02-24,https://entrackr.com/news/capillary-technologies-to-acquire-mastercard-owned-session-m-for-20-mn-11152006,,,0,0,0,1
+shopflo,Shopflo,,,fintech,Not Disclosed,2026-04-25,https://entrackr.com/news/pine-labs-acquires-d2c-checkout-platform-shopflo-in-rs-88-cr-cash-deal-11764774,,,0,0,0,1
+swageazy,Swageazy,,,saas,Not Disclosed,2026-04-09,https://entrackr.com/snippets/swageazy-raises-rs-54-cr-follow-on-round-led-by-info-edge-ventures-11708256,,,0,0,0,1
+theticket9,theticket9,,,saas,Unknown,2025-10-28,https://entrackr.com/snippets/event-tech-startup-ticket9-raises-fresh-funds-10600064,,,0,0,0,1
+tsecondai,Tsecond.ai,,,ai,Not Disclosed,2026-04-08,https://entrackr.com/snippets/defense-tech-firm-tsecondai-raises-215-mn-led-by-msn-holdings-11701077,,,0,0,0,1
+weaverservices,Weaver Services,,,fintech,Not Disclosed,2026-03-18,https://entrackr.com/news/weaver-services-raises-rs-1450-cr-led-by-premji-invest-and-lightspeed-11224855,,,0,0,0,1
+werize,WeRize,,,fintech,Debt,2026-03-21,https://entrackr.com/news/exclusive-werize-to-raise-rs-64-cr-in-debt-from-existing-investors-11250093,,,0,0,0,1
+wingify,Wingify,,,saas,Not Disclosed,2026-04-06,https://entrackr.com/exclusive/exclusive-everstone-and-others-inject-150-mn-fresh-capital-into-wingify-11457968,,,0,0,0,1
+workongrid,WorkOnGrid,,,saas,Not Disclosed,2026-04-07,https://entrackr.com/snippets/workongrid-raises-rs-225-cr-led-by-transition-venture-capital-11631783,,,0,0,0,1
+worldlineindia,Worldline India,,,fintech,Not Disclosed,2026-02-25,https://entrackr.com/news/billdesk-to-acquire-worldlines-india-payment-biz-for-708-mn-11154219,,,0,0,0,1
+xccelera,Xccelera,,,ai,Not Disclosed,2026-04-07,https://entrackr.com/snippets/agentic-ai-startups-xccelera-raises-rs-12-cr-from-ramakant-sharma-others-11460932,,,0,0,0,1
+nabl,NABL,,,fintech,,,,techstars,METRO Accelerator for Hospitality powered by Techstars,0,0,0,0
+solavio,Solavio Labs,,,ai,,,,techstars,Equinor & Techstars Energy Accelerator,0,0,0,0
