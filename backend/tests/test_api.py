@@ -22,20 +22,43 @@ def _postgres_test_db() -> str | None:
     url = os.environ.get("TEST_DATABASE_URL", "").strip()
     if not url:
         return None
-    url += ("&" if "?" in url else "?") + "options=-csearch_path%3Doverlap_test"
+    admin = connect(url)
+    try:
+        admin.execute("CREATE SCHEMA IF NOT EXISTS overlap_test")
+    finally:
+        admin.close()
+    url += ("&" if "?" in url else "?") + "schema=overlap_test"
     conn = connect(url)
     try:
-        conn.execute("CREATE SCHEMA IF NOT EXISTS overlap_test")
         init_db(conn)
         conn.execute(f"TRUNCATE {USER_TABLES} RESTART IDENTITY")
+        if not conn.execute("SELECT 1 FROM companies LIMIT 1").fetchone():
+            _copy_shared_from_public(conn)
     finally:
         conn.close()
     return url
 
 
+SHARED_TABLES = ("sources", "companies", "people", "facts", "fact_sources", "email_findings", "email_summaries")
+
+
+def _copy_shared_from_public(conn):
+    """Seeding row by row over a long-distance link takes many minutes; copying the already-seeded public
+    tables inside the database takes seconds. If public is empty, the app's own first-start seed runs instead."""
+    if not conn.execute("SELECT 1 FROM public.companies LIMIT 1").fetchone():
+        return
+    conn.execute("BEGIN")
+    for table in SHARED_TABLES:
+        conn.execute(f"INSERT INTO overlap_test.{table} SELECT * FROM public.{table}")  # noqa: S608
+        if table not in ("fact_sources", "email_summaries"):
+            conn.execute(f"SELECT setval(pg_get_serial_sequence('overlap_test.{table}', 'id'), "
+                         f"(SELECT COALESCE(MAX(id), 1) FROM overlap_test.{table}))")
+    conn.execute("COMMIT")
+
+
 def make_client(tmp_path, **overrides):
-    base = {"db_path": _postgres_test_db() or tmp_path / "t.db", "mail_transport": "capture",
-            "test_inbox": TEST_INBOX, "llm_provider": "none"}
+    db = overrides.pop("db_path", None) or _postgres_test_db() or tmp_path / "t.db"
+    base = {"db_path": db, "mail_transport": "capture", "test_inbox": TEST_INBOX, "llm_provider": "none"}
     settings = dataclasses.replace(load_settings(), **{**base, **overrides})
     return TestClient(create_app(settings))
 
@@ -118,11 +141,12 @@ def test_full_flow(client, tmp_path):
 
 
 def test_state_survives_restart(tmp_path):
-    with make_client(tmp_path) as c:
+    db = _postgres_test_db() or tmp_path / "t.db"
+    with make_client(tmp_path, db_path=db) as c:
         c.put("/api/profile", json={**payload(BACKEND), "facts": BACKEND["facts"]})
         pid = c.get("/api/people").json()["people"][0]["id"]
         c.post("/api/drafts", json={"person_id": pid})
-    with make_client(tmp_path) as c:
+    with make_client(tmp_path, db_path=db) as c:
         assert c.get("/api/profile").json()["name"] == "Arjun Shetty"
         assert len(c.get("/api/drafts").json()) == 1
 

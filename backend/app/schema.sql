@@ -70,10 +70,14 @@ CREATE TABLE IF NOT EXISTS email_summaries (
     summary       TEXT NOT NULL DEFAULT '{}'
 );
 
--- ---------- the user (single local user) ----------
+
+-- ---------- per-user data ----------
+-- Every row belongs to a user. Locally there is one user, 'local'; hosted, Postgres fills user_id from the
+-- signed-in user and row-level security hides everyone else's rows (see schema_pg.sql).
 
 CREATE TABLE IF NOT EXISTS profile (
-    id            INTEGER PRIMARY KEY CHECK (id = 1),
+    user_id       TEXT NOT NULL DEFAULT 'local' PRIMARY KEY,
+    id            INTEGER NOT NULL DEFAULT 1 CHECK (id = 1),
     name          TEXT NOT NULL DEFAULT '',
     email         TEXT NOT NULL DEFAULT '',
     cv_text       TEXT NOT NULL DEFAULT '',
@@ -83,6 +87,7 @@ CREATE TABLE IF NOT EXISTS profile (
 
 CREATE TABLE IF NOT EXISTS profile_facts (
     id            INTEGER PRIMARY KEY,
+    user_id       TEXT NOT NULL DEFAULT 'local',
     kind          TEXT NOT NULL,
     value         TEXT NOT NULL,
     excerpt       TEXT,
@@ -90,12 +95,14 @@ CREATE TABLE IF NOT EXISTS profile_facts (
     origin        TEXT NOT NULL CHECK (origin IN ('cv', 'answer', 'manual')),
     confirmed     INTEGER NOT NULL DEFAULT 1
 );
+CREATE INDEX IF NOT EXISTS profile_facts_user ON profile_facts(user_id);
 
 -- ---------- outreach ----------
 
 CREATE TABLE IF NOT EXISTS drafts (
     id            INTEGER PRIMARY KEY,
-    person_id     INTEGER NOT NULL UNIQUE REFERENCES people(id) ON DELETE CASCADE,
+    user_id       TEXT NOT NULL DEFAULT 'local',
+    person_id     INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
     angle         TEXT NOT NULL,
     subject       TEXT NOT NULL,
     body          TEXT NOT NULL,
@@ -103,11 +110,13 @@ CREATE TABLE IF NOT EXISTS drafts (
     generator     TEXT NOT NULL,
     edited        INTEGER NOT NULL DEFAULT 0,
     created_at    TEXT NOT NULL,
-    updated_at    TEXT NOT NULL
+    updated_at    TEXT NOT NULL,
+    UNIQUE (user_id, person_id)
 );
 
 CREATE TABLE IF NOT EXISTS deliveries (
     id              INTEGER PRIMARY KEY,
+    user_id         TEXT NOT NULL DEFAULT 'local',
     draft_id        INTEGER NOT NULL REFERENCES drafts(id) ON DELETE CASCADE,
     idempotency_key TEXT NOT NULL UNIQUE,
     transport       TEXT NOT NULL CHECK (transport IN ('capture', 'smtp')),
@@ -120,31 +129,38 @@ CREATE TABLE IF NOT EXISTS deliveries (
 );
 
 CREATE TABLE IF NOT EXISTS outreach (
-    person_id     INTEGER PRIMARY KEY REFERENCES people(id) ON DELETE CASCADE,
+    user_id       TEXT NOT NULL DEFAULT 'local',
+    person_id     INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
     status        TEXT NOT NULL CHECK (status IN ('drafted', 'sent', 'replied', 'call_booked', 'closed',
                                                   'no_reply')),
     follow_up_on  TEXT,
     notes         TEXT NOT NULL DEFAULT '',
-    updated_at    TEXT NOT NULL
+    updated_at    TEXT NOT NULL,
+    PRIMARY KEY (user_id, person_id)
 );
 
 CREATE TABLE IF NOT EXISTS events (
     id            INTEGER PRIMARY KEY,
+    user_id       TEXT NOT NULL DEFAULT 'local',
     person_id     INTEGER NOT NULL REFERENCES people(id) ON DELETE CASCADE,
     kind          TEXT NOT NULL,
     detail        TEXT NOT NULL DEFAULT '',
     at            TEXT NOT NULL
 );
+CREATE INDEX IF NOT EXISTS events_user ON events(user_id, person_id);
 
 CREATE TABLE IF NOT EXISTS settings (
-    key           TEXT PRIMARY KEY,
-    value         TEXT NOT NULL
+    user_id       TEXT NOT NULL DEFAULT 'local',
+    key           TEXT NOT NULL,
+    value         TEXT NOT NULL,
+    PRIMARY KEY (user_id, key)
 );
 
 -- ---------- AI usage (no prompt or output text is stored) ----------
 
 CREATE TABLE IF NOT EXISTS ai_calls (
     id          INTEGER PRIMARY KEY,
+    user_id     TEXT DEFAULT 'local',
     purpose     TEXT NOT NULL,
     model       TEXT NOT NULL,
     outcome     TEXT NOT NULL,

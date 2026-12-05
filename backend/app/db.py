@@ -13,6 +13,7 @@ from contextlib import contextmanager
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 SCHEMA = Path(__file__).resolve().parent / "schema.sql"
 SCHEMA_PG = Path(__file__).resolve().parent / "schema_pg.sql"
@@ -20,6 +21,7 @@ SCHEMA_PG = Path(__file__).resolve().parent / "schema_pg.sql"
 # Tables with an `id` column, so an INSERT can report the new row's id like sqlite3's lastrowid.
 ID_TABLES = {"sources", "companies", "people", "facts", "email_findings", "profile", "profile_facts", "drafts",
              "deliveries", "events", "ai_calls"}
+LOCAL_USER = "local"  # the only user of a local SQLite install, and of a Postgres one without sign-in
 INSERT_INTO = re.compile(r"^\s*INSERT\s+(?:OR\s+IGNORE\s+)?INTO\s+(\w+)", re.I)
 
 
@@ -31,12 +33,27 @@ def is_postgres(target: Path | str) -> bool:
     return str(target).startswith(("postgres://", "postgresql://"))
 
 
+def split_schema(url: str) -> tuple[str, str]:
+    """A Postgres URL may carry `schema=<name>` (our own option): Supabase's pooler ignores the standard
+    search_path startup option, so the schema is set after connecting instead."""
+    parts = urlsplit(url)
+    query = parse_qsl(parts.query, keep_blank_values=True)
+    schema = next((v for k, v in query if k == "schema"), "public")
+    if not re.fullmatch(r"[a-z_][a-z0-9_]*", schema):
+        raise ValueError("schema must be a plain lowercase identifier")
+    rest = urlencode([(k, v) for k, v in query if k != "schema"])
+    return urlunsplit(parts._replace(query=rest)), schema
+
+
 def connect(target: Path | str) -> Any:
     """A SQLite path or a Postgres URL. Both return an object with execute() like sqlite3's."""
     if is_postgres(target):
         import psycopg
 
-        return PgConnection(psycopg.connect(str(target), autocommit=True, connect_timeout=15))
+        url, schema = split_schema(str(target))
+        raw = psycopg.connect(url, autocommit=True, connect_timeout=15)
+        raw.execute(f"SET search_path TO {schema}")
+        return PgConnection(raw)
     conn = sqlite3.connect(str(target), isolation_level=None, check_same_thread=False)
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA foreign_keys = ON")
@@ -49,8 +66,61 @@ def connect(target: Path | str) -> Any:
 def init_db(conn: Any) -> None:
     if isinstance(conn, PgConnection):
         conn.raw.execute(SCHEMA_PG.read_text(encoding="utf-8"))
+        return
+    old_layout = conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='profile'").fetchone() and \
+        "user_id" not in {r[1] for r in conn.execute("PRAGMA table_info(profile)")}
+    if old_layout:
+        _migrate_to_per_user(conn)
     else:
         conn.executescript(SCHEMA.read_text(encoding="utf-8"))
+
+
+# Columns copied when a single-user database is moved to the per-user layout (every row becomes 'local').
+PER_USER_COLUMNS = {
+    "profile": "id, name, email, cv_text, answers, updated_at",
+    "profile_facts": "id, kind, value, excerpt, section, origin, confirmed",
+    "drafts": "id, person_id, angle, subject, body, facts_used, generator, edited, created_at, updated_at",
+    "deliveries": "id, draft_id, idempotency_key, transport, delivered_to, intended_for, status, error, "
+                  "raw_message, at",
+    "outreach": "person_id, status, follow_up_on, notes, updated_at",
+    "events": "id, person_id, kind, detail, at",
+    "settings": "key, value",
+    "ai_calls": "id, purpose, model, outcome, latency_ms, tokens, at",
+}
+
+
+def _migrate_to_per_user(conn: sqlite3.Connection) -> None:
+    """Recreate the user's tables with a user_id column, keeping every row and id (SQLite can't alter keys)."""
+    conn.execute("PRAGMA foreign_keys = OFF")
+    conn.execute("PRAGMA legacy_alter_table = ON")  # keep other tables' references pointing at the new tables
+    try:
+        conn.execute("BEGIN IMMEDIATE")
+        for table in PER_USER_COLUMNS:
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
+                conn.execute(f"ALTER TABLE {table} RENAME TO {table}_v1")
+        for name in ("ai_calls_at",):
+            conn.execute(f"DROP INDEX IF EXISTS {name}")
+        buf = ""
+        for line in SCHEMA.read_text(encoding="utf-8").splitlines():
+            if line.lstrip().startswith("--"):
+                continue
+            buf += line + "\n"
+            if sqlite3.complete_statement(buf):
+                conn.execute(buf)
+                buf = ""
+        for table, cols in PER_USER_COLUMNS.items():
+            if conn.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (f"{table}_v1",)).fetchone():
+                conn.execute(f"INSERT INTO {table}(user_id, {cols}) SELECT 'local', {cols} FROM {table}_v1")  # noqa: S608 (fixed names)
+                conn.execute(f"DROP TABLE {table}_v1")
+        if conn.execute("PRAGMA foreign_key_check").fetchall():
+            raise RuntimeError("per-user migration left broken references")
+        conn.execute("COMMIT")
+    except BaseException:
+        conn.execute("ROLLBACK")
+        raise
+    finally:
+        conn.execute("PRAGMA legacy_alter_table = OFF")
+        conn.execute("PRAGMA foreign_keys = ON")
 
 
 @contextmanager
@@ -67,9 +137,12 @@ def transaction(conn: Any) -> Generator[Any]:
 
 
 @contextmanager
-def open_db(target: Path | str) -> Generator[Any]:
-    """For requests: SQLite opens a file connection; Postgres borrows from a pool (a new TLS connection to
-    the hosted database takes about a second, far too slow per request)."""
+def open_db(target: Path | str, user_id: str = LOCAL_USER) -> Generator[Any]:
+    """A connection for one request by one user.
+
+    SQLite: a file connection; there is only the local user. Postgres: borrowed from a pool (a new TLS
+    connection to the hosted database takes about a second) and switched to the restricted overlap_app role
+    with the user's id set, so row-level security only shows and accepts that user's rows."""
     if not is_postgres(target):
         conn = connect(target)
         try:
@@ -78,19 +151,36 @@ def open_db(target: Path | str) -> Generator[Any]:
             conn.close()
         return
     with _pool(str(target)).connection() as raw:
-        yield PgConnection(raw)
+        raw.execute("SET ROLE overlap_app")
+        raw.execute("SELECT set_config('app.user_id', %s, false)", (user_id,))
+        try:
+            yield PgConnection(raw)
+        finally:
+            raw.execute("RESET ROLE")
+            raw.execute("RESET app.user_id")
 
 
 _pools: dict[str, Any] = {}
 
 
-def _pool(url: str) -> Any:
-    if url not in _pools:
+def _pool(target: str) -> Any:
+    if target not in _pools:
         from psycopg_pool import ConnectionPool
 
-        _pools[url] = ConnectionPool(url, min_size=1, max_size=5, open=True, timeout=15,
-                                     kwargs={"autocommit": True, "connect_timeout": 15})
-    return _pools[url]
+        url, schema = split_schema(target)
+
+        def configure(raw: Any) -> None:
+            raw.execute(f"SET search_path TO {schema}")
+
+        def reset(raw: Any) -> None:
+            # the pool has already rolled back any open transaction; never hand out a connection in a user's role
+            raw.execute("RESET ROLE")
+            raw.execute("RESET app.user_id")
+
+        _pools[target] = ConnectionPool(url, min_size=1, max_size=5, open=True, timeout=15,
+                                        configure=configure, reset=reset,
+                                        kwargs={"autocommit": True, "connect_timeout": 15})
+    return _pools[target]
 
 
 # ---------- Postgres ----------

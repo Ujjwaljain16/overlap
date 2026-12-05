@@ -81,7 +81,7 @@ def read_profile(conn: sqlite3.Connection) -> dict:
 def _store_cv_text(conn: sqlite3.Connection, text: str) -> None:
     with transaction(conn):
         conn.execute("INSERT INTO profile(id, cv_text, updated_at) VALUES (1, ?, ?) "
-                     "ON CONFLICT(id) DO UPDATE SET cv_text = excluded.cv_text, updated_at = excluded.updated_at",
+                     "ON CONFLICT(user_id) DO UPDATE SET cv_text = excluded.cv_text, updated_at = excluded.updated_at",
                      (text, now()))
 
 
@@ -137,7 +137,7 @@ def save_profile(body: ProfileIn, conn: sqlite3.Connection = Depends(get_conn)) 
         derived.append({"kind": "headline", "value": a.headline, "excerpt": "Your answer: about you"})
     with transaction(conn):
         conn.execute("INSERT INTO profile(id, name, email, answers, updated_at) VALUES (1, ?, ?, ?, ?) "
-                     "ON CONFLICT(id) DO UPDATE SET name = excluded.name, email = excluded.email, "
+                     "ON CONFLICT(user_id) DO UPDATE SET name = excluded.name, email = excluded.email, "
                      "answers = excluded.answers, updated_at = excluded.updated_at",
                      (body.name, body.email, a.model_dump_json(), now()))
         conn.execute("DELETE FROM profile_facts")
