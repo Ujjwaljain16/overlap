@@ -1,0 +1,156 @@
+"""The user's background: CV upload or pasted profile -> proposed facts -> user confirms -> saved."""
+
+from __future__ import annotations
+
+import json
+import re
+import sqlite3
+from typing import Literal
+
+from fastapi import APIRouter, Depends, HTTPException, UploadFile
+from pydantic import BaseModel, Field, field_validator
+
+from app.cv import MAX_BYTES, CVError, extract_facts, pdf_to_text
+from app.db import now, transaction
+from app.deps import get_conn
+
+router = APIRouter(tags=["profile"])
+
+FactKind = Literal["education", "employer", "project", "skill", "interest", "city", "headline"]
+SECTORS = ("ai", "devtools", "saas", "fintech")
+STAGES = ("early", "growth", "late")
+
+
+class ProfileFact(BaseModel):
+    kind: FactKind
+    value: str = Field(min_length=1, max_length=200)
+    excerpt: str | None = Field(default=None, max_length=600)
+    section: str | None = Field(default=None, max_length=40)
+    origin: Literal["cv", "manual"] = "manual"
+
+
+class Answers(BaseModel):
+    target_roles: list[str] = Field(default_factory=list, max_length=5)
+    target_sectors: list[Literal["ai", "devtools", "saas", "fintech"]] = Field(default_factory=list)
+    stages: list[Literal["early", "growth", "late"]] = Field(default_factory=list)
+    city: str = Field(default="", max_length=60)
+    headline: str = Field(default="", max_length=160)
+    interests: list[str] = Field(default_factory=list, max_length=15)
+
+    @field_validator("target_roles", "interests")
+    @classmethod
+    def short_items(cls, items: list[str]) -> list[str]:
+        cleaned = [i.strip() for i in items if i.strip()]
+        if any(len(i) > 60 for i in cleaned):
+            raise ValueError("each item must be at most 60 characters")
+        return cleaned
+
+
+class ProfileIn(BaseModel):
+    name: str = Field(default="", max_length=80)
+    email: str = Field(default="", max_length=120)
+    answers: Answers = Field(default_factory=Answers)
+    facts: list[ProfileFact] = Field(default_factory=list, max_length=200)
+
+    @field_validator("email")
+    @classmethod
+    def email_shape(cls, v: str) -> str:
+        if v and not re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", v):
+            raise ValueError("not an email address")
+        return v
+
+
+class TextIn(BaseModel):
+    text: str = Field(min_length=20, max_length=60_000)
+
+
+def read_profile(conn: sqlite3.Connection) -> dict:
+    row = conn.execute("SELECT name, email, answers, cv_text, updated_at FROM profile WHERE id = 1").fetchone()
+    facts = [dict(r) for r in conn.execute(
+        "SELECT id, kind, value, excerpt, section, origin, confirmed FROM profile_facts ORDER BY id")]
+    if not row:
+        return {"exists": False, "name": "", "email": "", "answers": Answers().model_dump(), "facts": [],
+                "has_cv": False, "updated_at": None}
+    return {"exists": True, "name": row["name"], "email": row["email"], "answers": json.loads(row["answers"]),
+            "facts": facts, "has_cv": bool(row["cv_text"]), "updated_at": row["updated_at"]}
+
+
+def _store_cv_text(conn: sqlite3.Connection, text: str) -> None:
+    with transaction(conn):
+        conn.execute("INSERT INTO profile(id, cv_text, updated_at) VALUES (1, ?, ?) "
+                     "ON CONFLICT(id) DO UPDATE SET cv_text = excluded.cv_text, updated_at = excluded.updated_at",
+                     (text, now()))
+
+
+def _proposal(text: str) -> dict:
+    result = extract_facts(text)
+    if result["scanned"]:
+        result["message"] = ("We couldn't read text from this PDF (likely scanned). Enter your details manually "
+                             "below.")
+    elif not result["facts"]:
+        result["message"] = "We read the text but found no sections we recognise. Add your details manually."
+    else:
+        result["message"] = f"Found {len(result['facts'])} facts. Check each one before saving."
+    for f in result["facts"]:
+        f["origin"] = "cv"
+    return result
+
+
+@router.get("/profile")
+def get_profile(conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
+    return read_profile(conn)
+
+
+@router.post("/profile/cv")
+async def upload_cv(file: UploadFile, conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
+    data = await file.read(MAX_BYTES + 1)
+    try:
+        text = pdf_to_text(data)
+    except CVError as exc:
+        raise HTTPException(400, str(exc)) from exc
+    _store_cv_text(conn, text)
+    return _proposal(text)
+
+
+@router.post("/profile/text")
+def paste_profile(body: TextIn, conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
+    """For people without a CV PDF: paste a profile or CV as text."""
+    _store_cv_text(conn, body.text)
+    return _proposal(body.text)
+
+
+@router.put("/profile")
+def save_profile(body: ProfileIn, conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
+    a = body.answers
+    derived = [{"kind": "interest", "value": i, "excerpt": "Your answer: interests"} for i in a.interests]
+    if a.city:
+        derived.append({"kind": "city", "value": a.city, "excerpt": "Your answer: city"})
+    if a.headline:
+        derived.append({"kind": "headline", "value": a.headline, "excerpt": "Your answer: about you"})
+    with transaction(conn):
+        conn.execute("INSERT INTO profile(id, name, email, answers, updated_at) VALUES (1, ?, ?, ?, ?) "
+                     "ON CONFLICT(id) DO UPDATE SET name = excluded.name, email = excluded.email, "
+                     "answers = excluded.answers, updated_at = excluded.updated_at",
+                     (body.name, body.email, a.model_dump_json(), now()))
+        conn.execute("DELETE FROM profile_facts")
+        seen = set()
+        for f in [x.model_dump() for x in body.facts if x.kind not in ("city", "headline")] + \
+                 [{**d, "section": "answers", "origin": "answer"} for d in derived]:
+            key = (f["kind"], f["value"].strip().lower())
+            if key in seen:
+                continue
+            seen.add(key)
+            conn.execute("INSERT INTO profile_facts(kind, value, excerpt, section, origin, confirmed) "
+                         "VALUES (?, ?, ?, ?, ?, 1)",
+                         (f["kind"], f["value"].strip(), f.get("excerpt"), f.get("section"), f["origin"]))
+    return read_profile(conn)
+
+
+@router.delete("/profile")
+def reset_profile(conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
+    """Removes everything personal: profile, facts, drafts, test deliveries (with their raw messages),
+    outreach state and the event timeline."""
+    with transaction(conn):
+        for table in ("deliveries", "drafts", "events", "outreach", "profile_facts", "profile"):
+            conn.execute(f"DELETE FROM {table}")  # noqa: S608 - fixed table names
+    return {"reset": True}

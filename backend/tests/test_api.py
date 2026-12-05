@@ -1,0 +1,157 @@
+import dataclasses
+import json
+import uuid
+
+import pytest
+from fastapi.testclient import TestClient
+
+from app.config import load_settings
+from app.main import create_app
+from tests.fixtures.make_cvs import build_all
+from tests.fixtures.personas import BACKEND, GENERALIST, STUDENT, payload
+
+TEST_INBOX = "me@example.com"
+
+
+def make_client(tmp_path, **overrides):
+    base = {"db_path": tmp_path / "t.db", "mail_transport": "capture", "test_inbox": TEST_INBOX}
+    settings = dataclasses.replace(load_settings(), **{**base, **overrides})
+    return TestClient(create_app(settings))
+
+
+@pytest.fixture
+def client(tmp_path):
+    with make_client(tmp_path) as c:
+        yield c
+
+
+def person_id(client, slug_name):
+    people = client.get("/api/people").json()["people"]
+    return next(p["id"] for p in people if p["name"] == slug_name)
+
+
+def test_fresh_database_seeds_from_snapshot(client):
+    cov = client.get("/api/data/coverage").json()
+    assert cov["companies"] >= 10 and cov["founders"] >= 20
+    assert client.get("/api/health").json()["transport"] == "capture"
+
+
+def test_ranking_works_with_no_profile(client):
+    people = client.get("/api/people").json()["people"]
+    assert len(people) >= 20
+    assert all(p["shared_background"] == 0 for p in people)
+
+
+def test_full_flow(client, tmp_path):
+    cvs = build_all(tmp_path / "cvs")
+    with cvs["single_column"].open("rb") as fh:
+        proposal = client.post("/api/profile/cv", files={"file": ("cv.pdf", fh, "application/pdf")}).json()
+    assert any(f["kind"] == "employer" and f["value"] == "Razorpay" for f in proposal["facts"])
+
+    saved = client.put("/api/profile", json={**payload(STUDENT), "facts": STUDENT["facts"]}).json()
+    assert any(f["kind"] == "city" and f["origin"] == "answer" for f in saved["facts"])
+
+    people = client.get("/api/people").json()["people"]
+    assert people[0]["career_fit"] > 0
+    top = people[0]
+    dossier = client.get(f"/api/people/{top['id']}").json()
+    assert dossier["angles"], "the top-ranked founder should have at least one supported angle"
+    assert dossier["email"]["label"] == "not_researched"
+
+    draft = client.post("/api/drafts", json={"person_id": top["id"]}).json()
+    assert draft["status"] == "drafted" and draft["facts_used"]
+    assert len(draft["body"].split()) <= 120
+
+    edited = client.patch(f"/api/drafts/{draft['id']}", json={"subject": "Hello", "body": "My own words"}).json()
+    assert edited["edited"]
+    # Regenerating over edits needs explicit confirmation.
+    assert client.post(f"/api/drafts/{draft['id']}/regenerate", json={}).status_code == 409
+    assert client.post("/api/drafts", json={"person_id": top["id"]}).status_code == 409
+
+    key = str(uuid.uuid4())
+    sent = client.post(f"/api/drafts/{draft['id']}/test-send",
+                       json={"idempotency_key": key, "to": "founder@realcompany.com"}).json()
+    assert sent["status"] == "captured" and sent["delivered_to"] == TEST_INBOX
+    assert "founder@realcompany.com" not in sent["raw_message"]
+    assert "To: " + TEST_INBOX in sent["raw_message"]
+    again = client.post(f"/api/drafts/{draft['id']}/test-send", json={"idempotency_key": key}).json()
+    assert again["duplicate"] and again["id"] == sent["id"]
+    assert len(client.get("/api/outbox").json()) == 1
+
+    # A test delivery is not outreach: status stays "drafted" until the user moves it.
+    assert client.get(f"/api/drafts/{draft['id']}").json()["status"] == "drafted"
+    eml = client.get(f"/api/drafts/{draft['id']}/eml")
+    assert eml.headers["content-type"].startswith("message/rfc822")
+    assert f"To: {TEST_INBOX}" in eml.text
+
+    pid = top["id"]
+    assert client.post(f"/api/outreach/{pid}/status", json={"to": "call_booked"}).status_code == 409
+    for step in ("sent", "replied", "call_booked"):
+        assert client.post(f"/api/outreach/{pid}/status", json={"to": step}).status_code == 200
+    client.patch(f"/api/outreach/{pid}", json={"notes": "Call on Tuesday", "follow_up_on": "2026-12-01"})
+    pipeline = client.get("/api/outreach").json()
+    assert pipeline["funnel"] == {"drafted": 1, "sent": 1, "replied": 1, "call_booked": 1}
+    assert pipeline["follow_ups_due"][0]["person_id"] == pid
+    kinds = [e["kind"] for e in client.get(f"/api/events?person_id={pid}").json()]
+    assert {"draft_created", "draft_edited", "test_delivery", "status", "note"} <= set(kinds)
+
+
+def test_state_survives_restart(tmp_path):
+    with make_client(tmp_path) as c:
+        c.put("/api/profile", json={**payload(BACKEND), "facts": BACKEND["facts"]})
+        pid = c.get("/api/people").json()["people"][0]["id"]
+        c.post("/api/drafts", json={"person_id": pid})
+    with make_client(tmp_path) as c:
+        assert c.get("/api/profile").json()["name"] == "Arjun Shetty"
+        assert len(c.get("/api/drafts").json()) == 1
+
+
+def test_reset_profile_removes_everything_personal(client):
+    client.put("/api/profile", json={**payload(STUDENT), "facts": STUDENT["facts"]})
+    pid = client.get("/api/people").json()["people"][0]["id"]
+    d = client.post("/api/drafts", json={"person_id": pid}).json()
+    client.post(f"/api/drafts/{d['id']}/test-send", json={"idempotency_key": "k" * 10})
+    client.delete("/api/profile")
+    assert client.get("/api/profile").json()["exists"] is False
+    assert client.get("/api/drafts").json() == []
+    assert client.get("/api/outbox").json() == []
+    assert client.get("/api/outreach").json()["people"] == []
+    assert client.get(f"/api/events?person_id={pid}").json() == []
+
+
+def test_bulk_drafts_never_overwrite(client):
+    client.put("/api/profile", json={**payload(GENERALIST), "facts": GENERALIST["facts"]})
+    ids = [p["id"] for p in client.get("/api/people").json()["people"][:3]]
+    first = client.post("/api/drafts", json={"person_id": ids[0]}).json()
+    client.patch(f"/api/drafts/{first['id']}", json={"subject": "mine", "body": "mine"})
+    result = client.post("/api/drafts/bulk", json={"person_ids": ids}).json()
+    assert ids[0] in result["skipped"] and len(result["created"]) == 2
+    assert client.get(f"/api/drafts/{first['id']}").json()["body"] == "mine"
+
+
+def test_smtp_failure_keeps_draft_and_records_failure(tmp_path):
+    with make_client(tmp_path, mail_transport="smtp", smtp_user="", smtp_password="") as c:
+        pid = c.get("/api/people").json()["people"][0]["id"]
+        d = c.post("/api/drafts", json={"person_id": pid}).json()
+        r = c.post(f"/api/drafts/{d['id']}/test-send", json={"idempotency_key": "smtp-fail-1"}).json()
+        assert r["status"] == "failed" and "SMTP_USER" in r["error"]
+        assert c.get(f"/api/drafts/{d['id']}").json()["body"] == d["body"]
+
+
+def test_bad_uploads_are_4xx(client):
+    assert client.post("/api/profile/cv", files={"file": ("x.pdf", b"not a pdf", "application/pdf")}).status_code == 400
+    bad = client.put("/api/profile", json={"facts": [{"kind": "employer", "value": ""}]})
+    assert bad.status_code == 422
+    assert client.put("/api/profile", json={"answers": {"target_sectors": ["crypto"]}}).status_code == 422
+
+
+def test_profile_text_paste(client):
+    text = "Education\nIIT Bombay, B.Tech 2020 - 2024\nSkills\nPython, Kubernetes\n"
+    r = client.post("/api/profile/text", json={"text": text}).json()
+    assert ("education", "IIT Bombay") in {(f["kind"], f["value"]) for f in r["facts"]}
+
+
+def test_settings_alpha_changes_ranking_inputs(client):
+    client.put("/api/settings", json={"alpha": 0.2})
+    assert client.get("/api/people").json()["alpha"] == 0.2
+    assert json.loads(json.dumps(client.get("/api/settings").json()))["alpha"] == 0.2
