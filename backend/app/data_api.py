@@ -10,7 +10,7 @@ from pydantic import BaseModel, Field
 
 from app.config import Settings
 from app.db import transaction
-from app.deps import get_conn, get_settings
+from app.deps import get_conn, get_public_conn, get_settings
 from app.llm import LLM
 from app.matching import load_founders
 from app.people_api import current_alpha
@@ -71,14 +71,16 @@ def get_app_settings(conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # n
 def put_app_settings(body: SettingsIn, conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
     with transaction(conn):
         conn.execute("INSERT INTO settings(key, value) VALUES ('alpha', ?) "
-                     "ON CONFLICT(key) DO UPDATE SET value = excluded.value", (str(body.alpha),))
+                     "ON CONFLICT(user_id, key) DO UPDATE SET value = excluded.value", (str(body.alpha),))
     return {"alpha": body.alpha}
 
 
 @router.get("/health")
-def health(conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
+def health(conn: sqlite3.Connection = Depends(get_public_conn),  # noqa: B008
            settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
     conn.execute("SELECT 1").fetchone()
-    return {"db": "ok", "transport": settings.mail_transport, "test_inbox": settings.test_inbox,
+    local = settings.auth_mode == "none"
+    return {"db": "ok", "transport": settings.mail_transport, "auth": settings.auth_mode,
+            "test_inbox": settings.test_inbox if local else None,
             "smtp_configured": bool(settings.smtp_user and settings.smtp_password),
             "llm": LLM(settings).name if LLM(settings).enabled else "off"}

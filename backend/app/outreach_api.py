@@ -13,6 +13,7 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field
 
+from app.auth import Identity, current_user, recipient_for
 from app.compose import angles_for
 from app.config import Settings
 from app.db import now, transaction
@@ -214,9 +215,12 @@ def _intended_for(conn: sqlite3.Connection, person_id: int) -> str:
 
 @router.post("/drafts/{draft_id}/test-send")
 def test_send(draft_id: int, body: SendIn, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
-              settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
+              settings: Settings = Depends(get_settings),  # noqa: B008
+              who: Identity = Depends(current_user)) -> dict:  # noqa: B008
     row = _draft_row(conn, draft_id)
     intended = _intended_for(conn, row["person_id"])
+    to, why = recipient_for(settings, who)
+    transport = settings.mail_transport if to else "capture"
     # Reserve the key first so a double click can't produce two deliveries.
     with transaction(conn):
         prior = conn.execute("SELECT * FROM deliveries WHERE idempotency_key = ?", (body.idempotency_key,)).fetchone()
@@ -224,28 +228,29 @@ def test_send(draft_id: int, body: SendIn, conn: sqlite3.Connection = Depends(ge
             cur = conn.execute(
                 "INSERT INTO deliveries(draft_id, idempotency_key, transport, delivered_to, intended_for, status, at) "
                 "VALUES (?, ?, ?, ?, ?, 'pending', ?)",
-                (draft_id, body.idempotency_key, settings.mail_transport, settings.test_inbox, intended, now()))
+                (draft_id, body.idempotency_key, transport, to or "outbox only", intended, now()))
             delivery_id = cur.lastrowid
     if prior is not None:
         if prior["draft_id"] != draft_id:
             raise HTTPException(409, "That idempotency key was used for another draft")
         return {**dict(prior), "duplicate": True}
 
-    msg = build_message(settings, row["subject"], row["body"], intended)
-    status, error = deliver(settings, msg)
+    msg = build_message(settings, row["subject"], row["body"], intended, to or "outbox-only@overlap.invalid")
+    status, error = deliver(settings, msg, transport)
     with transaction(conn):
         conn.execute("UPDATE deliveries SET status = ?, error = ?, raw_message = ?, at = ? WHERE id = ?",
                      (status, error, msg.as_string(), now(), delivery_id))
-        log_event(conn, row["person_id"], "test_delivery", f"{status} via {settings.mail_transport} to test inbox")
+        log_event(conn, row["person_id"], "test_delivery", f"{status} via {transport} ({why})")
     result = dict(conn.execute("SELECT * FROM deliveries WHERE id = ?", (delivery_id,)).fetchone())
-    return {**result, "duplicate": False}
+    return {**result, "duplicate": False, "recipient_note": why}
 
 
 @router.get("/drafts/{draft_id}/eml")
 def export_eml(draft_id: int, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
                settings: Settings = Depends(get_settings)) -> Response:  # noqa: B008
     row = _draft_row(conn, draft_id)
-    msg = build_message(settings, row["subject"], row["body"], _intended_for(conn, row["person_id"]))
+    msg = build_message(settings, row["subject"], row["body"], _intended_for(conn, row["person_id"]),
+                        settings.test_inbox if settings.auth_mode == "none" else "you@example.com")
     return Response(msg.as_bytes(), media_type="message/rfc822",
                     headers={"Content-Disposition": f'attachment; filename="overlap-draft-{draft_id}.eml"'})
 
@@ -280,7 +285,8 @@ def change_status(person_id: int, body: StatusIn, conn: sqlite3.Connection = Dep
         current = row["status"] if row else None
         if body.to not in TRANSITIONS[current]:
             raise HTTPException(409, f"Can't move from {current or 'not contacted'} to {body.to}")
-        conn.execute("INSERT INTO outreach(person_id, status, updated_at) VALUES (?, ?, ?) ON CONFLICT(person_id) "
+        conn.execute("INSERT INTO outreach(person_id, status, updated_at) VALUES (?, ?, ?) "
+                     "ON CONFLICT(user_id, person_id) "
                      "DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
                      (person_id, body.to, now()))
         log_event(conn, person_id, "status", body.to)

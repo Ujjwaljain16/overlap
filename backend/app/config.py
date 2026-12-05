@@ -45,6 +45,9 @@ class Settings:
     llm_timeout_s: float
     ai_daily_limit: int  # global ceiling on model calls per UTC day; over it, drafts fall back to the template
     cors_origin: str
+    auth_mode: str = "none"  # "none" (one local user) or "supabase" (signed-in users; needs Postgres)
+    supabase_url: str = ""
+    supabase_anon_key: str = ""  # the project's public (publishable/anon) key, for the server-side user lookup
 
 
 def load_settings() -> Settings:
@@ -65,6 +68,16 @@ def load_settings() -> Settings:
         db = Path(os.environ.get("OVERLAP_DB", BACKEND_DIR / "data" / "overlap.db"))
     else:
         raise ValueError("DB_BACKEND must be 'sqlite' or 'postgres'")
+    auth_mode = os.environ.get("AUTH_MODE", "none").lower()
+    if auth_mode not in ("none", "supabase"):
+        raise ValueError("AUTH_MODE must be 'none' or 'supabase'")
+    supabase_url = os.environ.get("SUPABASE_URL", "").strip().rstrip("/")
+    supabase_key = os.environ.get("SUPABASE_ANON_KEY", "").strip()
+    if auth_mode == "supabase":
+        if backend != "postgres":
+            raise ValueError("AUTH_MODE=supabase needs DB_BACKEND=postgres (row-level security keeps users apart)")
+        if not supabase_url.startswith("https://") or not supabase_key:
+            raise ValueError("AUTH_MODE=supabase needs SUPABASE_URL and SUPABASE_ANON_KEY")
     return Settings(
         db_path=db,
         test_inbox=os.environ.get("TEST_INBOX", "you@example.com"),
@@ -81,4 +94,7 @@ def load_settings() -> Settings:
         llm_timeout_s=float(os.environ.get("LLM_TIMEOUT_S", "30")),
         ai_daily_limit=int(os.environ.get("AI_DAILY_LIMIT", "800")),
         cors_origin=os.environ.get("CORS_ORIGIN", "http://localhost:5173"),
+        auth_mode=auth_mode,
+        supabase_url=supabase_url,
+        supabase_anon_key=supabase_key,
     )

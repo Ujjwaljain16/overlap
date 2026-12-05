@@ -1,4 +1,5 @@
-"""Test-only delivery. The recipient is always the configured test inbox; there is no way to pass another one."""
+"""Test-only delivery. The recipient is the user's own address, decided on the server (auth.recipient_for):
+TEST_INBOX locally, the signed-in user's confirmed email when hosted. A founder's address is never a recipient."""
 
 from __future__ import annotations
 
@@ -9,10 +10,10 @@ from email.utils import formatdate, make_msgid
 from app.config import Settings
 
 
-def build_message(settings: Settings, subject: str, body: str, intended_for: str) -> EmailMessage:
+def build_message(settings: Settings, subject: str, body: str, intended_for: str, to: str) -> EmailMessage:
     msg = EmailMessage()
-    msg["To"] = settings.test_inbox
-    msg["From"] = settings.smtp_from or settings.test_inbox
+    msg["To"] = to
+    msg["From"] = settings.smtp_from or to
     msg["Subject"] = f"[TEST] {subject}"
     msg["Date"] = formatdate(localtime=True)
     msg["Message-ID"] = make_msgid(domain="overlap.local")
@@ -27,9 +28,9 @@ REFUSED = (smtplib.SMTPAuthenticationError, smtplib.SMTPRecipientsRefused, smtpl
            smtplib.SMTPDataError, smtplib.SMTPHeloError, smtplib.SMTPNotSupportedError)
 
 
-def deliver(settings: Settings, msg: EmailMessage) -> tuple[str, str | None]:
+def deliver(settings: Settings, msg: EmailMessage, transport: str | None = None) -> tuple[str, str | None]:
     """Return (status, error). status: captured | delivered | failed | unknown (never retried automatically)."""
-    if settings.mail_transport == "capture":
+    if (transport or settings.mail_transport) == "capture":
         return "captured", None
     if not settings.smtp_user or not settings.smtp_password:
         return "failed", "SMTP_USER and SMTP_PASSWORD must be set in .env for the smtp transport"
