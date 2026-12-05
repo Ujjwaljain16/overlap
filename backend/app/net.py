@@ -27,6 +27,8 @@ MAX_BYTES = 3_000_000
 MIN_INTERVAL_S = 1.0
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache"
+API_ALLOWLIST = ("https://en.wikipedia.org/w/api.php?", "https://www.wikidata.org/w/api.php?",
+                 "https://query.wikidata.org/sparql?")
 
 
 class FetchError(Exception):
@@ -127,6 +129,24 @@ class Fetcher:
     def allowed(self, url: str) -> bool:
         robots = self._robots_for(url)
         return robots is None or robots.can_fetch(USER_AGENT, url)
+
+    def get_api(self, url: str) -> Page:
+        """Official, documented APIs (Wikimedia) are governed by their API policy, not robots.txt,
+        which targets crawlers. Only allowlisted API endpoints may skip the robots check."""
+        if not url.startswith(API_ALLOWLIST):
+            raise FetchError(f"not an allowlisted API endpoint: {url}")
+        path = self._cache_path(url)
+        if self.use_cache and path.exists():
+            return Page(**json.loads(path.read_text(encoding="utf-8")))
+        try:
+            status, final_url, body = self._raw_get(url)
+        except httpx.HTTPError as exc:
+            raise FetchError(f"{url}: {exc.__class__.__name__}") from exc
+        page = Page(url, final_url, status, body, datetime.now(UTC).isoformat(timespec="seconds"))
+        if status == 200:
+            self.cache_dir.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(page.__dict__), encoding="utf-8")
+        return page
 
     def _cache_path(self, url: str) -> Path:
         return self.cache_dir / (hashlib.sha256(url.encode()).hexdigest()[:24] + ".json")

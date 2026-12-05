@@ -1,0 +1,61 @@
+# Experiment log
+
+Real runs only. Each entry: hypothesis → experiment → result → decision. Re-run commands are given so the numbers
+can be reproduced.
+
+---
+
+## E1. Wikidata as the startup source (5 Dec)
+- **Hypothesis:** Wikidata (CC0, structured) can provide Indian startups + founders + founder education.
+- **Experiment:** `docs/experiments/wikidata_india_founded_by.py`, then `wikidata_notable_with_founder_bios.py`.
+- **Result:** `country=India ∧ founded by ∧ inception≥2008` → 425 companies, mostly film studios, NGOs and
+  political parties. Adding an English Wikipedia article + HQ in India + not dissolved → 168 companies, only ~20
+  tech startups. Razorpay, CRED, Swiggy and Zepto have no "founded by" statement.
+- **Decision:** Wikidata can't be the foundation (notability bias towards late-stage companies, sparse founder
+  links). At most secondary enrichment.
+
+## E2. Official company sites as the primary source (5 Dec)
+- **Experiment:** `python -m pipeline.fetch` on 10 seed startups (SSRF-safe fetcher, robots.txt, 1 req/s/host,
+  cached). 114 requests, 116 s.
+- **Result:** 6/10 sites name their founders on public pages (SigNoz, Appsmith, Sarvam, TrueFoundry, Cashfree,
+  Zluri). TrueFoundry has rich bios (UC Berkeley MS, Facebook ML lead, WorldQuant). SigNoz **publishes founder
+  emails**, and the second founder's mailto link points at the first founder's address (display text and href
+  disagree, a real-world data-quality trap). Hasura, Juspay, Atlan and Portkey name no founders on the fetched
+  pages. **Zluri's own blog says it was acquired by Infotech**, so it fails "independent startup".
+- **Decision:** official sites are good for verification and product/careers facts, but too slow as the *discovery*
+  source. Acquisition status needs an explicit check.
+
+## E3. Wikipedia API for enrichment (5 Dec)
+- **Result:** HTTP 403 with our generic User-Agent. Wikimedia's policy requires contact details in the UA, and
+  we don't put personal contact info into automated requests.
+- **Decision:** drop Wikipedia from the critical path.
+
+## E4. Existing startup datasets (5 Dec)
+Downloaded to `backend/data/raw/` (gitignored, not redistributed). Measured with
+`python -I docs/experiments/measure_datasets.py`. "Target sector" = AI / devtools / data / SaaS / fintech /
+security keywords in tags or description.
+
+| Source | What it is | Target-sector Indian cos | Website | Founder named | Founder bio | Bio→education | Bio→past employer | Licence / terms |
+|---|---|---|---|---|---|---|---|---|
+| [Startup Portfolios API](https://github.com/yigitmeteozcan/startups) `by-country/india.json` | 12 accelerator portfolios, refreshed daily (last 2026-12-04) | 323 (of 474 not exited) | 83% | 68% of cos | 49% of founders | 49% of bios | 39% of bios | code MIT; data aggregated from accelerator sites (incl. YC, whose terms restrict scraping) |
+| [datahiveai/ycombinator-companies](https://huggingface.co/datasets/datahiveai/ycombinator-companies) | YC companies + up to 6 founders, snapshot 2025-09 | 116 active | 100% | 249 founders | 76% | 50% | 28% | CC BY-NC (no commercial use); derived from YC |
+| [Arthaive](https://github.com/kunthive-Labs/Arthaive) `data/funding-data.ts` | 14,739 Indian funding deals 2005 → 2026-06, each with a source article URL | 2,346 cos; **480 with a round since 2024** | — | — | — | — | — | **CC BY-SA 4.0** for the factual records (not the source articles) |
+| [AwesomeIndiaStartups](https://github.com/rshetye/AwesomeIndiaStartups) | 286 deep-tech startups, community curated | 286 rows | yes | yes | — | — | — | BSD-3; last update 2024-03 (stale funding) |
+| [Startup India 2026](https://huggingface.co/datasets/YashJO/startup-india-2026) | 31,867 DPIIT-recognised startups | (schema only) | 42% | — | — | — | — | Apache-2.0; no founders |
+
+Details from the run: Arthaive's target-sector companies with a 2024+ round: Seed 110, undisclosed 96, Series A 63,
+Pre-Seed 57, Pre-A 42, Debt 35, B 28, C 12. Cities: Bengaluru 156, Mumbai 61, Gurugram 58. Overlap between sets by
+normalised name: accelerators ∩ YC-HF 80, accelerators ∩ Arthaive(2024+) 14, YC-HF ∩ Arthaive(2024+) 4. The
+accelerator set skews to very early companies, while Arthaive covers funded seed→growth companies. They
+complement each other.
+
+**Decision:**
+1. **Discovery pool** = Arthaive 2024+ target-sector companies (clean licence, recency = "still active and
+   funded" signal, stage) ∪ accelerator India target-sector companies (founder names + bios as *pointers*).
+2. **Selection** is ours: target sectors, early/growth stage, Bengaluru first, not acquired, has a website.
+   Each pick gets a written `why_selected`.
+3. **Founder facts** are stored as short derived facts (institution, past employer, role), each linked to the page
+   it can be checked on (company site, accelerator company page), never as copied bio prose. The official site
+   is preferred whenever it states the fact.
+4. No third-party dataset is redistributed in the repo. Arthaive-derived stage/round facts carry CC BY-SA
+   attribution.
