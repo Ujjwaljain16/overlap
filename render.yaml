@@ -1,0 +1,39 @@
+# Render Blueprint for the API. The frontend is a static site hosted separately (Vercel or Cloudflare Pages).
+# Values marked `sync: false` are entered in the Render dashboard on first deploy; none live in this file.
+services:
+  - type: web
+    name: overlap-api
+    runtime: python
+    region: singapore
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: DB_BACKEND
+        value: postgres
+      - key: AUTH_MODE
+        value: supabase
+      # Free instances can't use SMTP ports, so test emails go through Brevo's HTTPS API.
+      - key: MAIL_TRANSPORT
+        value: brevo
+      - key: LLM_PROVIDER
+        value: groq
+      - key: DATABASE_URL
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
+      - key: BREVO_API_KEY
+        sync: false
+      - key: MAIL_FROM
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
