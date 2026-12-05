@@ -59,3 +59,23 @@ complement each other.
    is preferred whenever it states the fact.
 4. No third-party dataset is redistributed in the repo. Arthaive-derived stage/round facts carry CC BY-SA
    attribution.
+
+## E5. First 10 curated startups: coverage (5 Dec)
+**Question:** does the curation format (derived facts, each with its own source) give enough per founder to
+personalise an email?
+
+**Method:** `python -m pipeline.build` counts the curated files. A founder is *minimum useful* (plan §20.5) when
+they have a sourced identity and role, the company has a sourced product and sector, and there is either a
+background fact (education, employer, previous venture) or a company talking point.
+
+**Result:** 10 companies, 23 founders, 150 facts after seeding (the same count on a second run, so seeding is
+idempotent).
+- Sectors: devtools 4, ai 4, fintech 2, saas 1 (a company can have more than one).
+- Stage known for 5/10, hiring signal for 3/10.
+- Founders with education 6/23, with a past employer 12/23, **minimum useful 17/23**.
+- Sources: official_site 18, directory 6, careers 4, eng_blog 3, press 2.
+
+**Takeaway:** employer is the most common shared-background signal and education is sparse, so matching must
+treat "unknown" as unknown and not as "no match". B2B SaaS is underrepresented, so the next 15 should lean on
+SaaS candidates from the shortlist. Check each one's own site first for acquisition or shutdown.
+

@@ -3,7 +3,7 @@
 This repo is built incrementally and pushed after every step. If you are a person or an AI agent picking this up:
 
 1. Read `docs/PLAN.md`: the **frozen** plan. §19–20 override earlier sections. Don't re-plan; build.
-2. Read `docs/EXPERIMENTS.md`: what was measured and decided about data sources (E1–E4).
+2. Read `docs/EXPERIMENTS.md`: what was measured and decided about data sources (E1–E5).
 3. Continue from the first unchecked item under **Status**. After each meaningful step: run the tests, update
    this file, commit (small commits, explicit file staging, **no AI attribution / Co-Authored-By lines**), push.
 
@@ -35,12 +35,12 @@ cd ../../.. && python -I docs/experiments/measure_datasets.py
 - [x] Dataset investigation with measured coverage (E4) → discovery = Arthaive (2024+) ∪ accelerator India set
 - [x] `backend/app/schema.sql` drafted (facts + fact_sources, email evidence dimensions, drafts.edited, deliveries
       idempotency, outreach, events)
-- [ ] **NEXT:** `backend/pipeline/shortlist.py`: merge the two discovery sets → filter (target sectors, not
-      exited/acquired, has website, Bengaluru first, seed→Series C) → `backend/data/shortlist.csv` with source refs
-- [ ] Pick the first 10 → `backend/data/curated/<slug>.json` (company product/sector/stage/city + founders with
-      derived education/employer facts, each fact with source URL + retrieved_at; `why_selected`)
-- [ ] `backend/pipeline/build.py` + validate → `backend/data/startups.json` (committed snapshot) → seed SQLite
-- [ ] Backend API (profile/CV with excerpts, matching, angles, composer, drafts/deliveries, outreach, data)
+- [x] `backend/pipeline/shortlist.py` -> `backend/data/shortlist.csv` (791 candidates, scored; see E4)
+- [x] First 10 curated in `backend/data/curated/<slug>.json` (`pipeline/dossier.py` helps gather facts per slug)
+- [x] `backend/pipeline/build.py` validates -> `backend/data/startups.json` -> `--seed` loads SQLite (E5)
+- [x] `backend/tests/test_pipeline.py` (11 tests). Run from `backend/`: `.venv/Scripts/python -m pytest`,
+      `.venv/Scripts/python -m ruff check app pipeline tests`
+- [ ] **NEXT:** Backend API (profile/CV with excerpts, matching, angles, composer, drafts/deliveries, outreach, data)
 - [ ] Frontend 5 screens (Background, Discover, Messages, Outreach, Data)
 - [ ] Expand dataset 10 → 25 → ~40
 - [ ] README, METHODOLOGY.md, WALKTHROUGH.md, screenshots, demo video (user)
