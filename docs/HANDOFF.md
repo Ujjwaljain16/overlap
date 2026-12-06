@@ -48,7 +48,7 @@ The first start creates `backend/data/overlap.db` (gitignored) from `backend/dat
 curated/imported data: `python -m pipeline.build --seed` (upserts companies, people and facts; leaves the user's
 profile, drafts and outreach alone).
 
-Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (144 on SQLite; the Postgres isolation test is skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
+Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (148 on SQLite; the 2 Postgres isolation tests are skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
 From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
 
 The API tests and the two-account isolation test can also run against Postgres: set `TEST_DATABASE_URL` (same
@@ -67,6 +67,8 @@ emptied before each test, so they never touch the real `public` tables.
 | `GROQ_API_KEY` | — | Groq key (free tier). Only in `.env` / host env |
 | `LLM_MODEL`, `LLM_BASE_URL`, `LLM_TIMEOUT_S` | `openai/gpt-oss-20b`, Groq URL, 30 | Overrides |
 | `AI_DAILY_LIMIT` | 800 | Global model calls per UTC day; past it, the template is used and says so |
+| `AI_USER_DAILY_LIMIT`, `AI_DEMO_DAILY_LIMIT` | 30, 10 | Hosted only: model calls per user per UTC day (demo sessions get less) |
+| `SEND_USER_DAILY_LIMIT` | 10 | Hosted only: real test emails per user per UTC day; past it, they stay in the outbox |
 | `DB_BACKEND` | sqlite | `sqlite` (local file) or `postgres` (uses `DATABASE_URL`) |
 | `DATABASE_URL` | — | Supabase **session pooler** URL (IPv4, port 5432). The direct `db.<ref>.supabase.co` host is IPv6-only and unreachable from this laptop and from Render |
 | `TEST_DATABASE_URL` | — | Runs `tests/test_api.py` against Postgres in schema `overlap_test` |
@@ -280,16 +282,20 @@ Done for submission on 5 Dec:
    sign-in works in a browser (lands back in the app). Still to click through: demo session, save demo with
    Google, test send to a confirmed email (records the recipient; real delivery waits for Brevo), two browsers
    isolated.
-8. **Sending + quotas:** ~~Brevo HTTPS transport~~ done (tests mock the API; no real send yet). Left: per-user
-   and global daily caps, per-user AI
-   quotas (lower for anonymous), per-user AI caches keyed by model/prompt/schema versions, delete-account
-   clears everything.
+8. **Sending + quotas:** ~~Brevo HTTPS transport~~ done (tests mock the API; no real send yet).
+   ~~Per-user daily limits~~ done: AI calls (`llm.for_user`, counted from the user's own `ai_calls` rows; demo
+   sessions get fewer) and real test emails (counted from their own deliveries; past the limit the email stays
+   in the outbox with the reason). ~~Delete account~~ done (`DELETE /api/account`, sidebar button): removes the
+   user's rows, unlinks their usage counters (`user_id = 'deleted'`), then deletes the `auth.users` row through
+   the owner connection. Left: a global cap on real sends (deliveries are hidden from other users by RLS, so it
+   needs a shared counter), per-user AI caches.
 9. **Deploy:** ~~Render blueprint~~ and ~~multi-site CORS~~ done (a clean `pip install -r requirements.txt` +
-   the blueprint's start command was run locally against Supabase). Left: the actual deploy, GitHub Actions (ruff, pytest,
-   tsc, oxlint, build), keep-alive ping, smoke script against the public URL.
-10. **Copy that becomes untrue when hosted:** the landing page says "Runs on your laptop. No accounts, no API
-    keys" and the FAQ says the CV "stays on your machine"; the get-started page says "Everything stays on this
-    computer". Update these, add a privacy page (which AI provider sees CV text), sign-in UI and a demo banner.
+   the blueprint's start command was run locally against Supabase). ~~GitHub Actions~~ done
+   (`.github/workflows/ci.yml`: ruff + pytest on 3.11; npm ci, oxlint, tsc + vite build on Node 22).
+   Left: the actual deploy, keep-alive ping, smoke script against the public URL.
+10. ~~Copy that becomes untrue when hosted~~ done: the landing FAQ, the pricing card and the get-started note
+    switch on `authEnabled` (hosted: stored in your account, CV text sent once to Groq to read it, daily AI
+    allowance, Delete account). Left: a separate privacy page and a demo banner, if time allows.
 11. **Hardening + E2E:** rate limits, logs without CV/email text, error states, full click-through on the
     hosted URL with two accounts, a fresh-clone `docker compose up` test (the local fallback submission).
 12. **Docs:** README, DEPLOY, METHODOLOGY (Approach, Data sourcing, Email-finding method, Matching and
