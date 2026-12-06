@@ -7,6 +7,11 @@ against facts, edits it, sends a **test** to their own inbox only, and tracks ou
 Deadline: **Mon 7 Dec 2026, 6 PM IST** (internal target 4 PM). Remote: `github.com/Ujjwaljain16/overlap`
 (private), branch `main`. The single-user local app as it was before the v3 work is tagged **`v2-local`**.
 
+**Live:** app https://overlap-jade.vercel.app · API https://overlap-api-tmdw.onrender.com/api/health.
+**Now (6 Dec):** hosted multi-user app is live and click-tested with a demo session; reviewer pieces done
+(README, screenshots, one-click sample profile, keep-awake). Email discovery v2 is being worked on from the
+other machine: pull before touching `pipeline/emails.py`, `pipeline/email_report.py` or the email docs.
+
 ## How to work on this repo
 1. Read `docs/PLAN_V3.md` (production plan; §9 order of work, §10 accounts, §12 AI layer). `docs/PLAN.md` is the
    frozen v2 plan; its §4 (email evidence) and §19–20 still hold where v3 doesn't override them.
@@ -215,6 +220,16 @@ notes, follow-up dates and a timeline. Test delivery never changes outreach stat
 React 19 + Vite + TS, plain CSS, hash routes: landing (`#`), get-started (`#start`), Background, Discover
 (table + dossier with signals, sources, email evidence), Messages (editor, facts used, origin label, test
 send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads accept PDF/DOCX/TXT.
+Onboarding has **Try a sample profile**: it pastes an invented CV (`SAMPLE_CV` in `pages/Start.tsx`, the same
+Asha Verma persona the tests use) and preselects AI + developer tools, early stage, so a reviewer sees ranked
+founders and a draft without sharing a CV.
+
+**Screenshots** (`docs/screenshots/`, used by the README) were taken from a local single-user run on a
+throwaway database: start the API with `DB_BACKEND=sqlite AUTH_MODE=none OVERLAP_DB=<tmp>.db`, move
+`frontend/.env.local` aside so the app runs without sign-in (in PowerShell, setting a variable to "" deletes it,
+so Vite would still read the file), load the sample profile through the API, create a few drafts, then
+`msedge --headless=new --window-size=1440,900 --virtual-time-budget=15000 --screenshot=<file> <url#route>`.
+Put `.env.local` back afterwards.
 
 ### API (all under `/api`)
 `GET|PUT|DELETE profile`, `POST profile/cv` (multipart `file`), `POST profile/text`,
@@ -301,9 +316,10 @@ Done for submission on 5 Dec:
     allowance, Delete account). Left: a separate privacy page and a demo banner, if time allows.
 11. **Hardening + E2E:** rate limits, logs without CV/email text, error states, full click-through on the
     hosted URL with two accounts, a fresh-clone `docker compose up` test (the local fallback submission).
-12. **Docs:** README, DEPLOY, METHODOLOGY (Approach, Data sourcing, Email-finding method, Matching and
-    personalisation, Tools and AI used, Tech stack and architecture, Costs, Limitations and trade-offs, Beyond
-    the product), WALKTHROUGH, screenshots.
+12. **Docs:** ~~README~~ done (live links, one-minute tryout, screenshots, architecture diagram, setup,
+    settings, deploy, checks, layout, limits). ~~Keep-awake~~ done (`.github/workflows/keep-awake.yml` pings
+    `/api/health` every 10 minutes). Left: METHODOLOGY as a Google Doc (9 headings), demo video, Tally
+    (answers in SUBMISSION.md); refresh the README's email section numbers if email discovery v2 changes them.
 
 Cut order if time runs short: Turnstile → LLM angle ranking → anonymous-to-Google linking → hosted deploy
 (submit local) → dataset growth. Never cut: email discovery report, grounded AI emails with checker and
