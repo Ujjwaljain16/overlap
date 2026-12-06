@@ -161,6 +161,25 @@ def seed(conn: sqlite3.Connection, companies: list[dict]) -> None:
                 person_id = conn.execute("SELECT id FROM people WHERE slug=?", (p["slug"],)).fetchone()[0]
                 identity = [{"kind": "identity", "value": f"{p['role']} at {c['name']}", "sources": p["sources"]}]
                 put_facts("person", person_id, identity + p["facts"], source_ids)
+        seed_email_summaries(conn)
+
+
+def seed_email_summaries(conn: sqlite3.Connection) -> int:
+    """Load the committed, redacted email-discovery summaries (pipeline.emails writes them), matched by slug."""
+    path = DATA / "email_summaries.json"
+    if not path.exists():
+        return 0
+    n = 0
+    for slug, s in json.loads(path.read_text(encoding="utf-8")).items():
+        row = conn.execute("SELECT id FROM people WHERE slug = ?", (slug,)).fetchone()
+        if not row:
+            continue
+        conn.execute("INSERT INTO email_summaries(person_id, best_label, redacted, summary) VALUES (?, ?, ?, ?) "
+                     "ON CONFLICT(person_id) DO UPDATE SET best_label = excluded.best_label, "
+                     "redacted = excluded.redacted, summary = excluded.summary",
+                     (row[0], s["best_label"], s["redacted"], json.dumps(s["summary"], ensure_ascii=False)))
+        n += 1
+    return n
 
 
 def main(argv: list[str]) -> None:
@@ -168,7 +187,8 @@ def main(argv: list[str]) -> None:
     snapshot = {"attribution": "Facts curated by Overlap from the cited pages. Funding-round facts via Arthaive "
                                "(CC BY-SA 4.0). Discovery via Startup Portfolios API.",
                 "companies": companies}
-    (DATA / "startups.json").write_text(json.dumps(snapshot, indent=1, ensure_ascii=False), encoding="utf-8")
+    # bytes, not write_text: on Windows write_text turns every line ending into CRLF
+    (DATA / "startups.json").write_bytes(json.dumps(snapshot, indent=1, ensure_ascii=False).encode("utf-8"))
     print(json.dumps(coverage(companies), indent=1))
     if "--seed" in argv:
         from app.config import load_settings

@@ -205,9 +205,12 @@ def classify(run: CompanyRun, founders: list[dict]) -> list[dict]:
             level = "published"
         else:
             order = ([convention] if convention else []) + [p for p in PATTERNS if p != convention]
+            seen: set[str] = set()
             for rank, p in enumerate(order):
                 local = local_for(p, first, last)
-                if local:
+                # Two conventions can give the same address (one-word names): keep the higher-ranked one.
+                if local and local not in seen:
+                    seen.add(local)
                     supported = p == convention
                     candidates.append({"address": f"{local}@{run.domain}", "published": "no",
                                        "pattern": "supported" if supported else "guess", "rank": rank,
@@ -242,6 +245,22 @@ def store(conn: sqlite3.Connection, run: CompanyRun, results: list[dict]) -> Non
                         "source": best["evidence"].get("source") if best else None})))
 
 
+SUMMARIES = Path(__file__).resolve().parent.parent / "data" / "email_summaries.json"
+
+
+def export_summaries(conn: sqlite3.Connection, path: Path = SUMMARIES) -> int:
+    """Write the redacted per-founder summaries (label, `a•••@domain`, domain/MX facts) keyed by founder slug.
+
+    This file is committed so a fresh clone and the hosted app show the discovery results. Full addresses
+    stay in email_findings in the local database and never leave it."""
+    rows = conn.execute("SELECT p.slug, s.best_label, s.redacted, s.summary FROM email_summaries s "
+                        "JOIN people p ON p.id = s.person_id ORDER BY p.slug").fetchall()
+    data = {r["slug"]: {"best_label": r["best_label"], "redacted": r["redacted"], "summary": json.loads(r["summary"])}
+            for r in rows}
+    path.write_bytes((json.dumps(data, indent=1, ensure_ascii=False) + "\n").encode("utf-8"))
+    return len(data)
+
+
 def _json(obj: object) -> str:
     return json.dumps(obj, ensure_ascii=False)
 
@@ -272,6 +291,7 @@ def main(argv: list[str]) -> None:
     elapsed = time.perf_counter() - started
     if tmp:
         tmp.cleanup()
+    export_summaries(conn)
     from pipeline.email_report import write_report
     path = write_report(runs, all_results, requests=requests, elapsed=elapsed, cold=cold,
                         ran_at=datetime.now(UTC).isoformat(timespec="seconds"))

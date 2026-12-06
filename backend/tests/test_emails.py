@@ -55,3 +55,39 @@ def test_role_addresses_are_not_mistaken_for_founders():
 def test_single_word_names_only_use_the_first_name_pattern():
     assert match_pattern("prajwal", "Prajwal") == "first"
     assert match_pattern("p.x", "Prajwal") is None
+
+
+def test_summaries_round_trip_without_full_addresses(tmp_path, monkeypatch):
+    """The committed summaries file carries only redacted addresses, and a fresh database is seeded from it."""
+    import json
+
+    import pipeline.build as build
+    from app.db import connect, init_db
+    from pipeline.emails import export_summaries
+    from tests.test_pipeline import GOOD
+
+    conn = connect(":memory:")
+    init_db(conn)
+    build.seed(conn, [GOOD])
+    pid = conn.execute("SELECT id FROM people WHERE slug = 'a-b'").fetchone()[0]
+    conn.execute("INSERT INTO email_summaries(person_id, best_label, redacted, summary) VALUES (?, ?, ?, ?)",
+                 (pid, "published", redact("ab@acme.example"), json.dumps({"domain": "acme.example", "mx": "ok"})))
+    out = tmp_path / "email_summaries.json"
+    assert export_summaries(conn, out) == 1
+    text = out.read_text(encoding="utf-8")
+    assert "ab@acme.example" not in text and "a•••@acme.example" in text
+
+    monkeypatch.setattr(build, "DATA", tmp_path)
+    fresh = connect(":memory:")
+    init_db(fresh)
+    build.seed(fresh, [GOOD])
+    row = fresh.execute("SELECT best_label, redacted FROM email_summaries").fetchone()
+    assert tuple(row) == ("published", "a•••@acme.example")
+
+
+def test_initial_surnames_do_not_repeat_candidates():
+    # "Aakash N S": 'flast' and 'firstl' patterns both give "as"-style collisions; the DB key is (person, address)
+    run = CompanyRun("jovian", "jovian.example", mx="ok")
+    [r] = classify(run, [{"id": 1, "name": "Aakash N S"}])
+    addresses = [c["address"] for c in r["candidates"]]
+    assert len(addresses) == len(set(addresses))
