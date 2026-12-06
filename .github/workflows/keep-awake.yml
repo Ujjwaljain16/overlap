@@ -1,0 +1,15 @@
+name: keep-awake
+
+# Render's free plan sleeps after 15 idle minutes and takes about a minute to wake. A light health check every
+# 10 minutes keeps the API warm for reviewers (one always-on free service fits in the 750 free hours a month).
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - run: curl -fsS --max-time 120 --retry 2 https://overlap-api-tmdw.onrender.com/api/health
