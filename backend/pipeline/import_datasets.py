@@ -57,6 +57,12 @@ def clean_url(url: str) -> str:
     return urlunparse(("https", p.netloc, p.path.rstrip("/"), "", "", ""))
 
 
+def person_name(name: str) -> str:
+    """'SAMAY JAIN' / 'shubham sharma' -> 'Samay Jain' / 'Shubham Sharma'; mixed case ('Aakash N S') is kept."""
+    name = " ".join(name.split())
+    return name.title() if name.isupper() or name.islower() else name
+
+
 def slugify(name: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", name.lower()).strip("-")
 
@@ -197,8 +203,8 @@ def to_record(key: str, c: dict) -> dict | None:
         seen.add(pslug)
         pfacts = [{"kind": "education", "value": e, "sources": src} for e in education_in(f["bio"])]
         pfacts += [{"kind": "employer", "value": e, "sources": src} for e in employers_in(f["bio"], c["name"])]
-        people.append({"slug": pslug, "name": f["name"], "role": f["role"][:60] or "Founder", "sources": src,
-                       "facts": pfacts})
+        people.append({"slug": pslug, "name": person_name(f["name"]), "role": f["role"][:60] or "Founder",
+                       "sources": src, "facts": pfacts})
 
     parts = [", ".join(sectors), (f"{rnd['stage']} {rnd['date'][:7]}" if rnd else c.get("program", "")), city]
     return {"slug": slug, "name": c["name"], "website": c["website"], "tier": "imported",

@@ -86,14 +86,29 @@ One retry with the errors; if it still fails, a deterministic template is used, 
 
 ## Founder email discovery
 
-No paid tools, nothing sent, no mailbox probing. For each company: read up to 14 of its own pages (home, about,
-team, contact, careers, privacy, `security.txt`) honouring robots.txt, extract on-domain addresses (plain,
-`mailto:`, Cloudflare-obfuscated, `name [at] domain`), match addresses to founders by naming convention (one
-co-founder's published address reveals the convention for the rest), and check MX once per domain.
+Founders rarely publish their address on the website, but their company's own infrastructure gives it away.
+For each company, with no paid tools, nothing sent and no mailbox probing:
+- **Official pages** (up to 20): home, about, team, contact, careers, privacy, terms, legal, press,
+  `security.txt` and the **Grievance Officer** notice India's IT Rules require.
+- **The company's own DNS:** the **DMARC** report mailbox (`_dmarc.<domain>`), the SOA contact, and MX.
+- **Gravatar:** the top guesses are hashed and looked up. Gravatar only shows an avatar for an address its
+  owner verified, so a hit proves the mailbox is real.
 
-Results on all 90 companies / 204 founders, the cost per 1,000 founders, and why the yield is what it is are in
-[docs/EMAIL_REPORT.md](docs/EMAIL_REPORT.md) and METHODOLOGY §3 and §7. Full addresses stay in the local,
-gitignored database; the repo shows redacted forms only (`p•••@signoz.io`).
+Addresses are matched to founders by naming convention (one co-founder's address reveals it for the rest).
+Each founder gets the strongest honest label:
+- published
+- registered
+- pattern supported
+- domain OK
+- no mail routing
+
+**On all 204 founders, evidence above "domain OK" went from 8 (pages only) to 30 (15%)**: DMARC alone found 7
+founders. A cold run takes 6 minutes, because 8 companies run in parallel and each site still gets one request
+a second.
+
+Details, the hand check and the cost per 1,000 founders are in [docs/EMAIL_REPORT.md](docs/EMAIL_REPORT.md),
+METHODOLOGY §3 and §7, and EXPERIMENTS E8. Full addresses stay in the local, gitignored database; the repo
+shows redacted forms only (`p•••@signoz.io`).
 
 ## Architecture
 
@@ -172,7 +187,7 @@ On Windows, use `.venv\Scripts\` where these say `.venv/bin/`.
 
 ```bash
 cd backend
-.venv/bin/python -m pytest -q        # 148 tests on SQLite; 2 Postgres isolation tests need TEST_DATABASE_URL
+.venv/bin/python -m pytest -q        # 158 tests on SQLite; 2 Postgres isolation tests need TEST_DATABASE_URL
 .venv/bin/ruff check .
 .venv/bin/python -m scripts.persona_eval    # ranking quality on three personas (EXPERIMENTS E6)
 .venv/bin/python -m scripts.ai_eval         # AI email quality on 30 pairs (EXPERIMENTS E7; needs GROQ_API_KEY)

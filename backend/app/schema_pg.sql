@@ -220,6 +220,13 @@ BEGIN
         WITH CHECK (user_id = nullif(current_setting('app.user_id', true), ''));
 END $$;
 
--- Databases created before the Brevo transport existed: widen the transport check in place.
-ALTER TABLE deliveries DROP CONSTRAINT IF EXISTS deliveries_transport_check;
-ALTER TABLE deliveries ADD CONSTRAINT deliveries_transport_check CHECK (transport IN ('capture', 'smtp', 'brevo'));
+-- Databases created before the Brevo transport existed: widen the transport check, once.
+DO $$
+BEGIN
+    IF EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'deliveries_transport_check'
+               AND pg_get_constraintdef(oid) NOT LIKE '%brevo%') THEN
+        ALTER TABLE deliveries DROP CONSTRAINT deliveries_transport_check;
+        ALTER TABLE deliveries ADD CONSTRAINT deliveries_transport_check
+            CHECK (transport IN ('capture', 'smtp', 'brevo'));
+    END IF;
+END $$;

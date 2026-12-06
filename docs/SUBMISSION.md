@@ -24,35 +24,60 @@ How it was sourced:
 
 ## Founder emails
 
-**Method (no paid tools, nothing sent, no mailbox probing):**
-1. Read up to 14 pages on each company's own domain (home, about, team, contact, careers, privacy policy,
-   security.txt), honouring robots.txt at one request per second per host.
-2. Extract on-domain addresses (plain, `mailto:`, Cloudflare-obfuscated, "name [at] domain").
-3. Match an address to a founder by naming convention. A founder's published address also reveals the
-   convention for their co-founders.
-4. Do one MX lookup per domain to see whether it receives mail and which provider hosts it.
-5. Label each founder with the strongest evidence that exists: **published**, **pattern supported**, **domain
-   OK (mailbox unknown)**, **no mail routing**, or **unknown**. The app shows the label and what it does and
-   doesn't prove; full addresses stay in the local database, and the repo shows redacted forms only.
+**The idea:** founders rarely publish their address on the website, but their company's own infrastructure
+gives it away. Every source below is public by design, nothing is sent, and no mail server is probed.
+
+**Method (free tools only):**
+1. **Official pages:** up to 20 per company (home, about, team, contact, careers, privacy, terms, legal,
+   **Grievance Officer** pages, which India's IT Rules make companies publish, press, `security.txt`).
+   robots.txt honoured, one request per second per site.
+2. **The company's own DNS:**
+   - **DMARC records** (`_dmarc.<domain>`): companies name the mailbox that receives their email-authentication
+     reports, and at small startups that is often a founder. This was the best single source.
+   - **SOA zone contact.**
+   - **MX lookup:** does the domain take mail, and which provider hosts it.
+3. **Match addresses to founders** by naming convention. A founder's address reveals the convention for
+   co-founders; staff addresses (often from DMARC) order the guesses when no founder address exists.
+4. **Gravatar confirmation:** the top guesses are hashed (SHA-256) and looked up on Gravatar's public API.
+   Gravatar only shows an avatar for an address its owner verified, so a hit proves the mailbox is real. Only
+   the hash leaves the machine.
+5. **Label each founder with the strongest evidence that exists:**
+   - **published**
+   - **registered**
+   - **pattern supported**
+   - **domain OK (mailbox unknown)**
+   - **no mail routing**
+   - **unknown**
+
+   The app shows what each label does and doesn't prove. Full addresses stay in the local database; the repo
+   shows redacted forms only.
 
 **Result on the real sample (all 90 companies, 204 founders, cold run):**
-- 454 official pages read (14 skipped because robots.txt disallows them); 139 on-domain addresses found, 97 of
-  them role inboxes (hello@, careers@).
-- **Published: 5 founders (2%)**, at SigNoz, Cardboard, Kailash Labs and Retape. **Pattern supported: 3 (1%)**.
-- **Domain OK, mailbox unknown: 194 (95%)**: the domain receives mail (89 of 90 do; 79 on Google Workspace),
-  and the app shows convention-based guesses clearly labelled as guesses. **No mail routing: 2.**
-- Every published match was checked by hand. Three are first-name addresses used as the company contact; the
-  name fits a founder, but the full name isn't beside the address, so the report calls identity likely, not
-  proven.
+- **30 founders (15%) have evidence stronger than "domain OK"**, up from 8 (4%) with pages alone:
+  - **published 13:** official page 5, DMARC 7, SOA 1;
+  - **registered via Gravatar 6;**
+  - **pattern supported 11.**
+- 16 founders have a shared founders' inbox (`founders@`) shown as an alternative route.
+- 172 are "domain OK" (89 of 90 domains receive mail; 79 on Google Workspace), and the app shows clearly
+  labelled guesses. 2 have no mail routing.
+- Every published and registered match was checked by hand. Most are first-name addresses: likely the founder,
+  not proven, because a namesake employee is possible.
+- Tried and dropped:
+  - **RDAP/WHOIS:** privacy-redacted.
+  - **keys.openpgp.org:** rate-limited, zero hits.
+  - **GitHub commit emails:** they work, but GitHub's Acceptable Use Policy forbids using them for unsolicited
+    email or recruiting.
 - Full report with per-company (redacted) results: [EMAIL_REPORT.md](EMAIL_REPORT.md).
 
-**Cost per 1,000 founders:** about **7,700 HTTP requests and 1.9 hours of machine time, ₹0**, measured on
-this run (1,579 requests, 90 DNS lookups, 1,370 s for 204 founders). Per 1,000 founders *with* evidence
-stronger than "domain OK" it is about 197,000 requests, because the yield is low; that second number is the
-honest one. Human review time per founder wasn't measured.
+**Cost per 1,000 founders:** about **17,000 HTTP requests and 0.5 hours wall-clock, ₹0**, measured on the
+final run (3,476 requests, 270 DNS lookups, 372 s for 204 founders, 8 companies in parallel).
+- **Per 1,000 founders *with* evidence stronger than "domain OK":** about 116,000 requests, down from 197,000
+  before DNS and Gravatar.
+- **Human review time per founder:** not measured.
 
 A commercial finder (e.g. Hunter, about $0.017 per found email on the yearly Starter plan) would only be
-worth paying for the founders this free pass leaves at "domain OK". See METHODOLOGY §7.
+worth paying for the ~85% this free pass leaves at "domain OK": at most about $14.50 per 1,000 founders. See
+METHODOLOGY §7.
 
 ## Safety
 Every send goes to the user's own test inbox; the recipient is fixed on the server. No founder was emailed.

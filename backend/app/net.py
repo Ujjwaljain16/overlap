@@ -10,6 +10,7 @@ import hashlib
 import ipaddress
 import json
 import socket
+import threading
 import time
 from dataclasses import dataclass
 from datetime import UTC, datetime
@@ -28,7 +29,13 @@ MIN_INTERVAL_S = 1.0
 
 CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache"
 API_ALLOWLIST = ("https://en.wikipedia.org/w/api.php?", "https://www.wikidata.org/w/api.php?",
-                 "https://query.wikidata.org/sparql?")
+                 "https://query.wikidata.org/sparql?",
+                 "https://gravatar.com/avatar/")  # public avatar API, looked up by hash (pipeline.emails)
+
+
+# Hosts built for high-volume API traffic get a shorter, still gentle interval. Gravatar is a global avatar CDN
+# serving every page that shows an avatar; five lookups a second is far below normal page-load traffic.
+HOST_INTERVAL_S = {"gravatar.com": 0.2}
 
 
 class FetchError(Exception):
@@ -68,6 +75,10 @@ class Fetcher:
         self.cache_dir = cache_dir
         self.use_cache = use_cache
         self._last_hit: dict[str, float] = {}
+        # Thread-safe politeness: one lock per host, held across the wait, so parallel workers crawling different
+        # companies run at full speed while any one host still sees at most one request per MIN_INTERVAL_S.
+        self._host_locks: dict[str, threading.Lock] = {}
+        self._locks_guard = threading.Lock()
         self._robots: dict[str, RobotFileParser | None] = {}
         self.requests_made = 0
         self.client = httpx.Client(
@@ -86,10 +97,13 @@ class Fetcher:
         self.close()
 
     def _throttle(self, host: str) -> None:
-        wait = MIN_INTERVAL_S - (time.monotonic() - self._last_hit.get(host, 0.0))
-        if wait > 0:
-            time.sleep(wait)
-        self._last_hit[host] = time.monotonic()
+        with self._locks_guard:
+            lock = self._host_locks.setdefault(host, threading.Lock())
+        with lock:
+            wait = HOST_INTERVAL_S.get(host, MIN_INTERVAL_S) - (time.monotonic() - self._last_hit.get(host, 0.0))
+            if wait > 0:
+                time.sleep(wait)
+            self._last_hit[host] = time.monotonic()
 
     def _raw_get(self, url: str) -> tuple[int, str, str]:
         """GET with manual, re-validated redirects. Returns (status, final_url, body)."""
@@ -97,7 +111,8 @@ class Fetcher:
         for _ in range(MAX_REDIRECTS + 1):
             assert_public_https(current)
             self._throttle(urlparse(current).hostname or "")
-            self.requests_made += 1
+            with self._locks_guard:
+                self.requests_made += 1
             resp = self.client.get(current)
             if resp.is_redirect and "location" in resp.headers:
                 current = urljoin(current, resp.headers["location"])

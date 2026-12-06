@@ -53,7 +53,7 @@ The first start creates `backend/data/overlap.db` (gitignored) from `backend/dat
 curated/imported data: `python -m pipeline.build --seed` (upserts companies, people and facts; leaves the user's
 profile, drafts and outreach alone).
 
-Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (148 on SQLite; the 2 Postgres isolation tests are skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
+Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (158 on SQLite; the 2 Postgres isolation tests are skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
 From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
 
 The API tests and the two-account isolation test can also run against Postgres: set `TEST_DATABASE_URL` (same
@@ -152,15 +152,34 @@ understated until the labels are extended (label first, then look at the ranking
     detail inside a grounded clause remains the main risk; the user reviews every draft.
 
 ### Founder email discovery (`pipeline/emails.py`, `pipeline/email_report.py`)
-- Official pages only (home, about, team, contact, careers, privacy policy, security.txt + matching links),
-  addresses from text, `mailto:`, Cloudflare-obfuscated and `name [at] domain` forms, kept only on the company
-  domain; founder match by naming convention; a published founder address reveals the convention for
-  co-founders; MX lookup. Levels: published › pattern supported › domain OK (mailbox unknown) › no mail routing
-  › unknown. No SMTP probing, nothing sent. Addresses stay in the local DB; the dossier shows a redacted address
-  and what the level does and doesn't prove.
-- Last cold run (`--cold`, before the dataset grew to 90): 10 companies / 23 founders, 186 requests, 200 s;
-  2 published (both SigNoz founders, checked by hand), 21 domain-OK; all 10 domains on Google Workspace.
-  `docs/EMAIL_REPORT.md` has the numbers and cost per 1,000 with three denominators.
+- **Sources, in order:**
+  - **Official pages:** up to 20 (home, about, team, contact, careers, privacy, terms, legal, grievance, press,
+    security.txt, plus matching links).
+  - **The company's own DNS:** `dns_addresses()` reads DMARC rua/ruf in `_dmarc.<domain>` TXT and the SOA rname.
+  - **MX:** retried on timeout.
+  - **Gravatar:** `confirm_registered()` hashes up to 6 candidates (SHA-256, `d=404`) through
+    `Fetcher.get_api`; `gravatar.com` is in `API_ALLOWLIST`.
+- **Matching:** addresses from text, `mailto:`, Cloudflare and `name [at] domain` forms, kept only on the company
+  domain, `+tags` dropped. A founder match by convention reveals the convention for co-founders.
+  `convention_hint()` orders guesses from unnamed staff addresses (the label stays domain OK).
+  `founders@`/`ceo@` is stored as `shared_inbox` in the summary.
+- **Levels:** published › registered › pattern supported › domain OK (mailbox unknown) › no mail routing ›
+  unknown. `registered` lives only in `best_label` and the candidate's evidence (`registered: gravatar`). The
+  `pattern` column keeps its old CHECK values, so no migration is needed.
+- **Safety:** no SMTP probing, nothing sent. Addresses stay in the local DB; `data/email_summaries.json`
+  (committed) has redacted forms only.
+- **Running:** companies run in parallel (`WORKERS = 8`); `Fetcher._throttle` holds a per-host lock, so each site
+  still sees one request a second (`HOST_INTERVAL_S` gives gravatar.com 0.2 s).
+- **Last cold run (6 Dec, all 90 companies / 204 founders):**
+  - 3,476 requests, 270 DNS lookups, 372 s;
+  - published 13 (page 5, DMARC 7, SOA 1), registered 6, pattern supported 11, domain OK 172, no mail 2,
+    unknown 0;
+  - all hand-checked (EMAIL_REPORT "Hand check"; regenerating the report overwrites that section, so re-add it).
+- **Rejected sources (E8):**
+  - RDAP: privacy proxies.
+  - keys.openpgp.org: 429s, no hits.
+  - GitHub commit emails: GitHub's AUP forbids this use.
+  - foundersemail.xyz: NXDOMAIN; .com unresponsive.
 - Contact datasets measured (E11 numbers, not yet written into EXPERIMENTS.md): Koushith/YC-startups lists an
   email for 28/208 Indian companies, mostly role inboxes, none matching our founder-level findings on the 4
   overlapping companies; RummageLabs S2024 has 0 Indian companies.
@@ -255,6 +274,28 @@ Done for submission on 5 Dec:
 - Email discovery over all 90 companies; redacted summaries exported to `data/email_summaries.json` (committed)
   and seeded by `pipeline.build`. Fixed a crash when two conventions give the same address ("Aakash N S").
 - README at the repo root; METHODOLOGY numbers refreshed; `docs/SUBMISSION.md` has the Tally answers.
+
+Done on 6 Dec:
+- Email discovery v2 (above): 8 → 30 founders above "domain OK"; parallel run 1,370 s → 372 s. E8 in
+  EXPERIMENTS; METHODOLOGY §3/§7/§8, SUBMISSION, README and EMAIL_REPORT updated.
+- Dossier email section says where the evidence came from (page, DMARC, SOA, Gravatar), the staff convention
+  hint and a shared founders' inbox; Data page uses readable labels.
+- Fixes from a full live browser run:
+  - removing an interest on the check step also drops it from "Outside work";
+  - duplicate and lowercase chips;
+  - "a final-year CS student" / "an SDE internship";
+  - subjects no longer claim "Kubernetes engineer" or "Built Kubernetes";
+  - "Your next 10" is one founder per company;
+  - "sent" sets a 5-day follow-up, and a reply clears it;
+  - status menus in pipeline order;
+  - the draft list shows the real status;
+  - the test outbox shows the decoded message;
+  - no "hand-curated" claim for imported companies;
+  - the founders table fits phones;
+  - import normalises ALL-CAPS/lowercase names.
+- **Bug:** `MAIL_TRANSPORT=brevo` test sends failed the deliveries CHECK (only capture/smtp). Both schemas now
+  allow brevo; `_widen_transport_check()` rebuilds old SQLite tables keeping rows; Postgres re-adds the
+  constraint on startup.
 
 ## What's left to be production-ready end to end
 

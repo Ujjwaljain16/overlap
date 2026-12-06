@@ -81,38 +81,71 @@ Finding an address, finding evidence for it and verifying that a mailbox exists 
 single "verified" badge would blur them, so Overlap keeps them apart and labels each founder with the strongest
 evidence it actually has.
 
+**The idea.** Founders of small startups rarely put their address on the website, but they leave it in
+places nobody thinks of as publication: the company's own DNS records, a legally required Grievance Officer
+notice, and public services they signed up to with their work address. Each of these can be read without
+scraping anyone's terms and without touching a mail server.
+
 **Pipeline (offline, `python -m pipeline.emails`):**
-1. **Official pages only.** Up to 14 pages per company on its own domain: home, about, team, contact, careers,
-   privacy policy, `security.txt`, plus matching links from the home page. robots.txt is honoured, one request
-   per second per host, and the fetcher refuses non-public addresses.
-2. **Extract addresses** from text, `mailto:` links, Cloudflare-obfuscated addresses and "name [at] domain"
-   forms; keep only addresses on the company's own domain.
-3. **Match to founders** by naming convention (`first@`, `first.last@`, `flast@`, …). A founder's own published
-   address also reveals the convention for their co-founders.
-4. **DNS:** an MX lookup per domain (does it receive mail, and which provider hosts it).
-5. **Label honestly:**
+1. **Official pages.** Up to 20 pages per company on its own domain: home, about, team, contact, careers,
+   privacy, terms, legal, grievance and press pages, `security.txt`, plus matching links from the home page.
+   India's IT Rules 2021 make platforms name a Grievance Officer with contact details, which at a small startup
+   is often a founder. robots.txt is honoured, one request per second per host, and the fetcher refuses
+   non-public addresses.
+2. **The company's own DNS.** Three lookups per domain:
+   - **MX:** does the domain receive mail, and which provider hosts it.
+   - **DMARC** (`_dmarc.<domain>` TXT): the company names the mailbox that receives its mail-authentication
+     reports. At a ten-person startup the founder who set up Google Workspace usually points it at themselves.
+     This was the single best source: 7 founders, and a `founders@` inbox at others.
+   - **SOA:** the zone's contact address, occasionally a founder.
+3. **Extract and match.** Addresses from text, `mailto:` links, Cloudflare-obfuscated addresses, "name [at]
+   domain" forms and the DNS records; only the company's own domain is kept; `+tags` are dropped. An address
+   that fits a founder's name under a known convention (`first@`, `first.last@`, `flast@`, …) is that founder's
+   published address and reveals the convention for co-founders.
+4. **Staff convention hint.** When no founder address exists but staff addresses do (often from DMARC), their
+   shape (`first.last`, `first`) orders the guesses. The label stays "domain OK": a hint about other people's
+   mailboxes isn't evidence about this one.
+5. **Gravatar confirmation.** For founders still without evidence, up to 6 candidate addresses are hashed
+   (SHA-256) and looked up on Gravatar's public avatar API with `d=404`. Gravatar only serves an avatar for an
+   address its owner verified, so a hit proves the mailbox is real without contacting the company's mail
+   server. Only the hash leaves the machine.
+6. **Label honestly:**
 
 | Label | What it proves | What it doesn't |
 |---|---|---|
-| Published | The founder's own address is on an official page (linked, dated) | That they still read it |
+| Published | The founder's own address is on an official page (linked, dated) or in the company's own DNS | That they still read it |
+| Registered | A Gravatar account exists for this exact address, so the mailbox is real | That the owner is the founder (a namesake is possible) |
 | Pattern supported | A co-founder's published address shows the convention | That this mailbox exists |
 | Domain OK, mailbox unknown | The domain receives mail | Anything about this address |
 | No mail routing / Unknown | No MX records / DNS failed | Where they get email |
 
+The dossier also shows a shared founders' inbox (`founders@`, `ceo@`) when the company has one (16 founders),
+since that reaches a founder even when their own address is unknown.
+
 **Result on the real sample** (cold run, every page fetched live: all 90 companies, all 204 founders; full
 report in `docs/EMAIL_REPORT.md`):
-- 454 pages read, 620 skipped (14 by robots.txt; the rest 404s, off-site redirects or errors). 139 on-domain
-  addresses found, 97 of them role inboxes (hello@, careers@, privacy@).
-- **5 founders published (2%)** and **3 pattern supported (1%)**.
-  - SigNoz (2): on the about page, and one founder is named as Privacy Officer in the privacy policy, a useful
-    Indian-specific source.
-  - Cardboard, Kailash Labs and Retape (1 each, plus 3 co-founders by pattern): a first-name address used as
-    the company's contact (site footer, "write to …", security.txt). I checked each page by hand: the first
-    name matches a founder and nobody else on the known team, but the founder's full name isn't next to the
-    address, so identity is likely, not proven. A stricter rule (name beside the address) would move these
-    three to "pattern supported".
-- **194 founders domain-OK only (95%)**; 2 have no mail routing. 89 of 90 domains receive mail: Google
-  Workspace 79, Microsoft 365 4, Zoho 2, other 4.
+
+| | Before (pages + MX only) | Now |
+|---|---|---|
+| Published | 5 | **13** (official page 5, DMARC 7, SOA 1) |
+| Registered (Gravatar) | — | **6** |
+| Pattern supported | 3 | **11** |
+| **Above "domain OK"** | **8 (4%)** | **30 (15%)** |
+| Domain OK / no mail routing / unknown | 194 / 2 / 0 | 172 / 2 / 0 |
+| Wall-clock time | 1,370 s (one company at a time) | 372 s (8 companies in parallel) |
+
+- 620 pages read, 217 on-domain addresses found (115 role inboxes), 59 of them from DNS rather than pages.
+- Every published and registered match was checked by hand (EMAIL_REPORT, "Hand check"). Most are first-name
+  addresses: the first name fits a founder and nobody else on the known team, but a namesake employee is
+  possible, so the report calls identity likely, not proven.
+- 89 of 90 domains receive mail: Google Workspace 79, Microsoft 365 4, Zoho 2, other 4.
+
+**Tried and dropped** (EXPERIMENTS E8):
+- **RDAP/WHOIS:** registrars return privacy-proxy addresses only.
+- **keys.openpgp.org:** 527 of 586 lookups were rate-limited and none of the rest had a key; not worth the load
+  on a volunteer-run service.
+- **GitHub commit metadata:** it works technically (a spike found a founder's address), but GitHub's
+  Acceptable Use Policy forbids using its data for unsolicited email or for recruiters, which is this exact use.
 
 **What I deliberately didn't do:**
 - **SMTP mailbox probing.** Many servers accept every address or rate-limit probes, home connections usually
@@ -122,9 +155,9 @@ report in `docs/EMAIL_REPORT.md`):
 
 Individual addresses stay in the local database; the repo and the UI show redacted forms (`p•••@signoz.io`).
 
-**Honest takeaway.** Founders of these companies rarely publish a personal address (2–4% here; 9% on the first
-10-company sample, which happened to include SigNoz). A source-based
-method gives high-confidence results for a few founders and an honest "domain only" for the rest. That residual
+**Honest takeaway.** Founders rarely publish a personal address on their website (5 of 204 here), but the
+company's own infrastructure gives away more: DNS and Gravatar nearly quadrupled the founders with real
+evidence (8 → 30). The other 85% still get an honest "domain only". That residual
 is where a commercial finder earns its money (see Costs). A 30-founder comparison against Hunter's free tier
 (E10) is the next experiment; it isn't run yet.
 
@@ -239,7 +272,7 @@ Offline pipeline: import datasets → curate → validate → seed · fetch offi
 - **Fetching:** the fetcher re-checks every redirect, refuses private addresses, caps response size, honours
   robots.txt and caches pages on disk.
 - **AI usage log:** `ai_calls` records only the model, outcome, latency and tokens; never prompt or output text.
-- **Tests:** 144 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
+- **Tests:** 158 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
   email discovery and the API (including "a client-supplied recipient is ignored").
 - **Hosted mode (built, not deployed):** Supabase Postgres with row-level security and Google sign-in plus anonymous demo
   sessions; a static frontend host and a container for the API; an HTTPS email API, because Render's free tier
@@ -252,16 +285,18 @@ Offline pipeline: import datasets → curate → validate → seed · fetch offi
 
 **What it costs to run today: ₹0.** Free datasets, free inference tiers, local SQLite, no paid service.
 
-**Founder email discovery, per 1,000 founders** (from the cold run: 1,579 HTTP requests, 90 DNS lookups and
-1,370 s for 204 founders at 90 companies):
+**Founder email discovery, per 1,000 founders** (from the final cold run: 3,476 HTTP requests including
+Gravatar lookups, 270 DNS lookups and 372 s wall-clock for 204 founders at 90 companies, 8 companies in
+parallel):
 
 | Per 1,000 … | Requests | Machine time | Money |
 |---|---|---|---|
-| founders processed | ~7,700 | ~1.9 h (mostly the polite one-request-per-second wait; parallel across companies) | ₹0 |
-| founders with ≥ pattern-supported evidence | ~197,000 (only 8 of 204 qualified) | — | ₹0 |
+| founders processed | ~17,000 | ~0.5 h wall-clock (each site still at one request per second) | ₹0 |
+| founders with ≥ pattern-supported evidence | ~116,000 (30 of 204 qualified) | — | ₹0 |
 
-The second row is the honest one: a cheap per-founder cost hides a low yield. **Not yet measured:** human review
-time per founder, which is the real cost of this method and must be timed before quoting a labour figure.
+The second row is the honest one: a cheap per-founder cost hides a low yield. It fell from ~197,000 before DNS
+and Gravatar were added, because the yield rose faster than the request count. **Not yet measured:** human
+review time per founder, which is the real cost of this method and must be timed before quoting a labour figure.
 
 **Commercial comparison** (official pricing pages, checked 5 Dec 2026, before tax):
 
@@ -272,11 +307,11 @@ time per founder, which is the real cost of this method and must be timed before
 | ZeroBounce | 100 free validations/month with a business-domain signup; pay-as-you-go from $39 for 2,000 | Verification only, not finding |
 
 **Hybrid model.** Run the free source-based method first, then send only unresolved founders to a paid finder.
-- At this sample's yield, about 960 of every 1,000 founders would go to the finder.
-- On Hunter Starter billed yearly (about $0.017 per credit), that costs at most about **$16.30** in credits per
+- At this sample's yield, about 850 of every 1,000 founders would go to the finder.
+- On Hunter Starter billed yearly (about $0.017 per credit), that costs at most about **$14.50** in credits per
   1,000 founders, since you pay only when an address is found.
 - That assumes the $408/year subscription is already paid; the free tier covers only 50 lookups a month.
-- How many of those 960 Hunter actually resolves is unknown until the E10 comparison runs.
+- How many of those 850 Hunter actually resolves is unknown until the E10 comparison runs.
 
 **AI inference.** Groq's free tier (no card). Measured in E7: about 2,200 tokens and a p50 of 2.1 s per email
 with GPT-OSS 20B, including retries, so 1,000 emails use about 2.2 million tokens. The free tier's limit of
@@ -291,8 +326,9 @@ the app falls back to the template, with a visible notice, when the cap is reach
   45% of founders meet the minimum useful profile. I chose sourced and sparse over complete and invented.
 - **Imported bios are third-hand.** Facts derived from accelerator and YC bios link to the directory page, not
   the founder's own page. They're good enough for an angle, but the user should check before relying on them.
-- **Email discovery yield is low** (8 of 204 founders above "domain OK") and mailbox existence is never verified,
-  because I chose not to probe real mail servers. The labels say exactly what's known.
+- **Email discovery yield is still modest** (30 of 204 founders above "domain OK", 15%). Mailbox existence is
+  only confirmed through Gravatar, never by probing mail servers, and most matches are first-name addresses whose
+  owner is likely, not proven, to be the founder. The labels say exactly what's known.
 - **Rule-based CV reading** works on the layouts I tested but will miss some, especially two-column PDFs whose
   text comes out interleaved; scanned PDFs can't be read at all, and the app asks the user to paste text. The
   model pass helps here, but only with facts it can quote.

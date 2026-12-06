@@ -3,10 +3,14 @@
 Usage (from backend/):  python -m pipeline.emails [--cold]
 
 For each company it reads a handful of the company's own pages (home, about, team, contact, careers, privacy,
-security.txt), collects addresses on the company's domain, and checks the domain's MX records. Each founder then
+security.txt), collects addresses on the company's domain, reads the domain's public DNS records (MX, the DMARC
+report addresses in _dmarc.<domain> TXT, the SOA zone contact), and checks the domain's MX records. Each founder then
 gets the best evidence level we can honestly claim:
 
-  published          the founder's own address appears on an official page (link + retrieval date)
+  published          the founder's own address appears on an official page (link + retrieval date) or in the
+                     company's own DNS records (DMARC report address, SOA zone contact)
+  registered         a guessed address has a Gravatar account: someone verified this exact mailbox with Gravatar
+                     (looked up by SHA-256 hash, as the Gravatar API is meant to be used)
   pattern_supported  another founder's published address reveals the company's naming convention
   domain_ok          the domain receives mail (MX), but this mailbox is a guess
   no_mail_routing    the domain has no MX records
@@ -20,6 +24,7 @@ the repo gets aggregates and redacted examples (docs/EMAIL_REPORT.md).
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sqlite3
@@ -28,6 +33,7 @@ import tempfile
 import time
 import unicodedata
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -41,9 +47,14 @@ from app.db import connect, init_db, now, transaction
 from app.net import BlockedByRobots, Fetcher, FetchError, html_to_text
 
 PAGE_PATHS = ["/", "/about", "/about-us", "/team", "/company", "/contact", "/contact-us", "/careers",
-              "/privacy", "/privacy-policy", "/.well-known/security.txt"]
-LINK_HINTS = ("contact", "about", "team", "privacy", "career", "jobs", "company")
-MAX_PAGES = 14
+              "/privacy", "/privacy-policy", "/.well-known/security.txt",
+              # India's IT Rules 2021 make platforms name a Grievance Officer with contact details; at small
+              # startups that is often a founder, published on the terms or grievance page.
+              "/terms", "/terms-of-service", "/terms-and-conditions", "/legal", "/grievance", "/press"]
+LINK_HINTS = ("contact", "about", "team", "privacy", "career", "jobs", "company", "terms", "legal", "grievance",
+              "press")
+MAX_PAGES = 20
+WORKERS = 8  # companies scanned in parallel; each host is still throttled to one request per second
 
 ROLE_LOCALS = {
     "hello", "hi", "hey", "contact", "info", "support", "help", "care", "sales", "team", "careers", "jobs", "hr",
@@ -125,15 +136,72 @@ def mail_provider(hosts: list[str]) -> str:
     return "other" if hosts else "none"
 
 
-def check_mx(domain: str) -> tuple[str, list[str]]:
+def check_mx(domain: str, attempts: int = 3) -> tuple[str, list[str]]:
+    """MX status. Timeouts are retried: one slow resolver answer shouldn't label a company "unknown"."""
+    for attempt in range(attempts):
+        try:
+            answers = dns.resolver.resolve(domain, "MX", lifetime=8)
+            hosts = sorted(str(r.exchange).rstrip(".") for r in answers)
+            return ("ok" if hosts else "none"), hosts
+        except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer):
+            return "none", []
+        except (dns.resolver.NoNameservers, dns.exception.Timeout):
+            if attempt < attempts - 1:
+                time.sleep(2 * (attempt + 1))
+    return "unknown", []
+
+
+DMARC_MAILTO_RE = re.compile(r"mailto:([^,;!\s]+)", re.I)
+
+
+def normal_local(address: str) -> str:
+    """`jayesh+dmarc@x.com` -> `jayesh`: sub-addressing tags aren't part of the mailbox name."""
+    return address.split("@")[0].split("+")[0]
+
+
+def dns_addresses(domain: str) -> dict[str, dict]:
+    """Addresses the company itself publishes in DNS: DMARC rua/ruf report recipients and the SOA zone contact.
+
+    DNS is public infrastructure meant to be queried; nothing is fetched from anyone's website. Small startups
+    often point DMARC reports at a founder's own mailbox, which is strong evidence the mailbox exists."""
+    found: dict[str, dict] = {}
+    retrieved = now()
     try:
-        answers = dns.resolver.resolve(domain, "MX", lifetime=8)
-        hosts = sorted(str(r.exchange).rstrip(".") for r in answers)
-        return ("ok" if hosts else "none"), hosts
-    except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer):
-        return "none", []
-    except (dns.resolver.NoNameservers, dns.exception.Timeout):
-        return "unknown", []
+        for r in dns.resolver.resolve(f"_dmarc.{domain}", "TXT", lifetime=8):
+            txt = b"".join(r.strings).decode("utf-8", "ignore")
+            for addr in DMARC_MAILTO_RE.findall(txt):
+                addr = addr.lower().strip(".")
+                if on_domain(addr, domain):
+                    found.setdefault(addr, {"url": f"dns:_dmarc.{domain} TXT", "retrieved_at": retrieved,
+                                            "kind": "dmarc"})
+    except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer, dns.resolver.NoNameservers, dns.exception.Timeout):
+        pass
+    try:
+        rname = str(dns.resolver.resolve(domain, "SOA", lifetime=8)[0].rname).rstrip(".")
+        local, _, host = rname.replace("\\.", "\x00").partition(".")
+        addr = f"{local.replace(chr(0), '.')}@{host}".lower()
+        if host and on_domain(addr, domain):
+            found.setdefault(addr, {"url": f"dns:{domain} SOA", "retrieved_at": retrieved, "kind": "soa"})
+    except (dns.resolver.NXDOMAIN, dns.resolver.NoAnswer, dns.resolver.NoNameservers, dns.exception.Timeout):
+        pass
+    return found
+
+
+def convention_hint(locals_: list[str]) -> str | None:
+    """Guess a naming convention from staff addresses whose owner we can't name (weak: `ravi` could be `first`
+    or a nickname). Dotted `a.b` -> first.last / f.last; plain letters -> first."""
+    votes: Counter[str] = Counter()
+    for loc in locals_:
+        if re.fullmatch(r"[a-z]{2,}\.[a-z]{2,}", loc):
+            votes["first.last"] += 1
+        elif re.fullmatch(r"[a-z]\.[a-z]{2,}", loc):
+            votes["f.last"] += 1
+        elif re.fullmatch(r"[a-z]{3,12}", loc):
+            votes["first"] += 1
+    return votes.most_common(1)[0][0] if votes else None
+
+
+SHARED_FOUNDER_LOCALS = {"founders", "founder", "cofounders", "ceo"}
 
 
 @dataclass
@@ -180,6 +248,8 @@ def scan_company(fetcher: Fetcher, slug: str, website: str) -> CompanyRun:
                 if same and any(h in (full + " " + text).lower() for h in LINK_HINTS):
                     queue.append(full)
     run.mx, run.mx_hosts = check_mx(run.domain)
+    for address, where in dns_addresses(run.domain).items():
+        run.addresses.setdefault(address, where)
     return run
 
 
@@ -187,13 +257,23 @@ def classify(run: CompanyRun, founders: list[dict]) -> list[dict]:
     """Return per-founder results: best level, candidates with evidence, and which convention was seen."""
     published: dict[int, tuple[str, dict, str]] = {}
     convention = None
-    for address, where in run.addresses.items():
-        local = address.split("@")[0]
+    staff, shared = [], None
+    for address, where in sorted(run.addresses.items()):
+        local = normal_local(address)
+        hit = False
         for f in founders:
             p = match_pattern(local, f["name"])
-            if p:
+            if p and f["id"] not in published:
                 published[f["id"]] = (address, where, p)
                 convention = convention or p
+                hit = True
+        if hit:
+            continue
+        if local in SHARED_FOUNDER_LOCALS:
+            shared = shared or (address, where)
+        elif local not in ROLE_LOCALS and not any(r in local for r in ("noreply", "dmarc", "postmaster")):
+            staff.append(local)
+    hint = None if convention else convention_hint(staff)
     results = []
     for f in founders:
         first, last = name_parts(f["name"])
@@ -204,23 +284,72 @@ def classify(run: CompanyRun, founders: list[dict]) -> list[dict]:
                                "evidence": {"source": where, "convention": p}})
             level = "published"
         else:
-            order = ([convention] if convention else []) + [p for p in PATTERNS if p != convention]
+            lead = convention or hint
+            order = ([lead] if lead else []) + [p for p in PATTERNS if p != lead]
             seen: set[str] = set()
             for rank, p in enumerate(order):
                 local = local_for(p, first, last)
                 # Two conventions can give the same address (one-word names): keep the higher-ranked one.
                 if local and local not in seen:
                     seen.add(local)
-                    supported = p == convention
+                    if p == convention:
+                        why = "co-founder's published address"
+                    elif p == hint:
+                        why = "staff addresses at this domain use this convention (owner unnamed, unverified)"
+                    else:
+                        why = "common founder convention (unverified)"
                     candidates.append({"address": f"{local}@{run.domain}", "published": "no",
-                                       "pattern": "supported" if supported else "guess", "rank": rank,
-                                       "evidence": {"convention": p, "from": "co-founder's published address"
-                                                    if supported else "common founder convention (unverified)"}})
+                                       "pattern": "supported" if p == convention else "guess", "rank": rank,
+                                       "evidence": {"convention": p, "from": why}})
             level = ("pattern_supported" if convention else
                      {"ok": "domain_ok", "none": "no_mail_routing"}.get(run.mx, "unknown"))
         results.append({"person_id": f["id"], "name": f["name"], "level": level, "candidates": candidates,
-                        "convention": published.get(f["id"], (None, None, None))[2]})
+                        "convention": published.get(f["id"], (None, None, None))[2],
+                        "hint": hint if f["id"] not in published and not convention else None,
+                        "shared_inbox": shared})
     return results
+
+
+GRAVATAR_MAX_CANDIDATES = 6
+
+
+def gravatar_url(address: str) -> str:
+    digest = hashlib.sha256(address.strip().lower().encode()).hexdigest()
+    return f"https://gravatar.com/avatar/{digest}?d=404&s=8"
+
+
+def gravatar_registered(fetcher: Fetcher, address: str) -> bool | None:
+    """True if Gravatar serves an avatar for this exact address (d=404 means no default image), None if unknown.
+
+    Gravatar only shows an avatar after the owner verifies the address, so a hit means the mailbox exists or
+    existed. It doesn't prove the owner is the founder: a first-name address could belong to a namesake."""
+    try:
+        page = fetcher.get_api(gravatar_url(address))
+    except FetchError:
+        return None
+    return True if page.status == 200 else False if page.status == 404 else None
+
+
+def confirm_registered(results: list[dict], check) -> int:
+    """Upgrade founders whose guessed or pattern-supported candidate has a registered account.
+
+    `check(address) -> bool | None`. Candidates are tried in rank order, so the hit is the most likely
+    convention that is also confirmed. Published founders are left alone (already the strongest evidence)."""
+    upgraded = 0
+    for r in results:
+        if r["level"] not in ("pattern_supported", "domain_ok"):
+            continue
+        for i, c in enumerate(r["candidates"][:GRAVATAR_MAX_CANDIDATES]):
+            if check(c["address"]):
+                c["evidence"] = {**c["evidence"], "registered": "gravatar",
+                                 "source": {"url": "gravatar:sha256", "kind": "gravatar", "retrieved_at": now()}}
+                r["candidates"].insert(0, r["candidates"].pop(i))
+                for rank, cand in enumerate(r["candidates"]):
+                    cand["rank"] = rank
+                r["level"] = "registered"
+                upgraded += 1
+                break
+    return upgraded
 
 
 def store(conn: sqlite3.Connection, run: CompanyRun, results: list[dict]) -> None:
@@ -242,7 +371,10 @@ def store(conn: sqlite3.Connection, run: CompanyRun, results: list[dict]) -> Non
                 (r["person_id"], r["level"], redact(best["address"]) if best else None,
                  _json({"domain": run.domain, "mx": run.mx, "mx_provider": mail_provider(run.mx_hosts),
                         "pages_checked": len(run.pages_ok), "checked_at": checked,
-                        "source": best["evidence"].get("source") if best else None})))
+                        "source": best["evidence"].get("source") if best else None,
+                        # The hint orders guesses; once a candidate is confirmed it no longer explains the order.
+                        "convention_hint": r.get("hint") if r["level"] == "domain_ok" else None,
+                        "shared_inbox": redact(r["shared_inbox"][0]) if r.get("shared_inbox") else None})))
 
 
 SUMMARIES = Path(__file__).resolve().parent.parent / "data" / "email_summaries.json"
@@ -275,18 +407,26 @@ def main(argv: list[str]) -> None:
     started = time.perf_counter()
     runs, all_results = [], []
     fetcher_kwargs = {"cache_dir": Path(tmp.name), "use_cache": False} if tmp else {}
-    with Fetcher(**fetcher_kwargs) as fetcher:
-        for c in companies:
-            founders = [dict(r) for r in conn.execute("SELECT id, name FROM people WHERE company_id = ?", (c["id"],))]
-            t0 = time.perf_counter()
-            run = scan_company(fetcher, c["slug"], c["website"])
-            results = classify(run, founders)
+    founders_of = {c["id"]: [dict(r) for r in conn.execute("SELECT id, name FROM people WHERE company_id = ?",
+                                                            (c["id"],))] for c in companies}
+
+    def research(c: sqlite3.Row) -> tuple[CompanyRun, list[dict], float]:
+        t0 = time.perf_counter()
+        run = scan_company(fetcher, c["slug"], c["website"])
+        results = classify(run, founders_of[c["id"]])
+        if run.mx == "ok":
+            confirm_registered(results, lambda a: gravatar_registered(fetcher, a))
+        return run, results, time.perf_counter() - t0
+
+    with Fetcher(**fetcher_kwargs) as fetcher, ThreadPoolExecutor(max_workers=WORKERS) as pool:
+        # Network work runs in parallel across companies; database writes stay on this thread, in company order.
+        for run, results, took in pool.map(research, companies):
             store(conn, run, results)
-            runs.append((run, results, time.perf_counter() - t0))
+            runs.append((run, results, took))
             all_results += results
-            print(f"{c['slug']:<12} pages {len(run.pages_ok):>2} skipped {len(run.pages_skipped):>2} "
+            print(f"{run.slug:<12} pages {len(run.pages_ok):>2} skipped {len(run.pages_skipped):>2} "
                   f"addresses {len(run.addresses):>2} mx {run.mx:<7} {mail_provider(run.mx_hosts):<17} "
-                  f"{Counter(r['level'] for r in results)}")
+                  f"{Counter(r['level'] for r in results)}", flush=True)
         requests = fetcher.requests_made
     elapsed = time.perf_counter() - started
     if tmp:

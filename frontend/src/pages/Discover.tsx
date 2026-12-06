@@ -198,6 +198,7 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
 
 const EMAIL_LABEL: Record<string, [string, string]> = {
   published: ['Published', "Their own address is on an official company page or in the company's own DNS records. That doesn't prove they still read it."],
+  registered: ['Registered', "A Gravatar account exists for this exact address, so the mailbox is real. The owner could still be a namesake."],
   pattern_supported: ['Pattern supported', "A co-founder's published address shows the naming convention; this mailbox itself isn't confirmed."],
   domain_ok: ['Domain OK, mailbox unknown', 'The domain receives mail, but this address is a guess from common conventions.'],
   no_mail_routing: ['No mail routing', 'The company domain has no mail (MX) records.'],
@@ -210,6 +211,7 @@ function emailSource(summary: Record<string, unknown>): string | null {
   if (!url) return null
   if (url.startsWith('dns:_dmarc')) return "the company's DMARC DNS record (where it gets mail reports)"
   if (url.startsWith('dns:')) return "the company's DNS zone contact (SOA record)"
+  if (url.startsWith('gravatar:')) return 'Gravatar (an account is registered to this exact address)'
   return url
 }
 

@@ -196,3 +196,34 @@ setting away (`LLM_MODEL=openai/gpt-oss-120b`) if a higher AI-written share matt
 
 **Caveats:** 30 pairs, three invented personas, one reviewer; the skill-to-project count is a judgment call, so
 it is reported separately and approximately. Each run was made once; Groq output varies between runs.
+
+## E8. Founder email sources beyond official pages (6 Dec)
+**Question:** official pages gave evidence for only 8 of 204 founders (4%). Which other free, terms-respecting
+sources find more, and what do they cost?
+
+**Method:** each candidate source was spiked on all 90 domains, and the ones that paid off went into
+`pipeline.emails`. A final cold run measured the result, and every new match was checked by hand.
+
+| Source | What it is | Result | Kept? |
+|---|---|---|---|
+| DMARC `rua`/`ruf` (`_dmarc.<domain>` TXT) | Mailbox the company names for mail-authentication reports | 73 of 90 domains publish DMARC; 7 founder addresses, 1 `founders@`, ~10 staff addresses that reveal the naming convention | Yes |
+| SOA zone contact | DNS zone admin address | 2 on-domain, 1 founder | Yes (free with the DMARC lookup) |
+| Terms, legal, grievance, press pages | IT Rules 2021 Grievance Officer notices and legal pages | +169 pages read, +20 on-domain addresses (mostly role inboxes); no new founder match this run | Yes (cheap, and the IT Rules make it a standing source) |
+| Gravatar (SHA-256 of candidate, `d=404`) | Avatar exists only for an address the owner verified | 6 founders confirmed among 586 top-3 candidates; same 6 when checking up to 6 per founder | Yes |
+| keys.openpgp.org | Published PGP keys by exact address | 527/586 rate-limited (429), 0/59 hits | No |
+| RDAP | Domain registration contacts | Registrar privacy proxies only (sample of 4) | No |
+| GitHub commit metadata | Author emails in public commits | Found a founder address in a spike | No: GitHub's Acceptable Use Policy forbids using its data for unsolicited email or recruiters |
+| foundersemail.xyz / .com (suggested) | Founder email database | .xyz doesn't resolve (NXDOMAIN); .com didn't respond | Not usable |
+
+**Result** (final cold run, all 204 founders):
+- **Above "domain OK": 8 → 30 founders (4% → 15%).** Published 5 → 13; registered (new) 6; pattern supported
+  3 → 11.
+- **Unknown:** 2 → 0. MX lookups now retry on timeout; one slow answer had labelled Razorpay "unknown".
+- **Cost:** 1,579 → 3,476 HTTP requests, but wall-clock 1,370 s → 372 s. Companies now run 8 in parallel,
+  with a per-host lock that keeps every site at one request a second; Gravatar, a CDN, gets 5 a second.
+- **Requests per founder with real evidence:** ~197,000 → ~116,000 per 1,000.
+
+**What I learned.** The best evidence wasn't on the website at all. A founder who sets up Google Workspace
+points DMARC reports at their own inbox and never thinks of it as publishing their address. Identity is still
+the weak link: most hits are first-name addresses, so the app says "likely", and checking the full name beside
+the address is the next improvement.

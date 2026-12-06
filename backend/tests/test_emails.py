@@ -91,3 +91,111 @@ def test_initial_surnames_do_not_repeat_candidates():
     [r] = classify(run, [{"id": 1, "name": "Aakash N S"}])
     addresses = [c["address"] for c in r["candidates"]]
     assert len(addresses) == len(set(addresses))
+
+
+class _Txt:
+    def __init__(self, s: str):
+        self.strings = [s.encode()]
+
+
+class _Soa:
+    def __init__(self, rname: str):
+        self.rname = rname
+
+
+def test_dns_records_yield_dmarc_and_soa_addresses(monkeypatch):
+    import pipeline.emails as em
+
+    def fake_resolve(name, rtype, lifetime=8):
+        if rtype == "TXT" and name == "_dmarc.acme.example":
+            return [_Txt("v=DMARC1; p=none; rua=mailto:asha+dmarc@acme.example!10m,"
+                         "mailto:x@dmarc-vendor.test; ruf=mailto:ops@acme.example")]
+        if rtype == "SOA":
+            return [_Soa(r"ravi\.iyer.acme.example.")]
+        raise em.dns.resolver.NoAnswer()
+
+    monkeypatch.setattr(em.dns.resolver, "resolve", fake_resolve)
+    found = em.dns_addresses("acme.example")
+    assert set(found) == {"asha+dmarc@acme.example", "ops@acme.example", "ravi.iyer@acme.example"}
+    assert found["asha+dmarc@acme.example"]["kind"] == "dmarc"
+    assert found["ravi.iyer@acme.example"]["url"] == "dns:acme.example SOA"
+
+
+def test_dmarc_founder_address_counts_as_published():
+    run = CompanyRun("acme", "acme.example", mx="ok",
+                     addresses={"asha+dmarc@acme.example": {"url": "dns:_dmarc.acme.example TXT",
+                                                            "retrieved_at": "d", "kind": "dmarc"}})
+    by_id = {r["person_id"]: r for r in classify(run, FOUNDERS)}
+    assert by_id[1]["level"] == "published"
+    assert by_id[2]["level"] == "pattern_supported"
+    assert by_id[2]["candidates"][0]["address"] == "ravi@acme.example"
+
+
+def test_staff_addresses_hint_convention_and_founders_inbox_is_shared():
+    run = CompanyRun("acme", "acme.example", mx="ok",
+                     addresses={"meera.nair@acme.example": {"url": "u", "retrieved_at": "d"},
+                                "founders@acme.example": {"url": "u", "retrieved_at": "d"},
+                                "hello@acme.example": {"url": "u", "retrieved_at": "d"}})
+    results = classify(run, FOUNDERS)
+    assert {r["level"] for r in results} == {"domain_ok"}  # a hint is not evidence about this mailbox
+    assert results[0]["hint"] == "first.last"
+    assert results[0]["candidates"][0]["address"] == "asha.bose@acme.example"
+    assert results[0]["candidates"][0]["pattern"] == "guess"
+    assert results[0]["shared_inbox"][0] == "founders@acme.example"
+
+
+def test_imported_names_are_normalised_only_when_all_one_case():
+    from pipeline.import_datasets import person_name
+    assert person_name("SAMAY JAIN") == "Samay Jain"
+    assert person_name("shubham  sharma") == "Shubham Sharma"
+    assert person_name("Aakash N S") == "Aakash N S"
+    assert person_name("Vivek McKenzie") == "Vivek McKenzie"
+
+
+def test_mx_timeouts_are_retried(monkeypatch):
+    import pipeline.emails as em
+
+    calls = []
+
+    class _Mx:
+        exchange = "aspmx.l.google.com."
+
+    def flaky(name, rtype, lifetime=8):
+        calls.append(name)
+        if len(calls) < 2:
+            raise em.dns.exception.Timeout()
+        return [_Mx()]
+
+    monkeypatch.setattr(em.dns.resolver, "resolve", flaky)
+    monkeypatch.setattr(em.time, "sleep", lambda s: None)
+    assert em.check_mx("acme.example") == ("ok", ["aspmx.l.google.com"])
+    assert len(calls) == 2
+
+
+def test_gravatar_confirmation_upgrades_the_first_registered_candidate():
+    from pipeline.emails import confirm_registered, gravatar_url
+
+    run = CompanyRun("acme", "acme.example", mx="ok")
+    results = classify(run, FOUNDERS)
+    registered = {"asha.bose@acme.example"}  # second-ranked convention for Asha
+    assert confirm_registered(results, lambda a: a in registered) == 1
+    by_id = {r["person_id"]: r for r in results}
+    assert by_id[1]["level"] == "registered"
+    top = by_id[1]["candidates"][0]
+    assert top["address"] == "asha.bose@acme.example" and top["rank"] == 0
+    assert top["evidence"]["registered"] == "gravatar"
+    assert [c["rank"] for c in by_id[1]["candidates"]] == list(range(len(by_id[1]["candidates"])))
+    assert by_id[2]["level"] == "domain_ok"
+    # Hashes, never the address, go to Gravatar.
+    assert "asha" not in gravatar_url("asha.bose@acme.example") and "d=404" in gravatar_url("x@y.z")
+
+
+def test_published_founders_are_not_rechecked():
+    from pipeline.emails import confirm_registered
+
+    run = CompanyRun("acme", "acme.example", mx="ok",
+                     addresses={"asha@acme.example": {"url": "u", "retrieved_at": "d"}})
+    results = classify(run, FOUNDERS)
+    seen = []
+    confirm_registered(results, lambda a: seen.append(a) or False)
+    assert not any(a.startswith("asha") for a in seen)

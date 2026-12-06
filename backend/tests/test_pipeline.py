@@ -73,3 +73,29 @@ def test_seed_is_idempotent():
 def test_fetcher_refuses_non_public_or_non_https(url):
     with pytest.raises(FetchError):
         assert_public_https(url)
+
+
+def test_throttle_spaces_one_host_but_not_different_hosts(monkeypatch):
+    import threading
+    import time
+
+    import app.net as net
+
+    monkeypatch.setattr(net, "MIN_INTERVAL_S", 0.2)
+    f = net.Fetcher(use_cache=False)
+    hits: dict[str, list[float]] = {"a": [], "b": []}
+
+    def hit(host):
+        f._throttle(host)
+        hits[host].append(time.monotonic())
+
+    threads = [threading.Thread(target=hit, args=(h,)) for h in ("a", "a", "a", "b")]
+    start = time.monotonic()
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    a = sorted(hits["a"])
+    assert all(later - earlier >= 0.19 for earlier, later in zip(a, a[1:], strict=False))
+    assert hits["b"][0] - start < 0.15  # another host isn't held up by host "a"
+    f.close()

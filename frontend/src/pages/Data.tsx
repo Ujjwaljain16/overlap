@@ -15,9 +15,10 @@ function Stat({ label, value, of }: { label: string; value: number; of?: number 
 }
 
 const SECTOR_NAME: Record<string, string> = { ai: 'AI', devtools: 'Developer tools', saas: 'B2B SaaS', fintech: 'Fintech' }
-const LEVEL_ORDER = ['published', 'pattern_supported', 'domain_ok', 'no_mail_routing', 'unknown']
+const LEVEL_ORDER = ['published', 'registered', 'pattern_supported', 'domain_ok', 'no_mail_routing', 'unknown']
 const LEVEL_NAME: Record<string, string> = {
   published: 'published',
+  registered: 'registered (Gravatar)',
   pattern_supported: 'pattern supported',
   domain_ok: 'domain OK (mailbox unknown)',
   no_mail_routing: 'no mail routing',

@@ -8,8 +8,13 @@ from pathlib import Path
 REPORT = Path(__file__).resolve().parents[2] / "docs" / "EMAIL_REPORT.md"
 
 LEVELS = [
-    ("published", "Published", "The founder's own address is on an official company page (linked, dated).",
+    ("published", "Published",
+     "The founder's own address is on an official company page (linked, dated) or in the company's own DNS "
+     "(DMARC report address, SOA zone contact).",
      "That it is still monitored, or that the founder reads it."),
+    ("registered", "Registered",
+     "A Gravatar account exists for this exact guessed address, so someone verified the mailbox with Gravatar.",
+     "That the account owner is the founder (a namesake could hold a first-name address), or that it's read."),
     ("pattern_supported", "Pattern supported",
      "A co-founder's published address shows the company's naming convention; applied to this founder.",
      "That this founder's mailbox exists."),
@@ -29,12 +34,12 @@ def _per_1000(value: float, denominator: int) -> str:
 
 
 def write_report(runs: list, results: list[dict], *, requests: int, elapsed: float, cold: bool, ran_at: str) -> Path:
-    from pipeline.emails import ROLE_LOCALS, mail_provider
+    from pipeline.emails import MAX_PAGES, ROLE_LOCALS, mail_provider
 
     founders = len(results)
     levels = Counter(r["level"] for r in results)
     candidates = sum(len(r["candidates"]) for r in results)
-    strong = sum(1 for r in results if r["level"] in ("published", "pattern_supported"))
+    strong = sum(1 for r in results if r["level"] in ("published", "registered", "pattern_supported"))
     addresses = [(a, run.slug) for run, _, _ in runs for a in run.addresses]
     role = sum(1 for a, _ in addresses if a.split("@")[0].split("+")[0] in ROLE_LOCALS)
     pages_ok = sum(len(run.pages_ok) for run, _, _ in runs)
@@ -43,7 +48,12 @@ def write_report(runs: list, results: list[dict], *, requests: int, elapsed: flo
     mx_ok = sum(1 for run, _, _ in runs if run.mx == "ok")
     providers = Counter(mail_provider(run.mx_hosts) for run, _, _ in runs)
     conventions = Counter(r["convention"] for r in results if r["convention"])
-    dns_queries = len(runs)
+    dns_queries = 3 * len(runs)  # MX, _dmarc TXT, SOA per domain
+    by_source = Counter((r["candidates"][0]["evidence"]["source"].get("kind") or "page")
+                        for r in results if r["level"] == "published")
+    dns_addrs = sum(1 for run, _, _ in runs for w in run.addresses.values() if w.get("kind"))
+    hinted = sum(1 for r in results if r.get("hint"))
+    shared = sum(1 for r in results if r.get("shared_inbox"))
 
     lines = [
         "# Founder email discovery: real-sample report",
@@ -58,16 +68,29 @@ def write_report(runs: list, results: list[dict], *, requests: int, elapsed: flo
         "",
         "## Method",
         "",
-        "1. **Official pages only.** Up to 14 pages per company on its own domain (home, about, team, contact,",
-        "   careers, privacy policy, `/.well-known/security.txt`, plus matching links from the home page).",
-        "   robots.txt is honoured, 1 request/second per host, SSRF-safe fetching, a descriptive User-Agent.",
+        f"1. **Official pages only.** Up to {MAX_PAGES} pages per company on its own domain (home, about, team,",
+        "   contact, careers, privacy policy, terms, legal, grievance and press pages, `/.well-known/security.txt`,",
+        "   plus matching links from the home page). India's IT Rules make platforms name a Grievance Officer with",
+        "   contact details, and at small startups that is often a founder. robots.txt is honoured, one request per",
+        "   second per host, SSRF-safe fetching, a descriptive User-Agent. Companies are scanned in parallel; each",
+        "   host still sees at most one request a second.",
         "2. **Extract addresses** from text, `mailto:` links, Cloudflare-obfuscated addresses and `name [at] domain`",
         "   forms. Keep only addresses on the company's own domain.",
         "3. **Match to founders.** An address whose local part fits a founder's name under a known convention",
         "   (`first`, `first.last`, `flast`, ...) is that founder's *published* address; the convention it reveals",
         "   is applied to co-founders as *pattern supported*.",
-        "4. **DNS.** One MX lookup per domain: does it receive mail, and which provider hosts it.",
-        "5. **Otherwise, guess honestly.** Candidates from common conventions, labelled as guesses, ranked.",
+        "4. **DNS.** Three lookups per domain. MX: does it receive mail, and which provider hosts it. The DMARC",
+        "   record (`_dmarc.<domain>` TXT): companies name the mailbox that receives their mail-authentication",
+        "   reports, and at small startups that is often a founder's own address. SOA: the zone's contact address.",
+        "   On-domain addresses from DNS go through the same founder matching as page addresses.",
+        "5. **Staff convention hint.** When no founder address is found but staff addresses are (e.g. a DMARC",
+        "   report address `meera.nair@`), their shape (`first.last`, `first`) is used to order the guesses. The",
+        "   label stays *domain OK*: a hint about other people's mailboxes isn't evidence about this one.",
+        "6. **Gravatar confirmation.** For founders without a published address, up to 6 candidate addresses",
+        "   are hashed (SHA-256) and looked up on Gravatar's public avatar API with `d=404`. Gravatar serves an",
+        "   avatar only for an address its owner has verified, so a hit shows the mailbox exists, without",
+        "   contacting the company's mail server. The first hit in convention order becomes *registered*.",
+        "7. **Otherwise, guess honestly.** Candidates from common conventions, labelled as guesses, ranked.",
         "",
         "## Results",
         "",
@@ -87,6 +110,12 @@ def write_report(runs: list, results: list[dict], *, requests: int, elapsed: flo
         f"privacy@, ...): **{role}**, other: **{len(addresses) - role}**.",
         f"- Domains receiving mail (MX present): **{mx_ok}/{len(runs)}**. Providers: "
         + ", ".join(f"{k} {v}" for k, v in providers.most_common()) + ".",
+        "- Published founder addresses by source: "
+        + ", ".join(f"{ {'page': 'official page', 'dmarc': 'DMARC record', 'soa': 'SOA record'}.get(k, k)} {v}"
+                    for k, v in by_source.most_common()) + ".",
+        f"- On-domain addresses that came from DNS rather than pages: **{dns_addrs}**.",
+        f"- Founders whose guesses are ordered by a staff-address convention hint: **{hinted}**. Founders at a",
+        f"  company with a shared founders' inbox (`founders@`, `ceo@`): **{shared}**.",
         "- Conventions confirmed by a published founder address: "
         + (", ".join(f"`{k}` × {v}" for k, v in conventions.most_common()) if conventions else "none in this sample")
         + ".",
@@ -115,17 +144,18 @@ def write_report(runs: list, results: list[dict], *, requests: int, elapsed: flo
         "| | Total | Per founder |",
         "|---|---|---|",
         f"| HTTP requests (incl. robots.txt) | {requests} | {requests / founders:.1f} |" if founders else "",
-        f"| DNS (MX) lookups | {dns_queries} | {dns_queries / founders:.2f} |" if founders else "",
+        f"| DNS lookups (MX, DMARC, SOA) | {dns_queries} | {dns_queries / founders:.2f} |" if founders else "",
         f"| Wall-clock time | {elapsed:.0f} s | {per_founder_s:.1f} s |",
         "",
         "Per 1,000, with three denominators so a low-yield method can't hide behind a cheap per-founder number:",
         "",
         "| Per 1,000 … | HTTP requests | Machine time | Money |",
         "|---|---|---|---|",
-        f"| founders processed | {_per_1000(requests, founders)} | {_per_1000(elapsed / 3600, founders)} h "
-        "(mostly the polite 1 req/s wait; companies can run in parallel) | ₹0 (laptop or any free runner) |",
+        f"| founders processed | {_per_1000(requests, founders)} | {1000 * elapsed / 3600 / founders:.1f} h "
+        "(wall-clock; 8 companies in parallel, each site at 1 request/s, Gravatar at 5/s) | "
+        "₹0 (laptop or any free runner) |",
         f"| candidate addresses | {_per_1000(requests, candidates)} | — | ₹0 |",
-        f"| founders at ≥ pattern supported | {_per_1000(requests, strong)} | — | ₹0 |",
+        f"| founders at ≥ pattern supported (incl. registered) | {_per_1000(requests, strong)} | — | ₹0 |",
         "",
         "Machine time is computed as total seconds ÷ founders × 1,000 ÷ 3,600. Requests are shared per company, so",
         "the per-founder cost falls as founders per company rise.",
@@ -138,6 +168,12 @@ def write_report(runs: list, results: list[dict], *, requests: int, elapsed: flo
         "- **SMTP mailbox probing** (RCPT TO without sending). Many providers accept every address or rate-limit",
         "  probes, home ISPs usually block port 25, and probing real people's mailboxes is a grey area. Mailbox",
         "  status stays `not_checked`; the schema has the column for an opt-in, small-sample check later.",
+        "- **GitHub commit metadata.** Public commits often carry the author's email, and a spike found a founder",
+        "  address that way. GitHub's Acceptable Use Policy forbids using its data to send unsolicited email or to",
+        "  sell personal information to recruiters, which is this exact use, so the source is left out.",
+        "- **RDAP / WHOIS.** Tried on a sample: registrars return privacy-proxy addresses only, so it adds nothing.",
+        "- **keys.openpgp.org lookups.** Tried on 586 candidates: 527 were rate-limited (HTTP 429) and none of the",
+        "  59 answered had a key. Not worth the load on a volunteer-run service.",
         "- **LinkedIn or other sites whose terms forbid scraping**, and paid finder APIs (the brief asks for free",
         "  tools). A paid finder or verifier could be compared later, priced from its own pricing page.",
         "- **Emailing anyone.** The app only ever sends to the user's own test inbox.",
