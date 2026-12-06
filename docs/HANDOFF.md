@@ -48,7 +48,7 @@ The first start creates `backend/data/overlap.db` (gitignored) from `backend/dat
 curated/imported data: `python -m pipeline.build --seed` (upserts companies, people and facts; leaves the user's
 profile, drafts and outreach alone).
 
-Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (139 on SQLite; the Postgres isolation test is skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
+Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (144 on SQLite; the Postgres isolation test is skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
 From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
 
 The API tests and the two-account isolation test can also run against Postgres: set `TEST_DATABASE_URL` (same

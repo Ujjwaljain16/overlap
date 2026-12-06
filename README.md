@@ -63,6 +63,7 @@ Copy `.env.example` to `.env` at the repo root. Everything has a working default
 |---|---|
 | `TEST_INBOX` | Where test emails go. Sends never reach founders. |
 | `MAIL_TRANSPORT=smtp` + `SMTP_*` | Deliver tests to `TEST_INBOX` through your own mailbox (e.g. a Gmail app password). Default `capture` keeps them in the app's test outbox. |
+| `MAIL_TRANSPORT=brevo` + `BREVO_API_KEY` | Deliver tests over Brevo's HTTPS API, for hosts that block SMTP ports (e.g. Render's free tier). |
 | `LLM_PROVIDER=groq` + `GROQ_API_KEY` | AI-written emails with open-weight GPT-OSS 20B on Groq's free tier, checked against the facts. `ollama` runs a local model instead. |
 | `DB_BACKEND=postgres`, `AUTH_MODE=supabase` | Hosted multi-user mode (Supabase Postgres with row-level security, Google sign-in). See [docs/HANDOFF.md](docs/HANDOFF.md). |
 
@@ -84,7 +85,7 @@ local, gitignored database; the repo has redacted forms only (`p•••@signoz
 
 ```bash
 cd backend
-.venv/Scripts/python -m pytest -q          # 138 tests (1 Postgres test skipped without TEST_DATABASE_URL)
+.venv/Scripts/python -m pytest -q          # 144 tests (1 Postgres test skipped without TEST_DATABASE_URL)
 .venv/Scripts/ruff check .
 .venv/Scripts/python -m scripts.persona_eval   # ranking quality on three personas
 
