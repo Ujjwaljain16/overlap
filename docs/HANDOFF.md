@@ -282,7 +282,7 @@ Done for submission on 5 Dec:
    sign-in works in a browser (lands back in the app). Still to click through: demo session, save demo with
    Google, test send to a confirmed email (records the recipient; real delivery waits for Brevo), two browsers
    isolated.
-8. **Sending + quotas:** ~~Brevo HTTPS transport~~ done (tests mock the API; no real send yet).
+8. **Sending + quotas:** ~~Brevo HTTPS transport~~ done: tests mock the API, and one real send through `deliver()` was accepted by Brevo (sender: the account's verified Gmail; a freemail From may land in spam). In `.env` the first occurrence of a key wins, so comment out an old `MAIL_TRANSPORT` line rather than adding a second.
    ~~Per-user daily limits~~ done: AI calls (`llm.for_user`, counted from the user's own `ai_calls` rows; demo
    sessions get fewer) and real test emails (counted from their own deliveries; past the limit the email stays
    in the outbox with the reason). ~~Delete account~~ done (`DELETE /api/account`, sidebar button): removes the
