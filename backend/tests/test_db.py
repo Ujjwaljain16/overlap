@@ -76,3 +76,24 @@ def test_row_reads_by_index_and_name_and_converts_to_dict():
 
 def test_backend_is_picked_from_the_target():
     assert is_postgres("postgresql://u@h/db") and not is_postgres("data/overlap.db")
+
+
+def test_old_databases_accept_brevo_deliveries(tmp_path):
+    """Before Brevo, deliveries had CHECK (transport IN ('capture', 'smtp')): init_db must widen it, keeping rows."""
+    from app.db import SCHEMA, connect, init_db
+
+    path = tmp_path / "old.db"
+    conn = connect(path)
+    old_schema = SCHEMA.read_text(encoding="utf-8").replace("('capture', 'smtp', 'brevo')", "('capture', 'smtp')")
+    conn.executescript(old_schema)
+    conn.execute("PRAGMA foreign_keys = OFF")
+    conn.execute("INSERT INTO deliveries(draft_id, idempotency_key, transport, delivered_to, intended_for, status, at) "
+                 "VALUES (1, 'k1', 'capture', 'me@x.test', 'F, Co', 'captured', 'now')")
+    conn.commit()
+    init_db(conn)
+    conn.execute("PRAGMA foreign_keys = OFF")
+    conn.execute("INSERT INTO deliveries(draft_id, idempotency_key, transport, delivered_to, intended_for, status, at) "
+                 "VALUES (1, 'k2', 'brevo', 'me@x.test', 'F, Co', 'delivered', 'now')")
+    assert [r[0] for r in conn.execute("SELECT transport FROM deliveries ORDER BY id")] == ["capture", "brevo"]
+    init_db(conn)  # idempotent
+    assert conn.execute("SELECT COUNT(*) FROM deliveries").fetchone()[0] == 2

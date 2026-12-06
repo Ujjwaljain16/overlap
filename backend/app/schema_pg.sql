@@ -117,7 +117,7 @@ CREATE TABLE IF NOT EXISTS deliveries (
     user_id         TEXT NOT NULL DEFAULT nullif(current_setting('app.user_id', true), ''),
     draft_id        BIGINT NOT NULL REFERENCES drafts(id) ON DELETE CASCADE,
     idempotency_key TEXT NOT NULL UNIQUE,
-    transport       TEXT NOT NULL CHECK (transport IN ('capture', 'smtp')),
+    transport       TEXT NOT NULL CHECK (transport IN ('capture', 'smtp', 'brevo')),
     delivered_to    TEXT NOT NULL,
     intended_for    TEXT NOT NULL,
     status          TEXT NOT NULL CHECK (status IN ('pending', 'captured', 'delivered', 'failed', 'unknown')),
@@ -219,3 +219,7 @@ BEGIN
     CREATE POLICY ai_write ON ai_calls FOR INSERT TO overlap_app
         WITH CHECK (user_id = nullif(current_setting('app.user_id', true), ''));
 END $$;
+
+-- Databases created before the Brevo transport existed: widen the transport check in place.
+ALTER TABLE deliveries DROP CONSTRAINT IF EXISTS deliveries_transport_check;
+ALTER TABLE deliveries ADD CONSTRAINT deliveries_transport_check CHECK (transport IN ('capture', 'smtp', 'brevo'));

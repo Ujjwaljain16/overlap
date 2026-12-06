@@ -73,6 +73,31 @@ def init_db(conn: Any) -> None:
         _migrate_to_per_user(conn)
     else:
         conn.executescript(SCHEMA.read_text(encoding="utf-8"))
+    _widen_transport_check(conn)
+
+
+DELIVERY_COLUMNS = ("id, user_id, draft_id, idempotency_key, transport, delivered_to, intended_for, status, error, "
+                    "raw_message, at")
+
+
+def _widen_transport_check(conn: sqlite3.Connection) -> None:
+    """Databases created before the Brevo transport have CHECK (transport IN ('capture', 'smtp')), which would
+    make every Brevo test send fail. SQLite can't alter a CHECK, so rebuild the table, keeping every row."""
+    row = conn.execute("SELECT sql FROM sqlite_master WHERE type='table' AND name='deliveries'").fetchone()
+    if not row or "'brevo'" in row[0]:
+        return
+    conn.execute("PRAGMA foreign_keys = OFF")
+    try:
+        with conn:
+            conn.execute("ALTER TABLE deliveries RENAME TO deliveries_before_brevo")
+            create = re.search(r"CREATE TABLE IF NOT EXISTS deliveries \(.*?\n\);", SCHEMA.read_text(encoding="utf-8"),
+                               re.S)
+            conn.execute(create.group(0))
+            copy = f"INSERT INTO deliveries ({DELIVERY_COLUMNS}) SELECT {DELIVERY_COLUMNS} FROM deliveries_before_brevo"  # noqa: S608, E501 (fixed names)
+            conn.execute(copy)
+            conn.execute("DROP TABLE deliveries_before_brevo")
+    finally:
+        conn.execute("PRAGMA foreign_keys = ON")
 
 
 # Columns copied when a single-user database is moved to the per-user layout (every row becomes 'local').

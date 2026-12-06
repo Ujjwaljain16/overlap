@@ -119,7 +119,7 @@ CREATE TABLE IF NOT EXISTS deliveries (
     user_id         TEXT NOT NULL DEFAULT 'local',
     draft_id        INTEGER NOT NULL REFERENCES drafts(id) ON DELETE CASCADE,
     idempotency_key TEXT NOT NULL UNIQUE,
-    transport       TEXT NOT NULL CHECK (transport IN ('capture', 'smtp')),
+    transport       TEXT NOT NULL CHECK (transport IN ('capture', 'smtp', 'brevo')),
     delivered_to    TEXT NOT NULL,
     intended_for    TEXT NOT NULL,
     status          TEXT NOT NULL CHECK (status IN ('pending', 'captured', 'delivered', 'failed', 'unknown')),
