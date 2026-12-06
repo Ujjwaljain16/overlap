@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { api, ApiError, STATUS_LABEL, type Fact, type PersonRow } from '../api'
+import { api, ApiError, STATUS_LABEL, type Connection, type Fact, type PersonRow } from '../api'
 import type { Go } from '../App'
 import { Avatar, Empty, ErrorBox, ScoreBar, SignalList, Skeleton, SourceLinks, useLoad, useToast } from '../ui'
 
@@ -49,6 +49,21 @@ function FactTable({ facts, skip = [] }: { facts: Fact[]; skip?: string[] }) {
   )
 }
 
+function Chips({ items, max }: { items: Connection[]; max?: number }) {
+  if (!items.length) return <span className="muted small">No overlap found yet</span>
+  const shown = max ? items.slice(0, max) : items
+  return (
+    <span className="conns">
+      {shown.map((c) => (
+        <span key={c.key} className={`conn ${c.kind}`} title={c.reason}>
+          {c.label}
+        </span>
+      ))}
+      {items.length > shown.length && <span className="conn more">+{items.length - shown.length}</span>}
+    </span>
+  )
+}
+
 function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; go: Go; onChange: () => void }) {
   const toast = useToast()
   const { data: d, error, loading, reload } = useLoad(() => api.dossier(id, alpha), [id, alpha])
@@ -89,6 +104,9 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
           ×
         </button>
       </header>
+      <div className="dossier-chips">
+        <Chips items={d.connections} />
+      </div>
       <div className="score-row">
         <div>
           <small>Career fit</small>
@@ -101,7 +119,7 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
         <div>
           <small>Evidence</small>
           <span>
-            {s.known_signals}/{s.total_signals} signals known · {d.evidence_count} sources
+            {s.known_signals}/{s.total_signals} signals known · {d.evidence_count} {d.evidence_count === 1 ? 'source' : 'sources'}
           </span>
         </div>
       </div>
@@ -128,13 +146,13 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
         ))}
       </section>
 
-      <section>
-        <h3>Why this person?</h3>
+      <details className="why">
+        <summary>Why this rank?</summary>
         <h4>Career fit</h4>
         <SignalList signals={s.career} />
         <h4>Shared background</h4>
         <SignalList signals={s.shared} />
-      </section>
+      </details>
 
       <section>
         <h3>Background</h3>
@@ -179,6 +197,10 @@ const EMAIL_LABEL: Record<string, [string, string]> = {
   unknown: ['Unknown', "We couldn't check the domain."],
 }
 
+const PAGE = 25
+const SECTOR_NAMES: Record<string, string> = { ai: 'AI', devtools: 'Developer tools', saas: 'B2B SaaS', fintech: 'Fintech' }
+const SECTOR = (s: string) => SECTOR_NAMES[s] ?? s
+
 export default function Discover({ go, openId }: { go: Go; openId: number | null }) {
   const toast = useToast()
   const [alpha, setAlpha] = useState<number | null>(null)
@@ -188,6 +210,8 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
   const [q, setQ] = useState('')
   const [notContacted, setNotContacted] = useState(false)
   const [selected, setSelected] = useState<Set<number>>(new Set())
+  const [paging, setPaging] = useState({ key: '', n: PAGE })
+  const [drafting, setDrafting] = useState(false)
 
   useEffect(() => {
     api
@@ -209,24 +233,32 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
     () => (alpha === null ? new Promise<never>(() => {}) : api.people(params)),
     [alpha, sector, stage, q, notContacted],
   )
+  const filterKey = `${sector}|${stage}|${q}|${notContacted}`
+  const shown = paging.key === filterKey ? paging.n : PAGE
 
   const commitAlpha = (v: number) => {
     setAlpha(v)
     api.saveSettings(v).catch(() => {})
   }
 
-  const bulk = async () => {
+  const bulk = async (ids: number[], thenOpen = false) => {
+    setDrafting(true)
     try {
-      const r = await api.bulkDrafts([...selected])
+      const r = await api.bulkDrafts(ids)
       toast(`${r.created.length} drafts created${r.skipped.length ? `, ${r.skipped.length} skipped (already drafted)` : ''}`)
       setSelected(new Set())
-      reload()
+      if (thenOpen) go('messages')
+      else reload()
     } catch (e) {
       toast((e as Error).message, 'error')
+    } finally {
+      setDrafting(false)
     }
   }
 
   const people: PersonRow[] = data?.people ?? []
+  const next = people.filter((p) => !p.below_floor && !p.status && !p.draft_id).slice(0, 10)
+  const visible = people.slice(0, shown)
   const toggle = (id: number) =>
     setSelected((s) => {
       const n = new Set(s)
@@ -248,12 +280,27 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
               </p>
             )}
           </div>
-          {selected.size > 0 && (
-            <button className="btn primary" onClick={bulk}>
-              Draft emails for {selected.size} selected
-            </button>
-          )}
         </header>
+        {next.length > 0 && !openId && !q && (
+          <section className="next-up" aria-label="Your next founders to contact">
+            <div>
+              <h2>Your next {next.length}</h2>
+              <p className="muted small">The highest-ranked founders you haven't drafted for yet. One draft each, built from your strongest shared angle.</p>
+            </div>
+            <ol>
+              {next.map((p) => (
+                <li key={p.id}>
+                  <button className="linklike" onClick={() => go('discover', p.id)}>
+                    {p.name.split(' ')[0]} <span className="muted">· {p.company.name}</span>
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button className="btn primary" disabled={drafting} onClick={() => bulk(next.map((p) => p.id), true)}>
+              {drafting ? 'Drafting…' : `Draft all ${next.length}`}
+            </button>
+          </section>
+        )}
         <div className="toolbar">
           <label className="slider">
             <span>Prioritise</span>
@@ -274,8 +321,8 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
           <select value={sector} onChange={(e) => setSector(e.target.value)} aria-label="Sector">
             <option value="">All sectors</option>
             <option value="ai">AI</option>
-            <option value="devtools">Devtools</option>
-            <option value="saas">SaaS</option>
+            <option value="devtools">Developer tools</option>
+            <option value="saas">B2B SaaS</option>
             <option value="fintech">Fintech</option>
           </select>
           <select value={stage} onChange={(e) => setStage(e.target.value)} aria-label="Stage">
@@ -304,14 +351,13 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
                 <th>#</th>
                 <th>Founder</th>
                 {!openId && <th>Company</th>}
-                {!openId && <th>Background</th>}
+                {!openId && <th>What connects you</th>}
                 <th>Career fit</th>
                 <th>Shared</th>
-                {!openId && <th>Top reason</th>}
               </tr>
             </thead>
             <tbody>
-              {people.map((p, i) => (
+              {visible.map((p, i) => (
                 <tr
                   key={p.id}
                   className={`${openId === p.id ? 'active' : ''} ${p.below_floor && !people[i - 1]?.below_floor && i > 0 ? 'floor' : ''}`}
@@ -335,30 +381,39 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
                     <td>
                       {p.company.name}
                       <small className="muted block">
-                        {p.sectors.join(', ')}
+                        {p.sectors.map(SECTOR).join(', ')}
                         {p.stage ? ` · ${p.stage}` : ''}
                       </small>
                     </td>
                   )}
-                  {!openId && <td className="small">{[...p.education, ...p.employers].slice(0, 3).join(', ') || <span className="muted">unknown</span>}</td>}
+                  {!openId && (
+                    <td className="reason">
+                      <Chips items={p.connections} max={4} />
+                      <small className="muted block">
+                        {p.known_signals}/{p.total_signals} signals known · {p.evidence_count} {p.evidence_count === 1 ? 'source' : 'sources'}
+                      </small>
+                    </td>
+                  )}
                   <td>
                     <ScoreBar value={p.career_fit} label="Career fit" />
                   </td>
                   <td>
                     <ScoreBar value={p.shared_background} label="Shared background" />
                   </td>
-                  {!openId && (
-                    <td className="reason">
-                      {p.top_reason}
-                      <small className="muted block">
-                        {p.known_signals}/{p.total_signals} signals known · {p.evidence_count} sources
-                      </small>
-                    </td>
-                  )}
                 </tr>
               ))}
             </tbody>
           </table>
+        )}
+        {people.length > shown && (
+          <div className="more-row">
+            <button className="btn" onClick={() => setPaging({ key: filterKey, n: shown + PAGE })}>
+              Show {Math.min(PAGE, people.length - shown)} more
+            </button>
+            <span className="muted small">
+              Showing {shown} of {people.length}
+            </span>
+          </div>
         )}
         {people.some((p) => p.below_floor) && (
           <p className="muted small">
@@ -367,6 +422,19 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
           </p>
         )}
       </div>
+      {selected.size > 0 && (
+        <div className="selection-bar" role="region" aria-label="Selection">
+          <span>
+            <strong>{selected.size}</strong> selected
+          </span>
+          <button className="btn ghost" onClick={() => setSelected(new Set())}>
+            Clear
+          </button>
+          <button className="btn primary" disabled={drafting} onClick={() => bulk([...selected])}>
+            {drafting ? 'Drafting…' : `Draft ${selected.size} ${selected.size === 1 ? 'email' : 'emails'}`}
+          </button>
+        </div>
+      )}
       {openId && alpha !== null && (
         <div className="detail-pane">
           <DossierPanel id={openId} alpha={alpha} go={go} onChange={reload} />

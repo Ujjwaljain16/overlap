@@ -139,11 +139,31 @@ export default function Outreach({ go }: { go: Go }) {
           <div key={key} className="funnel-step">
             <span className="funnel-num">{f[key]}</span>
             <span>{label}</span>
-            {i > 0 && <small className="muted">{pct(f[key], f[FUNNEL[i - 1][0]])} of previous</small>}
+            {i > 0 && f[FUNNEL[i - 1][0]] > 0 && <small className="muted">{pct(f[key], f[FUNNEL[i - 1][0]])} of {FUNNEL[i - 1][1].toLowerCase()}</small>}
           </div>
         ))}
       </div>
 
+      {data.people.length > 0 && (() => {
+        const due = data.follow_ups_due.length
+        const unsent = data.people.filter((r) => r.status === 'drafted')
+        const [text, action, to] =
+          due > 0
+            ? [`${due} follow-up${due === 1 ? ' is' : 's are'} due. A short, polite nudge is enough.`, 'See below', null]
+            : unsent.length > 0
+              ? [`${unsent.length} draft${unsent.length === 1 ? '' : 's'} waiting for review.`, 'Review drafts →', unsent[0].draft_id]
+              : ['Everything drafted has been sent. Find the next founders to contact.', 'Discover →', null]
+        return (
+          <p className="next-action">
+            <strong>Next:</strong> {text}{' '}
+            {due === 0 && (
+              <button className="btn small primary" onClick={() => (unsent.length ? go('messages', to) : go('discover'))}>
+                {action}
+              </button>
+            )}
+          </p>
+        )
+      })()}
       {data.follow_ups_due.length > 0 && (
         <section className="card">
           <h2>Follow-ups due</h2>

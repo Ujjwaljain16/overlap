@@ -38,7 +38,7 @@ const NEXT = 'overlap.after-sign-in'
 // Supabase appends the session as "#access_token=…", so the return address can't carry our own "#page":
 // that would leave two fragments and the session unread. The page to open is remembered here instead.
 const back = () => {
-  sessionStorage.setItem(NEXT, 'background')
+  sessionStorage.setItem(NEXT, 'start')
   return `${window.location.origin}${window.location.pathname}`
 }
 

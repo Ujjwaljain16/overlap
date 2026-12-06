@@ -199,3 +199,26 @@ pre { white-space: pre-wrap; }
 }
 .visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); border: 0; }
 .btn:focus-within { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+/* Discover: connection chips, next-up strip, paging, selection bar */
+.conns { display: flex; flex-wrap: wrap; gap: 4px; }
+.conn { display: inline-block; font-size: 12px; line-height: 1.5; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); white-space: nowrap; max-width: 220px; overflow: hidden; text-overflow: ellipsis; }
+.conn.shared { background: var(--accent-soft); border-color: transparent; color: var(--accent); font-weight: 600; }
+.conn.more { color: var(--muted); }
+.dossier-chips { margin: 12px 0 0; }
+.next-up { display: grid; grid-template-columns: minmax(200px, 1fr) 2fr auto; gap: 16px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 14px; }
+.next-up h2 { margin: 0; font-size: 16px; }
+.next-up p { margin: 2px 0 0; }
+.next-up ol { display: flex; flex-wrap: wrap; gap: 4px 12px; margin: 0; padding: 0; list-style: none; counter-reset: n; }
+.next-up li { counter-increment: n; font-size: 13px; }
+.next-up li::before { content: counter(n) "."; color: var(--muted); margin-right: 3px; font-variant-numeric: tabular-nums; }
+.linklike { border: 0; background: none; padding: 0; font: inherit; color: var(--text); cursor: pointer; }
+.linklike:hover { text-decoration: underline; }
+.more-row { display: flex; gap: 12px; align-items: center; margin: 12px 0; }
+.selection-bar { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; background: var(--text); color: white; padding: 8px 10px 8px 16px; border-radius: 10px; box-shadow: 0 6px 24px rgba(0,0,0,.18); z-index: 20; }
+.selection-bar .btn.ghost { color: #ddd; }
+details.why { margin: 6px 0 14px; border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; }
+details.why summary { cursor: pointer; font-weight: 600; }
+@media (max-width: 900px) { .next-up { grid-template-columns: 1fr; } }
+.review-bar { display: flex; align-items: center; gap: 10px; padding: 6px 8px; margin: -4px 0 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
+.next-action { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--accent-soft); border-radius: 6px; padding: 8px 12px; margin: 0 0 14px; }

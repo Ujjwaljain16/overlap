@@ -3,7 +3,9 @@ import { api, download, STATUS_LABEL, type Angle, type Draft } from '../api'
 import type { Go } from '../App'
 import { Avatar, Empty, ErrorBox, Skeleton, SourceLinks, newKey, useLoad, useToast } from '../ui'
 
-function Editor({ id, onChange }: { id: number; onChange: () => void }) {
+type Nav = { pos: number; total: number; prev?: () => void; next?: () => void }
+
+function Editor({ id, onChange, nav }: { id: number; onChange: () => void; nav: Nav }) {
   const toast = useToast()
   const { data: draft, error, loading, reload, setData } = useLoad(() => api.draft(id), [id])
   const [angles, setAngles] = useState<Angle[]>([])
@@ -70,7 +72,12 @@ function Editor({ id, onChange }: { id: number; onChange: () => void }) {
     try {
       const r = await api.testSend(id, newKey())
       if (r.status === 'failed' || r.status === 'unknown') toast(`Test send ${r.status}: ${r.error}`, 'error')
-      else if (r.status === 'captured') toast(`Kept in the test outbox${r.recipient_note ? `: ${r.recipient_note}` : ''}`)
+      else if (r.status === 'captured')
+        toast(
+          r.delivered_to === 'outbox only'
+            ? `Saved in your test outbox: ${r.recipient_note ?? 'no inbox to deliver to'}`
+            : `Saved in your test outbox, addressed to ${r.delivered_to}. Nothing went to the founder.`,
+        )
       else toast(`Delivered to ${r.delivered_to}`)
       reload()
     } catch (e) {
@@ -80,8 +87,45 @@ function Editor({ id, onChange }: { id: number; onChange: () => void }) {
     }
   }
 
+  const markSent = async () => {
+    setBusy(true)
+    try {
+      await api.setStatus(draft.person.id, 'sent')
+      toast(`${draft.person.name} marked as sent. Follow-up reminder set on Outreach.`)
+      onChange()
+      if (nav.next) nav.next()
+      else reload()
+    } catch (e) {
+      toast((e as Error).message, 'error')
+    } finally {
+      setBusy(false)
+    }
+  }
+
   return (
     <article className="editor">
+      <div className="review-bar" aria-label="Review queue">
+        <button className="btn small ghost" disabled={!nav.prev} onClick={nav.prev}>
+          ← Previous
+        </button>
+        <span>
+          Draft <strong>{nav.pos}</strong> of {nav.total}
+        </span>
+        <span className="grow" />
+        {draft.status === 'drafted' && (
+          <button
+            className="btn small"
+            disabled={busy || changed}
+            title={changed ? 'Save your edits first' : 'Use this after you have sent the email yourself from your own inbox'}
+            onClick={markSent}
+          >
+            I sent it{nav.next ? ', next' : ''}
+          </button>
+        )}
+        <button className="btn small ghost" disabled={!nav.next} onClick={nav.next}>
+          {draft.status === 'drafted' ? 'Skip' : 'Next'} →
+        </button>
+      </div>
       <header className="editor-head">
         <Avatar name={draft.person.name} />
         <div>
@@ -287,6 +331,15 @@ export default function Messages({ go, openId }: { go: Go; openId: number | null
                   onChange={() => {
                     reload()
                   }}
+                  nav={(() => {
+                    const i = data.findIndex((d) => d.id === openId)
+                    return {
+                      pos: i + 1,
+                      total: data.length,
+                      prev: i > 0 ? () => go('messages', data[i - 1].id) : undefined,
+                      next: i >= 0 && i < data.length - 1 ? () => go('messages', data[i + 1].id) : undefined,
+                    }
+                  })()}
                 />
               ) : (
                 <Empty title="Pick a draft" />

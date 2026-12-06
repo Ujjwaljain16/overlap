@@ -37,6 +37,7 @@ export type Proposal = {
   message: string
 }
 
+export type Connection = { key: string; kind: 'shared' | 'career'; label: string; reason: string }
 export type PersonRow = {
   rank: number
   id: number
@@ -52,6 +53,7 @@ export type PersonRow = {
   rank_score: number
   below_floor: boolean
   top_reason: string
+  connections: Connection[]
   known_signals: number
   total_signals: number
   evidence_count: number
@@ -94,6 +96,7 @@ export type Dossier = {
     shared: Signal[]
   }
   angles: Angle[]
+  connections: Connection[]
   email: { label: string; redacted: string | null; summary: Record<string, unknown> }
   outreach: { status: string; follow_up_on: string | null; notes: string } | null
   draft_id: number | null
