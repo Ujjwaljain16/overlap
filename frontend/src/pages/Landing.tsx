@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react'
 import { api, type Coverage } from '../api'
+import { authEnabled } from '../auth'
 import '../landing.css'
 
 // The mockups use invented people and companies so the page never advertises a real person.
@@ -33,7 +34,9 @@ const FAQ = [
   },
   {
     q: 'What happens to my CV?',
-    a: 'It stays on your machine, in a local database. One click on "Reset profile" deletes your CV text, facts, drafts and history.',
+    a: authEnabled
+      ? 'It is stored in your account, and the database only ever shows your rows to you. To read it, the CV text is sent once to the AI model (Groq, gpt-oss-20b); founders never see it. "Reset profile" deletes your CV text, facts, drafts and history, and "Delete account" removes everything, including your sign-in.'
+      : 'It stays on your machine, in a local database. One click on "Reset profile" deletes your CV text, facts, drafts and history.',
   },
 ]
 
@@ -266,11 +269,19 @@ export default function Landing() {
           <div className="lp-amount">
             ₹0<small> / forever</small>
           </div>
-          <p className="muted">Runs on your laptop. No accounts, no API keys, no paid services.</p>
+          <p className="muted">
+            {authEnabled
+              ? 'Sign in with Google, or try it without an account. No card, no paid services.'
+              : 'Runs on your laptop. No accounts, no API keys, no paid services.'}
+          </p>
           <ul>
             <li>
-              <strong>Unlimited drafts</strong>
-              <span>Generated locally from facts, with no model bill.</span>
+              <strong>{authEnabled ? 'AI drafts, every day' : 'Unlimited drafts'}</strong>
+              <span>
+                {authEnabled
+                  ? 'A daily allowance of AI drafts; after that, drafts come from a fact-based template.'
+                  : 'Generated locally from facts, with no model bill.'}
+              </span>
             </li>
             <li>
               <strong>Every founder, ranked for you</strong>
