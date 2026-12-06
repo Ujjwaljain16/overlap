@@ -2,111 +2,224 @@
 
 *Find the right founders. Start conversations worth having.*
 
-Overlap helps a student or early-career engineer reach founders of Indian startups (AI, developer tools, B2B
-SaaS, fintech). You add your CV; Overlap ranks 204 founders across 90 startups by **career fit** and **shared
-background**, shows a sourced dossier for each, drafts a short email built only from checked facts, lets you
-edit it and send a **test to your own inbox**, and tracks the conversation.
+[![ci](https://github.com/Ujjwaljain16/overlap/actions/workflows/ci.yml/badge.svg)](https://github.com/Ujjwaljain16/overlap/actions/workflows/ci.yml)
 
-It never emails a founder. The server fixes the recipient of every send to your own test inbox.
+**Live app: https://overlap-jade.vercel.app** · API health: https://overlap-api-tmdw.onrender.com/api/health
 
-- **Methodology** (approach, data, email finding, matching, costs, limits): [docs/METHODOLOGY.md](docs/METHODOLOGY.md)
-- **Experiments** behind each decision: [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md)
-- **Founder-email report** on the real sample: [docs/EMAIL_REPORT.md](docs/EMAIL_REPORT.md)
+Overlap helps a student or early-career engineer write to founders of Indian startups (AI, developer tools, B2B
+SaaS, fintech). Add your CV and Overlap ranks **204 founders across 90 startups** by **career fit** (does the
+company match what you want?) and **shared background** (what do you genuinely have in common?), shows a
+sourced dossier for each, and drafts a short email built only from facts it can point to. You edit it, send a
+**test to your own inbox**, and track the conversation.
 
-## The flow
+It never emails a founder. The server decides the recipient of every send, and it is always you.
 
-1. **Get started** (`#start`). Drop a CV (PDF, Word or text), paste it, or fill it in by hand. Say what you want
-   (sectors, stage, roles) and a little about yourself. Check the facts Overlap read; nothing is used until you
-   confirm it.
-2. **Discover** (`#discover`). Founders ranked for you, with chips showing what connects you ("IIT Madras",
-   "Ex-Microsoft", "FastAPI · observability"). "Your next 10" drafts the top ten in one click. A slider sets how
-   much career fit counts against shared background. Click a founder for the dossier: angles for the email,
-   sourced background, company facts, email evidence, and "Why this rank?".
-3. **Messages** (`#messages`). Review drafts one by one ("Draft 3 of 10"). Every sentence lists the facts behind
-   it. Switch angle, regenerate the wording, edit, export `.eml`, or send a test to yourself. "I sent it" marks
-   a founder as contacted once you've sent it from your own mail.
-4. **Outreach** (`#outreach`). Funnel (drafted → sent → replied → call booked), statuses, follow-up dates and a
-   timeline per founder.
-5. **Data** (`#data`). Coverage of the database: companies, founders, facts, sources, and email evidence.
+![Founders ranked for a sample profile, with the reasons each one connects](docs/screenshots/discover.png)
+
+---
+
+## Try it in one minute
+
+1. Open **https://overlap-jade.vercel.app** and click **Get started**.
+2. Choose **Try it without an account** (a private demo session), or **Continue with Google**.
+3. Click **Try a sample profile**. It reads an invented CV (Asha Verma, IIT Delhi, ex-Razorpay intern) and
+   picks AI + developer tools, early stage. Or drop your own CV (PDF, Word or text).
+4. Check the facts Overlap read → **See founders ranked for you** → open a founder → **Open draft**.
+5. In **Messages**, edit the draft and **Send test to my inbox**. Signed in with Google, it arrives in your
+   Gmail as `[TEST] …`. In a demo session it stays in the app's outbox.
+6. **Delete account** (sidebar) removes everything, including the sign-in.
+
+The API runs on Render's free plan. A scheduled job keeps it awake; if it was asleep, the first request takes
+about a minute.
+
+## Where to look
+
+| You want | Go to |
+|---|---|
+| The approach, data, email finding, matching, costs, limits (the 9 sections) | [docs/METHODOLOGY.md](docs/METHODOLOGY.md) |
+| Founder email discovery on the real sample, per company (redacted) | [docs/EMAIL_REPORT.md](docs/EMAIL_REPORT.md) |
+| Every measured decision (sources tried and dropped, ranking quality, AI model choice) | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) |
+| Answers for the submission form | [docs/SUBMISSION.md](docs/SUBMISSION.md) |
+| Running state, setup details, what's left (for whoever continues the work) | [docs/HANDOFF.md](docs/HANDOFF.md) |
+
+## What it does
+
+**1. Reads your CV, and shows its working.** PDF, Word or pasted text, with awkward layouts handled (two
+columns, letter-spaced headings, LinkedIn exports). Every fact (college, employer, project, skill, interest)
+carries the exact line it came from, and nothing is used until you confirm it. Name, email, city and interests
+prefill the form.
+
+![Onboarding: each fact shows the CV line it came from](docs/screenshots/start.png)
+
+**2. Ranks founders with two scores kept apart.** Career fit (sector, stage, hiring, your skills against their
+product) and shared background (same college, past employer, interests, city). A slider sets the balance.
+Missing data counts as *unknown*, never as a mismatch, and each row says how many of nine signals are known.
+
+**3. A dossier for every founder.** Angles for the email, each backed by a quote from your CV and a sourced
+fact about them; background; company facts with their source type; email evidence; and "Why this rank?".
+
+![Dossier: angles, each with your CV line and their sourced fact](docs/screenshots/dossier.png)
+
+**4. Emails that can't invent things.** GPT-OSS 20B (on Groq) writes the draft as structured JSON, where every
+sentence lists the fact ids it uses. A checker then rejects the draft if it cites a fact that doesn't exist,
+names anything not in the cited facts, or claims shared history, praise or expertise the facts don't support.
+One retry with the errors; if it still fails, a deterministic template is used, and the UI says which you got.
+
+![An AI draft, labelled, with the facts behind every sentence below it](docs/screenshots/messages.png)
+
+**5. Safe sending and tracking.** Test sends go only to your own confirmed email (or the outbox). Statuses
+(drafted → sent → replied → call booked), notes, follow-up dates and a timeline per founder.
+
+## What's different
+
+- **Every claim is traceable.** 847 facts about companies and founders, each linked to a source page with a
+  retrieval date; every email sentence lists the facts it uses.
+- **The AI is checked, not trusted.** The checker was built from reading real failures: 30 persona × founder
+  pairs, every passing email read by hand, rules added for each pattern that got through. It cut unsupported
+  claims in passing emails from about 10 in 24 to about 1 in 7 (EXPERIMENTS E7).
+- **Honest email evidence.** Each founder's email gets a label for the strongest evidence that exists
+  (published, pattern supported, domain OK, no mail routing, unknown) and says what that does *not* prove.
+- **Safety by construction.** The recipient is fixed on the server from the signed-in user's confirmed email;
+  a founder's address is never a recipient. Row-level security keeps each user's data their own.
+- **Measured, not assumed.** Sources were tried and dropped on evidence (Wikidata, Wikipedia, Startup India);
+  model choice (20B vs 120B) was decided on hand-checked output, not vibes.
+
+## Founder email discovery
+
+No paid tools, nothing sent, no mailbox probing. For each company: read up to 14 of its own pages (home, about,
+team, contact, careers, privacy, `security.txt`) honouring robots.txt, extract on-domain addresses (plain,
+`mailto:`, Cloudflare-obfuscated, `name [at] domain`), match addresses to founders by naming convention (one
+co-founder's published address reveals the convention for the rest), and check MX once per domain.
+
+Results on all 90 companies / 204 founders, the cost per 1,000 founders, and why the yield is what it is are in
+[docs/EMAIL_REPORT.md](docs/EMAIL_REPORT.md) and METHODOLOGY §3 and §7. Full addresses stay in the local,
+gitignored database; the repo shows redacted forms only (`p•••@signoz.io`).
+
+## Architecture
+
+```mermaid
+flowchart LR
+  subgraph Browser
+    W[React app<br/>Vercel]
+  end
+  W -- "Google or demo sign-in" --> SA[Supabase Auth]
+  W -- "API calls + session token" --> API[FastAPI<br/>Render, Singapore]
+  API -- "verify token (JWKS)" --> SA
+  API -- "SET ROLE overlap_app<br/>row-level security" --> DB[(Supabase Postgres)]
+  API -- "structured JSON, then the fact checker" --> LLM[Groq<br/>GPT-OSS 20B]
+  API -- "HTTPS, to the user's own address only" --> MAIL[Brevo]
+  PIPE[Offline pipeline<br/>datasets, curation, email discovery] -- "snapshot: startups.json" --> DB
+```
+
+- **Two modes, one codebase.** Locally: SQLite, one user, no keys needed. Hosted (`DB_BACKEND=postgres`,
+  `AUTH_MODE=supabase`): every request carries a Supabase session; the API verifies it, then runs as a
+  restricted database role with the user's id set, so Postgres row-level security returns only their rows.
+  Shared data (companies, founders, facts) is read-only to that role.
+- **SQL written once.** The app's SQL is SQLite-dialect; a thin adapter translates it for Postgres (`?` →
+  `%s`, `INSERT OR IGNORE`, `RETURNING id`).
+- **Limits.** Per user per day: 30 AI calls (10 for demo sessions) and 10 real test emails, on top of a global
+  AI ceiling. Past a limit, drafts fall back to the template and emails stay in the outbox, with the reason shown.
 
 ## Run it locally
 
-Needs **Python 3.11+** and **Node 22+**. No API key or account is needed: without a key the email writer uses
-the deterministic template, and test emails are kept in the app's own test outbox.
+Needs **Python 3.11+** and **Node 22+**. No account or API key: without a key, emails use the deterministic
+template, and test emails stay in the app's own outbox.
 
 ```bash
 git clone https://github.com/Ujjwaljain16/overlap.git
 cd overlap
 
-# backend
+# API (terminal 1)
 cd backend
 python -m venv .venv
-# Windows: .venv\Scripts\pip ...   macOS/Linux: .venv/bin/pip ...
-.venv/Scripts/pip install -r requirements-dev.txt
-.venv/Scripts/python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+.venv/bin/pip install -r requirements-dev.txt            # Windows: .venv\Scripts\pip install -r requirements-dev.txt
+.venv/bin/python -m uvicorn app.main:app --port 8000     # Windows: .venv\Scripts\python -m uvicorn app.main:app --port 8000
 
-# frontend (second terminal)
+# App (terminal 2)
 cd frontend
 npm install
-npm run dev            # http://127.0.0.1:5173  (proxies /api to :8000)
+npm run dev                                              # http://127.0.0.1:5173 (proxies /api to :8000)
 ```
 
-The first start creates `backend/data/overlap.db` from the committed snapshot `backend/data/startups.json`
-(90 companies, 204 founders, every fact with its source) and the redacted email-evidence summaries in
-`backend/data/email_summaries.json`.
+The first start builds `backend/data/overlap.db` from the committed snapshot (`backend/data/startups.json`) and
+the redacted email evidence (`backend/data/email_summaries.json`). No network needed.
 
-### Optional settings
+### Settings (optional)
 
-Copy `.env.example` to `.env` at the repo root. Everything has a working default.
+Copy `.env.example` to `.env` at the repo root; everything has a working default. Keys go only in `.env`
+(gitignored) or the host's environment, never in the repo.
 
 | Setting | What it does |
 |---|---|
-| `TEST_INBOX` | Where test emails go. Sends never reach founders. |
-| `MAIL_TRANSPORT=smtp` + `SMTP_*` | Deliver tests to `TEST_INBOX` through your own mailbox (e.g. a Gmail app password). Default `capture` keeps them in the app's test outbox. |
-| `MAIL_TRANSPORT=brevo` + `BREVO_API_KEY` | Deliver tests over Brevo's HTTPS API, for hosts that block SMTP ports (e.g. Render's free tier). |
-| `LLM_PROVIDER=groq` + `GROQ_API_KEY` | AI-written emails with open-weight GPT-OSS 20B on Groq's free tier, checked against the facts. `ollama` runs a local model instead. |
-| `DB_BACKEND=postgres`, `AUTH_MODE=supabase` | Hosted multi-user mode (Supabase Postgres with row-level security, Google sign-in). See [docs/HANDOFF.md](docs/HANDOFF.md). |
+| `LLM_PROVIDER=groq` + `GROQ_API_KEY` | AI-written emails with GPT-OSS 20B on Groq's free tier. `ollama` runs a local model instead. |
+| `TEST_INBOX` | Local mode: where test emails go. |
+| `MAIL_TRANSPORT` | `capture` (default, outbox only), `smtp` (+ `SMTP_*`, e.g. a Gmail app password), or `brevo` (+ `BREVO_API_KEY`, `MAIL_FROM`; HTTPS, for hosts that block SMTP). |
+| `DB_BACKEND=postgres` + `DATABASE_URL` | Postgres instead of SQLite (Supabase session pooler URL). |
+| `AUTH_MODE=supabase` + `SUPABASE_URL`, `SUPABASE_ANON_KEY` | Multi-user sign-in (needs Postgres). The frontend takes `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY` in `frontend/.env.local`. |
+| `AI_USER_DAILY_LIMIT`, `AI_DEMO_DAILY_LIMIT`, `SEND_USER_DAILY_LIMIT` | Hosted per-user daily limits (30, 10, 10). |
+| `CORS_ORIGIN` | Sites allowed to call the API, comma separated. |
 
-Never put keys in the repo; `.env` is gitignored.
+### Deploy your own
+
+Render reads [render.yaml](render.yaml) (New → Blueprint) for the API and asks for the secrets. The frontend is
+a static Vite build (root `frontend`, output `dist`) with `VITE_API_BASE` set to the API URL. Set up a Supabase
+project (Google + anonymous sign-ins), a Brevo verified sender, then point `CORS_ORIGIN` and Supabase's redirect
+URLs at the frontend. Step by step: [docs/HANDOFF.md](docs/HANDOFF.md).
+
+## Quality checks
+
+On Windows, use `.venv\Scripts\` where these say `.venv/bin/`.
+
+```bash
+cd backend
+.venv/bin/python -m pytest -q        # 148 tests on SQLite; 2 Postgres isolation tests need TEST_DATABASE_URL
+.venv/bin/ruff check .
+.venv/bin/python -m scripts.persona_eval    # ranking quality on three personas (EXPERIMENTS E6)
+.venv/bin/python -m scripts.ai_eval         # AI email quality on 30 pairs (EXPERIMENTS E7; needs GROQ_API_KEY)
+
+cd ../frontend
+npm run lint && npm run build
+```
+
+CI runs ruff, pytest, lint and the build on every push. Against Supabase, the isolation tests (two users never
+see each other's rows; deleting one account leaves the other intact) and the API suite pass as the restricted
+database role the deployed app uses.
 
 ## Rebuild the data (optional)
 
 ```bash
 cd backend
-.venv/Scripts/python -m pipeline.build --seed      # rebuild the snapshot from curated + imported data and upsert it
-.venv/Scripts/python -m pipeline.emails --cold     # founder email discovery on official pages; writes docs/EMAIL_REPORT.md
+.venv/bin/python -m pipeline.build --seed     # rebuild the snapshot from curated + imported data
+.venv/bin/python -m pipeline.emails --cold    # founder email discovery; writes docs/EMAIL_REPORT.md
 ```
 
-Email discovery reads only each company's own pages, honours robots.txt, waits a second between requests to a
-host, does one MX lookup per domain, and never probes mailboxes or sends anything. Full addresses stay in the
-local, gitignored database; the repo has redacted forms only (`p•••@signoz.io`).
-
-## Checks
-
-```bash
-cd backend
-.venv/Scripts/python -m pytest -q          # 144 tests (1 Postgres test skipped without TEST_DATABASE_URL)
-.venv/Scripts/ruff check .
-.venv/Scripts/python -m scripts.persona_eval   # ranking quality on three personas
-
-cd ../frontend
-npx tsc -b && npx oxlint src && npm run build
-```
-
-## Stack
-
-React 19 + TypeScript (Vite) · FastAPI (Python) · SQLite locally, Postgres (Supabase) hosted · pypdf, dnspython ·
-GPT-OSS 20B via Groq's free tier (optional) · no paid services. Running cost today: ₹0.
-
-## Layout
+## Repository layout
 
 ```
 backend/
-  app/        API: profile (CV → facts), people (ranking, dossier), drafts (AI + checker, template), outreach
-  pipeline/   offline: import datasets, curate, validate, build snapshot, email discovery
+  app/        API: profile (CV → facts), people (ranking, dossier), drafts (AI + checker, template),
+              outreach, auth (Supabase tokens), db (SQLite/Postgres), mailer (capture/smtp/brevo)
+  pipeline/   offline: import datasets, curate, validate, build the snapshot, email discovery
   data/       curated/*.json (hand-researched), startups.json (snapshot), email_summaries.json (redacted)
-  tests/      pytest suite incl. awkward-CV fixtures and adversarial email-checker cases
+  tests/      pytest, incl. awkward-CV fixtures, adversarial checker cases, Postgres isolation
   scripts/    persona_eval (ranking), ai_eval (AI email quality)
-frontend/src/ pages: Landing, Start (onboarding), Discover, Messages, Outreach, Data
-docs/         METHODOLOGY, EXPERIMENTS, EMAIL_REPORT, HANDOFF, plans
+frontend/src/ pages: Landing, SignIn, Start (onboarding), Discover, Messages, Outreach, Data
+docs/         METHODOLOGY, EMAIL_REPORT, EXPERIMENTS, SUBMISSION, HANDOFF, screenshots
+render.yaml   API deploy blueprint · .github/workflows: ci, keep-awake
 ```
+
+## Stack and cost
+
+React 19 + TypeScript (Vite) · FastAPI (Python 3.11) · SQLite locally, Supabase Postgres + Auth hosted ·
+GPT-OSS 20B on Groq · Brevo for test emails · Render + Vercel. All free tiers: running cost today is ₹0.
+Costs at scale, including email discovery per 1,000 founders, are in METHODOLOGY §7.
+
+## Known limits
+
+- 90 companies is a curated sample, not the whole ecosystem; imported founders often have thin backgrounds.
+- The checker lowers the risk of an invented claim; it can't rule out invented detail inside a grounded clause.
+  That's why every draft is reviewed before a test send.
+- Ranking quality was measured on three invented personas with labels written by one person (EXPERIMENTS E6).
+- Free tiers: Groq's per-minute token cap can push a draft to the template under load; Render sleeps when idle.
+
+More in METHODOLOGY §8.
