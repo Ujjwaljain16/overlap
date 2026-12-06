@@ -306,7 +306,7 @@ Offline pipeline: import datasets → curate → validate → seed · fetch offi
 - **Fetching:** the fetcher re-checks every redirect, refuses private addresses, caps response size, honours
   robots.txt and caches pages on disk.
 - **AI usage log:** `ai_calls` records only the model, outcome, latency and tokens; never prompt or output text.
-- **Tests:** 168 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
+- **Tests:** 170 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
   email discovery and the API (including "a client-supplied recipient is ignored").
 - **Hosted mode (live at overlap-jade.vercel.app):** Supabase Postgres with row-level security and Google sign-in plus anonymous demo
   sessions; a static frontend host and a container for the API; an HTTPS email API, because Render's free tier
