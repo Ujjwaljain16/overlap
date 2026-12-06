@@ -230,3 +230,25 @@ def test_people_rows_carry_connection_chips(client):
     assert all(c["label"] and c["reason"] for c in chips)
     top = client.get(f"/api/people/{rows[0]['id']}").json()
     assert top["connections"] == rows[0]["connections"]
+
+
+def test_deployed_database_picks_up_new_email_summaries_and_names(tmp_path):
+    """A deployed DB is seeded once; a redeploy with a new discovery run must still show the new evidence."""
+    from app.main import refresh_shared_data
+    from pipeline.build import DATA
+
+    db = tmp_path / "deployed.db"
+    with make_client(tmp_path, db_path=db):
+        pass  # first start seeds everything
+    conn = connect(db)
+    slug = next(iter(json.loads((DATA / "email_summaries.json").read_text(encoding="utf-8"))))
+    pid, name = conn.execute("SELECT id, name FROM people WHERE slug = ?", (slug,)).fetchone()
+    conn.execute("UPDATE email_summaries SET best_label = 'unknown', summary = '{}' WHERE person_id = ?", (pid,))
+    conn.execute("UPDATE people SET name = ? WHERE id = ?", (name.upper(), pid))
+    conn.commit()
+    companies = json.loads((DATA / "startups.json").read_text(encoding="utf-8"))["companies"]
+    changed = refresh_shared_data(conn, companies)
+    assert changed["names"] == 1 and changed["email_summaries"] > 0
+    assert conn.execute("SELECT name FROM people WHERE id = ?", (pid,)).fetchone()[0] == name
+    assert conn.execute("SELECT best_label FROM email_summaries WHERE person_id = ?", (pid,)).fetchone()[0] != "unknown"
+    assert refresh_shared_data(conn, companies) == {"names": 0, "email_summaries": 0}  # nothing to do when in step

@@ -11,8 +11,10 @@ Deadline: **Mon 7 Dec 2026, 6 PM IST** (internal target 4 PM). Remote: `github.c
 **Now (6 Dec):** hosted multi-user app is live and click-tested with a demo session; reviewer pieces done
 (README, screenshots, one-click sample profile, keep-awake). Email discovery v2 is merged (DNS, grievance pages, Gravatar: 8 → 30
 founders above "domain OK"; see "Done on 6 Dec"). **Deploy note:** before this merge, a Brevo test send through
-the API failed the `deliveries.transport` CHECK (only capture/smtp); the fix migrates the table on startup, so
-redeploy the API (Render) to pick it up.
+the API failed the `deliveries.transport` CHECK (only capture/smtp); the fix migrates the table on startup
+(Render redeploys on every push). On startup `refresh_shared_data()` also brings a deployed database's redacted
+email summaries and founder names in step with the committed files, so a new discovery run reaches the hosted
+app by pushing `data/email_summaries.json`.
 
 ## How to work on this repo
 1. Read `docs/PLAN_V3.md` (production plan; §9 order of work, §10 accounts, §12 AI layer). `docs/PLAN.md` is the
@@ -55,7 +57,7 @@ The first start creates `backend/data/overlap.db` (gitignored) from `backend/dat
 curated/imported data: `python -m pipeline.build --seed` (upserts companies, people and facts; leaves the user's
 profile, drafts and outreach alone).
 
-Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (158 on SQLite; the 2 Postgres isolation tests are skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
+Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (159 on SQLite; the 2 Postgres isolation tests are skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
 From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
 
 The API tests and the two-account isolation test can also run against Postgres: set `TEST_DATABASE_URL` (same

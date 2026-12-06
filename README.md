@@ -187,7 +187,7 @@ On Windows, use `.venv\Scripts\` where these say `.venv/bin/`.
 
 ```bash
 cd backend
-.venv/bin/python -m pytest -q        # 158 tests on SQLite; 2 Postgres isolation tests need TEST_DATABASE_URL
+.venv/bin/python -m pytest -q        # 159 tests on SQLite; 2 Postgres isolation tests need TEST_DATABASE_URL
 .venv/bin/ruff check .
 .venv/bin/python -m scripts.persona_eval    # ranking quality on three personas (EXPERIMENTS E6)
 .venv/bin/python -m scripts.ai_eval         # AI email quality on 30 pairs (EXPERIMENTS E7; needs GROQ_API_KEY)
