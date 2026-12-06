@@ -251,7 +251,8 @@ Done for submission on 5 Dec:
    manual linking on (for "Save with Google"), and the hosted URL in redirect URLs once deployed.
    The project's MCP server is configured in `.mcp.json` but needs `/mcp` → Authenticate in a terminal.
 3. ~~Google OAuth client~~ done and added to Supabase Auth.
-4. **Hosting:** API on Render from `render.yaml` (New → Blueprint; Singapore, free plan, Python 3.11.9; enter
+4. ~~**Hosting**~~ live: API https://overlap-api-tmdw.onrender.com (Render), app https://overlap-jade.vercel.app
+   (Vercel); `CORS_ORIGIN` and Supabase Site/Redirect URLs point at the Vercel URL. How it was set up: API on Render from `render.yaml` (New → Blueprint; Singapore, free plan, Python 3.11.9; enter
    the `sync: false` secrets in the dashboard). Frontend on Vercel or Cloudflare Pages: root `frontend`, build
    `npm run build`, output `dist`, env `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`, `VITE_API_BASE` = the
    Render URL. Then put the frontend URL in Render's `CORS_ORIGIN` and in Supabase's redirect URLs.
@@ -278,10 +279,12 @@ Done for submission on 5 Dec:
 5. **AI founder enrichment:** run the model over imported founders' bios (only 74/181 have a background fact)
    with the same verbatim-excerpt rule; reviewed before committing.
 6. ~~Postgres + multi-user~~ done (see Database). ~~Auth~~ done in code and tests (see Sign-in).
-7. **Sign-in end to end:** the local servers now run with `DB_BACKEND=postgres AUTH_MODE=supabase`. Google
-   sign-in works in a browser (lands back in the app). Still to click through: demo session, save demo with
-   Google, test send to a confirmed email (records the recipient; real delivery waits for Brevo), two browsers
-   isolated.
+7. **Sign-in end to end:** Google sign-in worked locally. On the live site (2026-12-06), a demo session went
+   through: CV paste (13 facts, prefill), onboarding, ranking (204 founders), an AI draft that passed the
+   checker (2 attempts, 4.9 s), a test send kept in the outbox with the demo reason, delete account (rows gone,
+   Supabase Auth user gone: lookup 403), sign out. Live API checks: health ok, unsigned and forged tokens get
+   401, CORS allows only the Vercel URL. Still to do on the live site: Google sign-in, a test send to the
+   confirmed email (Brevo delivery to the inbox was proven separately), save demo with Google, two browsers.
 8. **Sending + quotas:** ~~Brevo HTTPS transport~~ done: tests mock the API, and one real send through `deliver()` was accepted by Brevo (sender: the account's verified Gmail; a freemail From may land in spam). In `.env` the first occurrence of a key wins, so comment out an old `MAIL_TRANSPORT` line rather than adding a second.
    ~~Per-user daily limits~~ done: AI calls (`llm.for_user`, counted from the user's own `ai_calls` rows; demo
    sessions get fewer) and real test emails (counted from their own deliveries; past the limit the email stays
@@ -292,7 +295,7 @@ Done for submission on 5 Dec:
 9. **Deploy:** ~~Render blueprint~~ and ~~multi-site CORS~~ done (a clean `pip install -r requirements.txt` +
    the blueprint's start command was run locally against Supabase). ~~GitHub Actions~~ done
    (`.github/workflows/ci.yml`: ruff + pytest on 3.11; npm ci, oxlint, tsc + vite build on Node 22).
-   Left: the actual deploy, keep-alive ping, smoke script against the public URL.
+   ~~Deploy~~ done (see Hosting). Left: keep-alive ping, a smoke script against the public URL.
 10. ~~Copy that becomes untrue when hosted~~ done: the landing FAQ, the pricing card and the get-started note
     switch on `authEnabled` (hosted: stored in your account, CV text sent once to Groq to read it, daily AI
     allowance, Delete account). Left: a separate privacy page and a demo banner, if time allows.
