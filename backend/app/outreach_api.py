@@ -7,7 +7,7 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from datetime import date
+from datetime import UTC, date, datetime
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Response
@@ -17,7 +17,7 @@ from app.auth import Identity, current_user, recipient_for
 from app.compose import angles_for
 from app.config import Settings
 from app.db import now, transaction
-from app.deps import get_conn, get_settings
+from app.deps import get_conn, get_llm, get_settings
 from app.grounded import generate
 from app.llm import LLM
 from app.mailer import build_message, deliver
@@ -103,7 +103,7 @@ def _draft_out(conn: sqlite3.Connection, row: sqlite3.Row) -> dict:
             "deliveries": deliveries}
 
 
-def _generate(conn: sqlite3.Connection, settings: Settings, person_id: int, angle_id: str | None,
+def _generate(conn: sqlite3.Connection, llm: LLM, person_id: int, angle_id: str | None,
               variant: int) -> dict:
     found = load_founders(conn, person_id)
     if not found:
@@ -115,7 +115,7 @@ def _generate(conn: sqlite3.Connection, settings: Settings, person_id: int, angl
     angle = next((a for a in angles if a["id"] == angle_id), None) if angle_id else angles[0]
     if angle is None:
         raise HTTPException(422, f"Angle '{angle_id}' isn't supported for this founder")
-    email = generate(LLM(settings, conn), user, founder, angle, read_profile(conn), variant)
+    email = generate(llm, user, founder, angle, read_profile(conn), variant)
     return {"angle": angle, "variant": variant, **email}
 
 
@@ -123,8 +123,8 @@ def _stored_angle(g: dict) -> str:
     return json.dumps({"angle": g["angle"], "variant": g["variant"], "ai": g["ai"]})
 
 
-def _create(conn: sqlite3.Connection, settings: Settings, person_id: int, angle_id: str | None) -> int:
-    g = _generate(conn, settings, person_id, angle_id, 0)
+def _create(conn: sqlite3.Connection, llm: LLM, person_id: int, angle_id: str | None) -> int:
+    g = _generate(conn, llm, person_id, angle_id, 0)
     t = now()
     with transaction(conn):
         cur = conn.execute(
@@ -138,12 +138,12 @@ def _create(conn: sqlite3.Connection, settings: Settings, person_id: int, angle_
     return cur.lastrowid
 
 
-def _overwrite(conn: sqlite3.Connection, settings: Settings, row: sqlite3.Row, angle_id: str | None,
+def _overwrite(conn: sqlite3.Connection, llm: LLM, row: sqlite3.Row, angle_id: str | None,
                confirm: bool) -> None:
     if row["edited"] and not confirm:
         raise HTTPException(409, "This draft has your edits. Confirm to replace them.")
     stored = json.loads(row["angle"])
-    g = _generate(conn, settings, row["person_id"], angle_id or stored["angle"]["id"], stored["variant"] + 1)
+    g = _generate(conn, llm, row["person_id"], angle_id or stored["angle"]["id"], stored["variant"] + 1)
     with transaction(conn):
         conn.execute("UPDATE drafts SET angle = ?, subject = ?, body = ?, facts_used = ?, generator = ?, "
                      "edited = 0, updated_at = ? WHERE id = ?",
@@ -154,19 +154,19 @@ def _overwrite(conn: sqlite3.Connection, settings: Settings, row: sqlite3.Row, a
 
 @router.post("/drafts")
 def create_draft(body: DraftIn, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
-                 settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
+                 llm: LLM = Depends(get_llm)) -> dict:  # noqa: B008
     existing = conn.execute("SELECT * FROM drafts WHERE person_id = ?", (body.person_id,)).fetchone()
     if existing and not body.replace:
         raise HTTPException(409, "A draft already exists for this person")
     if existing:
-        _overwrite(conn, settings, existing, body.angle_id, body.confirm_overwrite_edits)
+        _overwrite(conn, llm, existing, body.angle_id, body.confirm_overwrite_edits)
         return _draft_out(conn, _draft_row(conn, existing["id"]))
-    return _draft_out(conn, _draft_row(conn, _create(conn, settings, body.person_id, body.angle_id)))
+    return _draft_out(conn, _draft_row(conn, _create(conn, llm, body.person_id, body.angle_id)))
 
 
 @router.post("/drafts/bulk")
 def bulk_drafts(body: BulkIn, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
-                settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
+                llm: LLM = Depends(get_llm)) -> dict:  # noqa: B008
     """Uses each founder's strongest angle. Founders who already have a draft are skipped, never overwritten."""
     created, skipped = [], []
     for pid in dict.fromkeys(body.person_ids):
@@ -174,7 +174,7 @@ def bulk_drafts(body: BulkIn, conn: sqlite3.Connection = Depends(get_conn),  # n
             skipped.append(pid)
             continue
         try:
-            created.append(_create(conn, settings, pid, None))
+            created.append(_create(conn, llm, pid, None))
         except HTTPException:
             skipped.append(pid)
     return {"created": created, "skipped": skipped}
@@ -202,8 +202,8 @@ def edit_draft(draft_id: int, body: DraftEdit, conn: sqlite3.Connection = Depend
 
 @router.post("/drafts/{draft_id}/regenerate")
 def regenerate(draft_id: int, body: RegenerateIn, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
-               settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
-    _overwrite(conn, settings, _draft_row(conn, draft_id), body.angle_id, body.confirm_overwrite_edits)
+               llm: LLM = Depends(get_llm)) -> dict:  # noqa: B008
+    _overwrite(conn, llm, _draft_row(conn, draft_id), body.angle_id, body.confirm_overwrite_edits)
     return _draft_out(conn, _draft_row(conn, draft_id))
 
 
@@ -213,6 +213,13 @@ def _intended_for(conn: sqlite3.Connection, person_id: int) -> str:
     return f"{r['name']}, {r['company']}"
 
 
+def _real_sends_today(conn: sqlite3.Connection) -> int:
+    """Test emails that went (or tried to go) out today. Row-level security keeps this to the user's own rows."""
+    day = datetime.now(UTC).date().isoformat()
+    return conn.execute("SELECT COUNT(*) FROM deliveries WHERE at >= ? AND transport != 'capture'",
+                        (day,)).fetchone()[0]
+
+
 @router.post("/drafts/{draft_id}/test-send")
 def test_send(draft_id: int, body: SendIn, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
               settings: Settings = Depends(get_settings),  # noqa: B008
@@ -220,6 +227,9 @@ def test_send(draft_id: int, body: SendIn, conn: sqlite3.Connection = Depends(ge
     row = _draft_row(conn, draft_id)
     intended = _intended_for(conn, row["person_id"])
     to, why = recipient_for(settings, who)
+    if to and settings.auth_mode != "none" and _real_sends_today(conn) >= settings.send_user_daily_limit:
+        to, why = None, (f"you've used today's {settings.send_user_daily_limit} test emails, so this one stays in "
+                         "the outbox; the allowance resets at midnight UTC")
     transport = settings.mail_transport if to else "capture"
     # Reserve the key first so a double click can't produce two deliveries.
     with transaction(conn):

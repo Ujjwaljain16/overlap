@@ -69,3 +69,16 @@ def test_users_only_ever_see_their_own_rows(client):
     finally:
         conn.close()
     assert owner == {draft["id"]: A, b_draft.json()["id"]: B}
+
+
+def test_deleting_an_account_leaves_other_users_untouched(client):
+    a, b = as_user(A), as_user(B)
+    for h in (a, b):
+        assert client.put("/api/profile", json=payload(STUDENT), headers=h).status_code == 200
+        pid = client.get("/api/people", headers=h).json()["people"][0]["id"]
+        assert client.post("/api/drafts", json={"person_id": pid}, headers=h).status_code == 200
+    assert client.delete("/api/account", headers=a).json() == {"deleted": True}
+    assert client.get("/api/profile", headers=a).json()["exists"] is False
+    assert client.get("/api/drafts", headers=a).json() == []
+    assert client.get("/api/profile", headers=b).json()["exists"] is True
+    assert len(client.get("/api/drafts", headers=b).json()) == 1

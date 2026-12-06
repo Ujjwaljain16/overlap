@@ -121,3 +121,63 @@ def test_demo_session_test_send_is_captured_even_with_smtp_configured(tmp_path, 
                         headers=h).json()
     assert r["transport"] == "capture" and r["status"] == "captured" and r["delivered_to"] == "outbox only"
     assert "demo" in r["recipient_note"] and not sent
+
+
+def test_test_emails_stop_at_the_daily_allowance(tmp_path, monkeypatch):
+    from app import outreach_api
+    delivered = []
+    monkeypatch.setattr(outreach_api, "recipient_for", lambda s, who: ("me@example.com", "your confirmed email"))
+    monkeypatch.setattr(outreach_api, "deliver", lambda s, msg, t: delivered.append(t) or ("delivered", None))
+    with TestClient(create_app(settings(tmp_path, send_user_daily_limit=2))) as client:
+        h = {"Authorization": f"Bearer {token()}"}
+        pid = client.get("/api/people", headers=h).json()["people"][0]["id"]
+        draft = client.post("/api/drafts", json={"person_id": pid}, headers=h).json()
+        sends = [client.post(f"/api/drafts/{draft['id']}/test-send", json={"idempotency_key": str(uuid.uuid4())},
+                             headers=h).json() for _ in range(3)]
+    assert [s["transport"] for s in sends] == ["smtp", "smtp", "capture"]
+    assert sends[2]["delivered_to"] == "outbox only" and "2 test emails" in sends[2]["recipient_note"]
+    assert delivered == ["smtp", "smtp", "capture"]
+
+
+def test_ai_allowance_is_per_user_and_smaller_for_demos(tmp_path):
+    from app.db import connect, init_db
+    from app.llm import LLMUnavailable, for_user
+    conn = connect(tmp_path / "ai.db")
+    init_db(conn)
+    s = settings(llm_provider="groq", llm_api_key="k", ai_user_daily_limit=3, ai_demo_daily_limit=1)
+    for _ in range(3):
+        conn.execute("INSERT INTO ai_calls(user_id, purpose, model, outcome, latency_ms, tokens, at) "
+                     "VALUES ('someone-else', 'email', 'm', 'ok', 1, 1, ?)", (time.strftime("%Y-%m-%dT%H:%M:%S"),))
+    me = for_user(s, conn, Identity(USER_ID, anonymous=False))
+    assert me.user_limit == 3 and me.user_calls_today() == 0  # other people's calls don't count against me
+    assert for_user(s, conn, Identity(USER_ID, anonymous=True)).user_limit == 1
+    assert for_user(dataclasses.replace(s, auth_mode="none"), conn, Identity("local", False)).user_limit is None
+    me._record("email", "ok", 1, 1)
+    me._record("email", "ok", 1, 1)
+    me._record("email", "ok", 1, 1)
+    with pytest.raises(LLMUnavailable, match="allowance"):
+        me.chat_json("email", [], {})
+
+
+def test_delete_account_removes_every_personal_row(tmp_path):
+    from app.db import connect
+    from tests.fixtures.personas import STUDENT, payload
+    with TestClient(create_app(settings(tmp_path))) as client:
+        h = {"Authorization": f"Bearer {token()}"}
+        client.put("/api/profile", json={**payload(STUDENT), "facts": STUDENT["facts"]}, headers=h)
+        pid = client.get("/api/people", headers=h).json()["people"][0]["id"]
+        d = client.post("/api/drafts", json={"person_id": pid}, headers=h).json()
+        client.post(f"/api/drafts/{d['id']}/test-send", json={"idempotency_key": str(uuid.uuid4())}, headers=h)
+        client.put("/api/settings", json={"alpha": 0.9}, headers=h)
+        assert client.delete("/api/account", headers=h).json() == {"deleted": True}
+        assert client.get("/api/profile", headers=h).json()["exists"] is False
+    conn = connect(tmp_path / "t.db")
+    for table in ("profile", "profile_facts", "drafts", "deliveries", "outreach", "events", "settings"):
+        assert conn.execute(f"SELECT COUNT(*) FROM {table}").fetchone()[0] == 0, table
+    assert conn.execute("SELECT COUNT(*) FROM ai_calls WHERE user_id = ?", (USER_ID,)).fetchone()[0] == 0
+    conn.close()
+
+
+def test_the_local_app_has_no_account_to_delete(tmp_path):
+    with TestClient(create_app(settings(tmp_path, auth_mode="none"))) as client:
+        assert client.delete("/api/account").status_code == 400

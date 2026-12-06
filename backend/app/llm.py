@@ -46,10 +46,13 @@ class ChatResult:
 
 class LLM:
     def __init__(self, settings: Settings, conn: sqlite3.Connection | None = None,
-                 transport: httpx.BaseTransport | None = None):
+                 transport: httpx.BaseTransport | None = None, user_id: str | None = None,
+                 user_limit: int | None = None):
         self.s = settings
         self.conn = conn
         self.transport = transport
+        self.user_id = user_id
+        self.user_limit = user_limit  # None: only the global ceiling applies
 
     @property
     def name(self) -> str:
@@ -67,16 +70,31 @@ class LLM:
         day = datetime.now(UTC).date().isoformat()
         return self.conn.execute("SELECT COUNT(*) FROM ai_calls WHERE at >= ?", (day,)).fetchone()[0]
 
+    def user_calls_today(self) -> int:
+        if self.conn is None or self.user_id is None:
+            return 0
+        day = datetime.now(UTC).date().isoformat()
+        return self.conn.execute("SELECT COUNT(*) FROM ai_calls WHERE at >= ? AND user_id = ?",
+                                 (day, self.user_id)).fetchone()[0]
+
     def _record(self, purpose: str, outcome: str, latency_ms: int, tokens: int | None) -> None:
-        if self.conn is not None:
+        if self.conn is None:
+            return
+        if self.user_id is None:
             self.conn.execute("INSERT INTO ai_calls(purpose, model, outcome, latency_ms, tokens, at) "
                               "VALUES (?, ?, ?, ?, ?, ?)", (purpose, self.name, outcome, latency_ms, tokens, now()))
+        else:
+            self.conn.execute("INSERT INTO ai_calls(user_id, purpose, model, outcome, latency_ms, tokens, at) "
+                              "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                              (self.user_id, purpose, self.name, outcome, latency_ms, tokens, now()))
 
     def chat_json(self, purpose: str, messages: list[dict], schema: dict, temperature: float = 0.4) -> ChatResult:
         if not self.enabled:
             raise LLMUnavailable("no AI provider configured")
         if self.calls_today() >= self.s.ai_daily_limit:
             raise LLMUnavailable("daily AI limit reached")
+        if self.user_limit is not None and self.user_calls_today() >= self.user_limit:
+            raise LLMUnavailable("your daily AI allowance is used up; it resets at midnight UTC")
         body: dict = {
             "model": self.s.llm_model,
             "messages": messages,
@@ -126,3 +144,11 @@ class LLM:
         tokens = (payload.get("usage") or {}).get("total_tokens")
         self._record(purpose, "ok", latency, tokens)
         return ChatResult(data=data, model=payload.get("model", self.s.llm_model), latency_ms=latency, tokens=tokens)
+
+
+def for_user(settings: Settings, conn: sqlite3.Connection, who) -> LLM:
+    """The model client for a request, with that user's daily allowance (hosted only)."""
+    if settings.auth_mode == "none":
+        return LLM(settings, conn)
+    limit = settings.ai_demo_daily_limit if who.anonymous else settings.ai_user_daily_limit
+    return LLM(settings, conn, user_id=who.user_id, user_limit=limit)

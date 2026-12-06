@@ -10,11 +10,12 @@ from typing import Literal
 from fastapi import APIRouter, Depends, HTTPException, UploadFile
 from pydantic import BaseModel, Field, field_validator
 
+from app.auth import Identity, current_user
 from app.config import Settings
 from app.cv import MAX_BYTES, CVError, document_to_text, extract_facts
 from app.cv_ai import ai_facts, merge
-from app.db import now, transaction
-from app.deps import get_conn, get_settings
+from app.db import connect, is_postgres, now, transaction
+from app.deps import get_conn, get_llm, get_settings
 from app.llm import LLM
 
 router = APIRouter(tags=["profile"])
@@ -109,22 +110,22 @@ def get_profile(conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: 
 
 @router.post("/profile/cv")
 async def upload_cv(file: UploadFile, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
-                    settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
+                    llm: LLM = Depends(get_llm)) -> dict:  # noqa: B008
     data = await file.read(MAX_BYTES + 1)
     try:
         text = document_to_text(data, file.filename or "")
     except CVError as exc:
         raise HTTPException(400, str(exc)) from exc
     _store_cv_text(conn, text)
-    return _proposal(text, LLM(settings, conn))
+    return _proposal(text, llm)
 
 
 @router.post("/profile/text")
 def paste_profile(body: TextIn, conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
-                  settings: Settings = Depends(get_settings)) -> dict:  # noqa: B008
+                  llm: LLM = Depends(get_llm)) -> dict:  # noqa: B008
     """For people without a CV file: paste a profile or CV as text."""
     _store_cv_text(conn, body.text)
-    return _proposal(body.text, LLM(settings, conn))
+    return _proposal(body.text, llm)
 
 
 @router.put("/profile")
@@ -162,3 +163,29 @@ def reset_profile(conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa
         for table in ("deliveries", "drafts", "events", "outreach", "profile_facts", "profile"):
             conn.execute(f"DELETE FROM {table}")  # noqa: S608 - fixed table names
     return {"reset": True}
+
+
+@router.delete("/account")
+def delete_account(conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
+                   settings: Settings = Depends(get_settings),  # noqa: B008
+                   who: Identity = Depends(current_user)) -> dict:  # noqa: B008
+    """Everything the user made, then the sign-in itself. Usage counters stay (they hold no text) but lose the
+    link to the user, so today's global AI ceiling still adds up."""
+    if settings.auth_mode == "none":
+        raise HTTPException(400, "The local app has no account; use Reset profile instead")
+    with transaction(conn):
+        for table in ("deliveries", "drafts", "events", "outreach", "profile_facts", "profile", "settings"):
+            conn.execute(f"DELETE FROM {table}")  # noqa: S608 - fixed table names; RLS limits it to this user
+    if not is_postgres(settings.db_path):
+        with transaction(conn):
+            conn.execute("UPDATE ai_calls SET user_id = 'deleted' WHERE user_id = ?", (who.user_id,))
+        return {"deleted": True}
+    # The app's own role can't touch auth.users or other people's usage rows; the owner connection can.
+    admin = connect(settings.db_path)
+    try:
+        with transaction(admin):
+            admin.execute("UPDATE ai_calls SET user_id = 'deleted' WHERE user_id = ?", (who.user_id,))
+            admin.execute("DELETE FROM auth.users WHERE id::text = ?", (who.user_id,))
+    finally:
+        admin.close()
+    return {"deleted": True}

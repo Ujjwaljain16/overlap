@@ -48,6 +48,10 @@ class Settings:
     auth_mode: str = "none"  # "none" (one local user) or "supabase" (signed-in users; needs Postgres)
     supabase_url: str = ""
     brevo_api_key: str = ""
+    # Per signed-in user per UTC day (hosted only; the local app has one user and only the global ceiling).
+    ai_user_daily_limit: int = 30
+    ai_demo_daily_limit: int = 10
+    send_user_daily_limit: int = 10  # real test deliveries; over it, the email stays in the outbox
     supabase_anon_key: str = ""  # the project's public (publishable/anon) key, for the server-side user lookup
 
 
@@ -95,6 +99,9 @@ def load_settings() -> Settings:
         llm_api_key=os.environ.get("GROQ_API_KEY", "") if provider == "groq" else "",
         llm_timeout_s=float(os.environ.get("LLM_TIMEOUT_S", "30")),
         ai_daily_limit=int(os.environ.get("AI_DAILY_LIMIT", "800")),
+        ai_user_daily_limit=int(os.environ.get("AI_USER_DAILY_LIMIT", "30")),
+        ai_demo_daily_limit=int(os.environ.get("AI_DEMO_DAILY_LIMIT", "10")),
+        send_user_daily_limit=int(os.environ.get("SEND_USER_DAILY_LIMIT", "10")),
         cors_origins=tuple(o.strip().rstrip("/") for o in os.environ.get(
             "CORS_ORIGIN", "http://localhost:5173,http://127.0.0.1:5173").split(",") if o.strip()),
         auth_mode=auth_mode,
