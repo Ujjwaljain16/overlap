@@ -96,6 +96,7 @@ def test_throttle_spaces_one_host_but_not_different_hosts(monkeypatch):
     for t in threads:
         t.join()
     a = sorted(hits["a"])
-    assert all(later - earlier >= 0.19 for earlier, later in zip(a, a[1:], strict=False))
+    # Windows' monotonic clock ticks about every 15 ms, so allow that much slack on a 0.2 s spacing.
+    assert all(later - earlier >= 0.17 for earlier, later in zip(a, a[1:], strict=False))
     assert hits["b"][0] - start < 0.15  # another host isn't held up by host "a"
     f.close()
