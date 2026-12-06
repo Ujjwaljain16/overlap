@@ -243,6 +243,7 @@ export const api = {
   saveProfile: (p: { name: string; email: string; answers: Answers; facts: ProfileFact[] }) =>
     request<Profile>('PUT', '/profile', p),
   resetProfile: () => request<{ reset: boolean }>('DELETE', '/profile'),
+  deleteAccount: () => request<{ deleted: boolean }>('DELETE', '/account'),
   people: (params: Record<string, string>) =>
     request<{ alpha: number; profile_facts: number; people: PersonRow[] }>(
       'GET',

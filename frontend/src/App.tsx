@@ -65,6 +65,16 @@ export default function App() {
   if (authEnabled && session === null) return <SignIn />
   if (page === 'start') return <Start />
   const demo = Boolean(session?.user.is_anonymous)
+  const deleteAccount = async () => {
+    const what = demo ? 'this demo session' : 'your account'
+    if (!window.confirm(`Delete ${what} and everything in it: CV, facts, drafts, test emails and history? This can't be undone.`)) return
+    try {
+      await api.deleteAccount()
+      await signOut()
+    } catch (e) {
+      window.alert(`Couldn't delete the account: ${(e as Error).message}`)
+    }
+  }
 
   return (
     <ToastProvider>
@@ -91,6 +101,9 @@ export default function App() {
                 )}
                 <button className="btn small ghost" onClick={() => signOut()}>
                   Sign out
+                </button>
+                <button className="btn small ghost danger" onClick={deleteAccount}>
+                  Delete account
                 </button>
               </div>
             )}
