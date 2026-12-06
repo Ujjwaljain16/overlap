@@ -96,7 +96,8 @@ export default function Start() {
       if (s?.name) setName(s.name)
       if (s?.email) setEmail(s.email)
       if (s?.city) setAnswers((a) => ({ ...a, city: s.city }))
-      const cvInterests = p.facts.filter((f) => f.kind === 'interest').map((f) => f.value)
+      // Same limits the server checks: at most 15 interests of up to 120 characters each.
+      const cvInterests = p.facts.filter((f) => f.kind === 'interest' && f.value.length <= 120).map((f) => f.value).slice(0, 15)
       if (cvInterests.length) setInterests(cvInterests.join(', '))
       setNote({ text: p.message, tone: p.facts.length ? 'ok' : 'error' })
       setPasting(false)

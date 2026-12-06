@@ -203,6 +203,13 @@ def test_bad_uploads_are_4xx(client):
     assert client.put("/api/profile", json={"answers": {"target_sectors": ["crypto"]}}).status_code == 422
 
 
+def test_long_interest_from_a_cv_can_be_saved(client):
+    long = "Meta PyTorch OpenEnv Hackathon × Scaler School of Technology 2026"  # 65 characters
+    assert client.put("/api/profile", json={"answers": {"interests": [long]}}).status_code == 200
+    too_long = client.put("/api/profile", json={"answers": {"interests": ["x" * 121]}})
+    assert too_long.status_code == 422
+
+
 def test_profile_text_paste(client):
     text = "Education\nIIT Bombay, B.Tech 2020 - 2024\nSkills\nPython, Kubernetes\n"
     r = client.post("/api/profile/text", json={"text": text}).json()

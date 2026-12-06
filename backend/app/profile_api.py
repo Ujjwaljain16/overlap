@@ -45,8 +45,8 @@ class Answers(BaseModel):
     @classmethod
     def short_items(cls, items: list[str]) -> list[str]:
         cleaned = [i.strip() for i in items if i.strip()]
-        if any(len(i) > 60 for i in cleaned):
-            raise ValueError("each item must be at most 60 characters")
+        if any(len(i) > 120 for i in cleaned):
+            raise ValueError("each role or interest must be at most 120 characters")
         return cleaned
 
 
