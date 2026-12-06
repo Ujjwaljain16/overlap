@@ -9,8 +9,10 @@ Deadline: **Mon 7 Dec 2026, 6 PM IST** (internal target 4 PM). Remote: `github.c
 
 **Live:** app https://overlap-jade.vercel.app · API https://overlap-api-tmdw.onrender.com/api/health.
 **Now (6 Dec):** hosted multi-user app is live and click-tested with a demo session; reviewer pieces done
-(README, screenshots, one-click sample profile, keep-awake). Email discovery v2 is being worked on from the
-other machine: pull before touching `pipeline/emails.py`, `pipeline/email_report.py` or the email docs.
+(README, screenshots, one-click sample profile, keep-awake). Email discovery v2 is merged (DNS, grievance pages, Gravatar: 8 → 30
+founders above "domain OK"; see "Done on 6 Dec"). **Deploy note:** before this merge, a Brevo test send through
+the API failed the `deliveries.transport` CHECK (only capture/smtp); the fix migrates the table on startup, so
+redeploy the API (Render) to pick it up.
 
 ## How to work on this repo
 1. Read `docs/PLAN_V3.md` (production plan; §9 order of work, §10 accounts, §12 AI layer). `docs/PLAN.md` is the
@@ -259,8 +261,8 @@ Put `.env.local` back afterwards.
 `GET health` (includes the active AI model).
 
 ## Submission track (decided 5 Dec)
-Submit as the **local app** (GitHub + README setup; the brief allows it). Hosted mode stays in the code but is
-not deployed; everything below under "production-ready" is optional after the deadline.
+Submit as the **local app** (GitHub + README setup; the brief allows it), with the hosted app (Live, above) as
+a bonus for reviewers; everything below under "production-ready" is optional after the deadline.
 
 Done for submission on 5 Dec:
 - Guided onboarding at `#start` (4 steps: CV → what you want → about you → check facts), Mapped-style flow in
