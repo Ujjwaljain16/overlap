@@ -101,7 +101,10 @@ def test_full_flow(client, tmp_path):
     top = people[0]
     dossier = client.get(f"/api/people/{top['id']}").json()
     assert dossier["angles"], "the top-ranked founder should have at least one supported angle"
-    assert dossier["email"]["label"] == "not_researched"
+    # Redacted discovery summaries ship with the snapshot; a full address never reaches the API.
+    assert dossier["email"]["label"] in {"not_researched", "published", "pattern_supported", "domain_ok",
+                                         "no_mail_routing", "unknown"}
+    assert "•••" in (dossier["email"]["redacted"] or "•••")
 
     draft = client.post("/api/drafts", json={"person_id": top["id"]}).json()
     assert draft["status"] == "drafted" and draft["facts_used"]
@@ -211,3 +214,15 @@ def test_browser_calls_allowed_only_from_listed_sites(tmp_path):
             assert r.headers.get("access-control-allow-origin") == origin
         r = c.options("/api/people", headers={"Origin": "https://evil.example", "Access-Control-Request-Method": "GET"})
         assert "access-control-allow-origin" not in r.headers
+
+
+def test_people_rows_carry_connection_chips(client):
+    from tests.fixtures.personas import STUDENT, payload
+
+    client.put("/api/profile", json=payload(STUDENT))
+    rows = client.get("/api/people").json()["people"]
+    chips = [c for r in rows for c in r["connections"]]
+    assert any(c["kind"] == "shared" and c["label"] == "IIT Madras" for c in chips)
+    assert all(c["label"] and c["reason"] for c in chips)
+    top = client.get(f"/api/people/{rows[0]['id']}").json()
+    assert top["connections"] == rows[0]["connections"]

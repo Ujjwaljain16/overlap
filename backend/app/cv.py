@@ -331,12 +331,12 @@ def extract_projects(lines: list[str]) -> list[dict]:
     current: dict | None = None
     for line in lines:
         if (BULLET.match(line) or _is_sentence(line)) and current is not None:
-            current["excerpt"] = (current["excerpt"] + " " + BULLET.sub("", line))[:300]
+            current["excerpt"] = (current["excerpt"] + " · " + BULLET.sub("", line))[:300]
             continue
         title = re.split(r"\s+[–—|-]\s+|:\s", _strip_dates(BULLET.sub("", line)), maxsplit=1)[0].strip()
         if not title or len(title) > 80:
             if current is not None:
-                current["excerpt"] = (current["excerpt"] + " " + line)[:300]
+                current["excerpt"] = (current["excerpt"] + " · " + line)[:300]
             continue
         current = {"kind": "project", "value": title, "excerpt": line, "section": "projects"}
         facts.append(current)

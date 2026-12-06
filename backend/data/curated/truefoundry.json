@@ -18,7 +18,7 @@
     {"kind": "domain", "value": "kubernetes", "sources": ["home"]},
     {"kind": "careers", "value": "backend and platform engineer roles listed", "sources": ["careers"]},
     {"kind": "hiring", "value": "engineering", "sources": ["careers"]},
-    {"kind": "talking_point", "value": "CEO's conversation with CVS Health on running agentic AI at 6 trillion tokens a month (Nov 2026)", "sources": ["blog"]}
+    {"kind": "talking_point", "value": "TrueFoundry's CEO spoke with CVS Health about running agentic AI at 6 trillion tokens a month (Nov 2026)", "sources": ["blog"]}
   ],
   "people": [
     {"slug": "nikunj-bajaj", "name": "Nikunj Bajaj", "role": "Co-founder & CEO", "sources": ["about", "careers"],

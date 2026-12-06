@@ -19,7 +19,7 @@
     {"kind": "city", "value": "Bengaluru", "detail": "Indiranagar office address on site", "sources": ["about"]},
     {"kind": "careers", "value": "backend, frontend, platform and software engineer roles listed", "sources": ["careers"]},
     {"kind": "hiring", "value": "engineering", "sources": ["careers"]},
-    {"kind": "talking_point", "value": "Released a 105B-parameter model checkpoint, announced on its site", "sources": ["home"]}
+    {"kind": "talking_point", "value": "Sarvam released a 105B-parameter model checkpoint, announced on its site", "sources": ["home"]}
   ],
   "people": [
     {"slug": "vivek-raghavan", "name": "Vivek Raghavan", "role": "Co-founder", "sources": ["about"],

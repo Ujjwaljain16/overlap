@@ -120,3 +120,29 @@ def test_personas_get_different_rankings_and_student_gets_career_matches(founder
             assert all(r["career_fit"] > 0 for r in rows[:10])
     assert tops["student"] != tops["backend"] != tops["generalist"]
     assert len(tops["backend"] & tops["generalist"]) < 8
+
+
+def test_project_description_reads_as_a_phrase():
+    from app.compose import _describe
+
+    # the lines under a project are joined with " · "; only the project's own line describes it
+    assert _describe({"value": "DocChat", "excerpt": "DocChat - retrieval-augmented chatbot over PDFs · "
+                      "LangChain, FAISS and an open LLM; answers cite the page"}) == \
+        "DocChat, a retrieval-augmented chatbot over PDFs"
+    assert _describe({"value": "Splitwise clone", "excerpt": "Splitwise clone - React and FastAPI"}) == \
+        "Splitwise clone (React and FastAPI)"
+    long = ("Atlas - a distributed job scheduler for batch workloads across many regions with retries, "
+            "priorities and quotas")
+    assert _describe({"value": "Atlas", "excerpt": long}) == \
+        "Atlas, a distributed job scheduler for batch workloads across many regions with retries"
+    assert not _describe({"value": "X", "excerpt": "X - " + "word " * 40}).endswith("word")
+
+
+def test_generic_api_skill_is_not_a_stack_match():
+    from app.matching import Founder, User, career_fit
+
+    user = User(facts=[{"id": 1, "kind": "skill", "value": "FastAPI"}], answers={})
+    founder = Founder(id=1, slug="f", name="F G", role="CEO", company={"name": "Acme"},
+                      company_facts=[{"id": 9, "kind": "domain", "value": "apis", "sources": []}])
+    stack = next(s for s in career_fit(user, founder) if s.key == "stack")
+    assert stack.state != "match"

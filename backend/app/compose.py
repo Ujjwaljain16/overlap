@@ -9,7 +9,7 @@ from __future__ import annotations
 
 import re
 
-from app.matching import Founder, User, topics_in
+from app.matching import Founder, User, tag_label, topics_in
 
 ANGLE_KEYS = ("institution", "employer", "interest", "city", "domain", "stack")
 
@@ -51,7 +51,8 @@ def _with_article(phrase: str) -> str:
     phrase = _lower_first(phrase)
     if re.match(r"(?i)(a|an|the)\s", phrase):
         return phrase
-    head = re.split(r" for | that | which | built | to |:|\(", phrase)[0].split()
+    head = re.split(r" for | that | which | built | to | over | with | using | in | of | across |:|\(",
+                    phrase)[0].split()
     last = head[-1] if head else ""
     if last.endswith("s") and not last.endswith("ss"):
         return phrase
@@ -60,14 +61,25 @@ def _with_article(phrase: str) -> str:
 
 def _describe(project: dict) -> str:
     """'PaperPal' + excerpt 'PaperPal - RAG chatbot over papers ...' -> 'PaperPal, a RAG chatbot over papers ...'"""
-    excerpt = (project.get("excerpt") or "").strip()
+    # Only the project's own line: the reader joins the lines under it with " · ".
+    excerpt = (project.get("excerpt") or "").split(" · ")[0].strip()
     rest = excerpt[len(project["value"]):] if excerpt.lower().startswith(project["value"].lower()) else ""
-    rest = re.sub(r"^\s*[-–—:|,]\s*", "", rest).split(". ")[0].strip(" .")
+    rest = re.split(r"\.\s|;", re.sub(r"^\s*[-–—:|,]\s*", "", rest))[0].strip(" .")
     if not rest:
         return project["value"]
+    if TECH_LIST.fullmatch(rest):
+        return f"{project['value']} ({rest})"  # "Splitwise clone (React and FastAPI)", not "a React and FastAPI"
     if len(rest) > 90:
-        rest = rest[:90].rsplit(" ", 1)[0]
+        # Shorten at a clause boundary; a phrase cut mid-way reads worse than no description at all.
+        cut = max(rest.rfind(sep, 0, 90) for sep in (", ", " with ", " using ", " in ", " (", " - "))
+        if cut < 20:
+            return project["value"]
+        rest = rest[:cut].strip(" ,(-")
     return f"{project['value']}, {_with_article(rest)}"
+
+
+# A list of tool names ("React and FastAPI", "Go, Redis") rather than a description of what was built.
+TECH_LIST = re.compile(r"(?:[A-Z0-9][\w.+#-]*)(?:(?:\s*,\s*|\s+and\s+|\s*/\s*|\s*\+\s*|\s+)(?:[A-Z0-9][\w.+#-]*))*")
 
 
 def _first_name(name: str) -> str:
@@ -153,7 +165,10 @@ def compose(user: User, founder: Founder, angle: dict, profile: dict, variant: i
         intro = say(f"I'm {name}.", [])
 
     product = next(iter(founder.company_of("product")), None)
-    fill = {"v": fe["value"] if fe else "", "u": ue["value"] if ue else "", "company": company,
+    v = fe["value"] if fe else ""
+    if key in ("stack", "domain"):
+        v = tag_label(v)
+    fill = {"v": v, "u": ue["value"] if ue else "", "company": company,
             "p": _with_article(product["value"]) if product else company, "role": role}
     if ue and ue["kind"] == "project":
         fill["u"] = _describe(ue)
@@ -190,7 +205,8 @@ def compose(user: User, founder: Founder, angle: dict, profile: dict, variant: i
     body = render([])
     talking = next(iter(founder.company_of("talking_point")), None)
     if talking:
-        line = f"I also noticed this: {talking['value'].rstrip('.')}."
+        point = re.sub(r"\s*\((?:[A-Z][a-z]{2} )?\d{4}\)\s*$", "", talking["value"]).rstrip(".")  # drop "(Nov 2026)"
+        line = f"I also saw that {_lower_first(point)}."
         if len(render([line]).split()) <= 110:  # short emails get read; the talking point is optional
             body = render([say(line, founder_fact(talking))])
     subject = _pick(SUBJECTS[key], variant).format(**fill)

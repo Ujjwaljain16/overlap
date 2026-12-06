@@ -36,8 +36,25 @@ TOPICS: dict[str, tuple[str, ...]] = {
     "generative video": ("video", "ffmpeg", "diffusion", "screen recording"),
 }
 # Tags that name a technology (so a listed skill is direct evidence), as opposed to a problem space.
-TECH_TOPICS = {"llm", "kubernetes", "opentelemetry", "apis", "frontend", "speech", "observability", "devops",
+# "apis" is left out on purpose: almost every company exposes an API and almost every CV lists a web framework,
+# so "FastAPI <-> their APIs" said nothing and outranked founders the user genuinely shares a college with.
+TECH_TOPICS = {"llm", "kubernetes", "opentelemetry", "frontend", "speech", "observability", "devops",
                "ai infrastructure"}
+TAG_LABELS = {"llm": "LLMs", "apis": "APIs", "ai agents": "AI agents", "ai infrastructure": "AI infrastructure",
+              "devops": "DevOps", "opentelemetry": "OpenTelemetry", "kyc": "KYC", "voice ai": "voice AI",
+              "low-code": "low-code tools", "frontend": "frontend", "kubernetes": "Kubernetes"}
+
+
+def tag_label(tag: str) -> str:
+    return TAG_LABELS.get(tag, tag)
+
+
+SECTOR_LABELS = {"ai": "AI", "devtools": "developer tools", "saas": "B2B SaaS", "fintech": "fintech"}
+
+
+def sector_label(sector: str) -> str:
+    return SECTOR_LABELS.get(sector, sector)
+
 
 CAREER_POINTS = {"stack": 30, "domain": 20, "sector": 25, "hiring": 15, "stage": 10}
 SHARED_POINTS = {"institution": 50, "employer": 40, "interest": 20, "city": 10}
@@ -130,7 +147,7 @@ def career_fit(user: User, founder: Founder) -> list[Signal]:
         stack.reason = "Add skills to your background to use this signal"
     elif hit := first_hit(skills, tech):
         stack.state, stack.user_evidence, stack.founder_evidence = "match", _user_ev(hit[0]), _founder_ev(hit[1])
-        stack.reason = f"Your skill {hit[0]['value']} ↔ their work on {hit[1]['value']}"
+        stack.reason = f"Your skill {hit[0]['value']} ↔ their work on {tag_label(hit[1]['value'])}"
     else:
         stack.state, stack.reason = "no_match", "None of your listed skills appear in their documented stack"
 
@@ -142,7 +159,7 @@ def career_fit(user: User, founder: Founder) -> list[Signal]:
         domain.reason = "Add projects to your background to use this signal"
     elif hit := first_hit(work, domains):
         domain.state, domain.user_evidence, domain.founder_evidence = "match", _user_ev(hit[0]), _founder_ev(hit[1])
-        domain.reason = f"Your {hit[0]['kind']} {hit[0]['value']} ↔ their focus on {hit[1]['value']}"
+        domain.reason = f"Your {hit[0]['kind']} {hit[0]['value']} ↔ their focus on {tag_label(hit[1]['value'])}"
     else:
         domain.state, domain.reason = "no_match", "Your projects are in a different area from their product"
 
@@ -155,10 +172,10 @@ def career_fit(user: User, founder: Founder) -> list[Signal]:
         sector.reason = "Their sector isn't recorded"
     elif match := next((s for s in sectors if s["value"].lower() in wanted), None):
         sector.state, sector.founder_evidence = "match", _founder_ev(match)
-        sector.reason = f"{founder.company['name']} is in {match['value']}, one of your target sectors"
+        sector.reason = f"{founder.company['name']} is in {sector_label(match['value'])}, one of your target sectors"
     else:
         sector.state = "no_match"
-        sector.reason = f"{founder.company['name']} is in {', '.join(s['value'] for s in sectors)}"
+        sector.reason = f"{founder.company['name']} is in {', '.join(sector_label(s['value']) for s in sectors)}"
 
     hiring = Signal("hiring", "Hiring for roles like yours", CAREER_POINTS["hiring"])
     signs = founder.company_of("hiring") + founder.company_of("careers")

@@ -16,7 +16,7 @@
     {"kind": "domain", "value": "payments", "sources": ["about"]},
     {"kind": "domain", "value": "kyc", "sources": ["blog"]},
     {"kind": "city", "value": "Bengaluru", "sources": ["yc"]},
-    {"kind": "talking_point", "value": "CEO writes the 'Life at Decentro' posts on the company blog (Dec 2025)", "sources": ["blog"]}
+    {"kind": "talking_point", "value": "Decentro's CEO writes the 'Life at Decentro' posts on the company blog (Dec 2025)", "sources": ["blog"]}
   ],
   "people": [
     {"slug": "rohit-taneja", "name": "Rohit Taneja", "role": "Co-founder & CEO", "sources": ["about", "yc"],

@@ -9,7 +9,17 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 
 from app.compose import angles_for
 from app.deps import get_conn
-from app.matching import DEFAULT_ALPHA, Founder, load_founders, load_user, rank, score
+from app.matching import (
+    DEFAULT_ALPHA,
+    SHARED_POINTS,
+    Founder,
+    load_founders,
+    load_user,
+    rank,
+    score,
+    sector_label,
+    tag_label,
+)
 
 router = APIRouter(tags=["people"])
 
@@ -35,6 +45,30 @@ def _evidence_count(f: Founder) -> int:
 
 def _values(facts: list[dict], kind: str) -> list[str]:
     return [x["value"] for x in facts if x["kind"] == kind]
+
+
+def connections(scored: dict) -> list[dict]:
+    """Short chips for the list view: what this user and founder share first, then why the company fits."""
+    chips = []
+    for s in scored["shared"] + scored["career"]:
+        if s["state"] != "match":
+            continue
+        them = (s.get("founder_evidence") or {}).get("value", "")
+        you = (s.get("user_evidence") or {}).get("value", "")
+        label = {
+            "institution": them,
+            "employer": f"Ex-{them}",
+            "interest": them,
+            "city": them,
+            "stack": f"{you} · {tag_label(them)}",
+            "domain": f"{you} ↔ {tag_label(them)}",
+            "sector": sector_label(them),
+            "stage": f"{them.title()} stage",
+            "hiring": "Hiring",
+        }.get(s["key"], s["label"])
+        chips.append({"key": s["key"], "kind": "shared" if s["key"] in SHARED_POINTS else "career",
+                      "label": label, "reason": s["reason"]})
+    return chips
 
 
 @router.get("/people")
@@ -66,6 +100,7 @@ def list_people(conn: sqlite3.Connection = Depends(get_conn),  # noqa: B008
             "education": _values(f.facts, "education"), "employers": _values(f.facts, "employer"),
             "career_fit": r["career_fit"], "shared_background": r["shared_background"],
             "rank_score": r["rank_score"], "below_floor": r["below_floor"], "top_reason": r["top_reason"],
+            "connections": connections(r),
             "known_signals": r["known_signals"], "total_signals": r["total_signals"],
             "evidence_count": _evidence_count(f), "status": status, "draft_id": drafts.get(f.id),
         })
@@ -91,6 +126,7 @@ def dossier(person_id: int, conn: sqlite3.Connection = Depends(get_conn),  # noq
         "facts": f.facts,
         "score": scored,
         "angles": angles_for(scored, f),
+        "connections": connections(scored),
         "email": ({"label": summary["best_label"], "redacted": summary["redacted"],
                    "summary": json.loads(summary["summary"])} if summary else
                   {"label": "not_researched", "redacted": None,

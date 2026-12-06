@@ -496,7 +496,7 @@
     },
     {
      "kind": "talking_point",
-     "value": "Launched Clueso AI v2, an AI video editor with humans in control of creative decisions (Nov 2026)",
+     "value": "Clueso launched Clueso AI v2, an AI video editor that keeps humans in control of creative decisions (Nov 2026)",
      "sources": [
       "blog"
      ]
@@ -814,7 +814,7 @@
     },
     {
      "kind": "talking_point",
-     "value": "CEO writes the 'Life at Decentro' posts on the company blog (Dec 2025)",
+     "value": "Decentro's CEO writes the 'Life at Decentro' posts on the company blog (Dec 2025)",
      "sources": [
       "blog"
      ]
@@ -1147,7 +1147,7 @@
     },
     {
      "kind": "talking_point",
-     "value": "Released a 105B-parameter model checkpoint, announced on its site",
+     "value": "Sarvam released a 105B-parameter model checkpoint, announced on its site",
      "sources": [
       "home"
      ]
@@ -1415,7 +1415,7 @@
     },
     {
      "kind": "talking_point",
-     "value": "CEO's conversation with CVS Health on running agentic AI at 6 trillion tokens a month (Nov 2026)",
+     "value": "TrueFoundry's CEO spoke with CVS Health about running agentic AI at 6 trillion tokens a month (Nov 2026)",
      "sources": [
       "blog"
      ]

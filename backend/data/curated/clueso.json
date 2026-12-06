@@ -18,7 +18,7 @@
     {"kind": "city", "value": "Bengaluru", "sources": ["yc"]},
     {"kind": "founded", "value": "2023", "sources": ["about"]},
     {"kind": "stage", "value": "early", "detail": "Series A ($10M), Oct 2026", "sources": ["blog"]},
-    {"kind": "talking_point", "value": "Launched Clueso AI v2, an AI video editor with humans in control of creative decisions (Nov 2026)", "sources": ["blog"]}
+    {"kind": "talking_point", "value": "Clueso launched Clueso AI v2, an AI video editor that keeps humans in control of creative decisions (Nov 2026)", "sources": ["blog"]}
   ],
   "people": [
     {"slug": "akash-anand", "name": "Akash Anand", "role": "Co-founder & CEO", "sources": ["about", "yc"],
