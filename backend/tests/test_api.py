@@ -207,6 +207,7 @@ def test_profile_text_paste(client):
     text = "Education\nIIT Bombay, B.Tech 2020 - 2024\nSkills\nPython, Kubernetes\n"
     r = client.post("/api/profile/text", json={"text": text}).json()
     assert ("education", "IIT Bombay") in {(f["kind"], f["value"]) for f in r["facts"]}
+    assert r["message"].startswith("Found")  # a short paste isn't mistaken for a scanned PDF
 
 
 def test_settings_alpha_changes_ranking_inputs(client):

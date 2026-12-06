@@ -86,12 +86,12 @@ def _store_cv_text(conn: sqlite3.Connection, text: str) -> None:
                      (text, now()))
 
 
-def _proposal(text: str, llm: LLM) -> dict:
+def _proposal(text: str, llm: LLM, from_file: bool = False) -> dict:
     result = extract_facts(text)
     if not result["scanned"]:
         extra, result["ai"] = ai_facts(llm, text)
         result["facts"] = merge(result["facts"], extra)
-    if result["scanned"]:
+    if result["scanned"] and from_file and not result["facts"]:
         result["message"] = ("We couldn't read text from this file (a scanned PDF?). Paste your CV as text "
                              "instead, or enter your details below.")
     elif not result["facts"]:
@@ -117,7 +117,7 @@ async def upload_cv(file: UploadFile, conn: sqlite3.Connection = Depends(get_con
     except CVError as exc:
         raise HTTPException(400, str(exc)) from exc
     _store_cv_text(conn, text)
-    return _proposal(text, llm)
+    return _proposal(text, llm, from_file=True)
 
 
 @router.post("/profile/text")
