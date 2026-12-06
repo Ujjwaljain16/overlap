@@ -1,0 +1,2465 @@
+{
+ "aakash-n-s-jovian": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@jovian.com",
+  "summary": {
+   "domain": "jovian.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 12,
+   "checked_at": "2026-12-05T16:49:14+00:00",
+   "source": null
+  }
+ },
+ "aayush-goel-kosh": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@getkosh.com",
+  "summary": {
+   "domain": "getkosh.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:50:35+00:00",
+   "source": null
+  }
+ },
+ "abhinav-chugh-peoplebox-ai": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@peoplebox.ai",
+  "summary": {
+   "domain": "peoplebox.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:53:31+00:00",
+   "source": null
+  }
+ },
+ "abhishek-choudhary": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@truefoundry.com",
+  "summary": {
+   "domain": "truefoundry.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:59:40+00:00",
+   "source": null
+  }
+ },
+ "abhishek-choudhary-recordbook": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@play.google.com",
+  "summary": {
+   "domain": "play.google.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:55:00+00:00",
+   "source": null
+  }
+ },
+ "abhishek-nayak": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@appsmith.com",
+  "summary": {
+   "domain": "appsmith.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:39:38+00:00",
+   "source": null
+  }
+ },
+ "aditya-mehta-harmoney": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@harmoney.in",
+  "summary": {
+   "domain": "harmoney.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:47:35+00:00",
+   "source": null
+  }
+ },
+ "aditya-mehta-inferedge": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@inferedge.com",
+  "summary": {
+   "domain": "inferedge.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:48:25+00:00",
+   "source": null
+  }
+ },
+ "aditya-prasad-okcredit": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@okcredit.in",
+  "summary": {
+   "domain": "okcredit.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:52:36+00:00",
+   "source": null
+  }
+ },
+ "aditya-sharma-hiration": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@hiration.com",
+  "summary": {
+   "domain": "hiration.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:48:12+00:00",
+   "source": null
+  }
+ },
+ "ahmad-faraaz-kalam-labs": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@kalamlabs.in",
+  "summary": {
+   "domain": "kalamlabs.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:49:39+00:00",
+   "source": null
+  }
+ },
+ "akash-anand": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@clueso.io",
+  "summary": {
+   "domain": "clueso.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 14,
+   "checked_at": "2026-12-05T16:41:55+00:00",
+   "source": null
+  }
+ },
+ "akash-sinha": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@cashfree.com",
+  "summary": {
+   "domain": "cashfree.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:40:59+00:00",
+   "source": null
+  }
+ },
+ "akhil-suhag-rehook-ai": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@rehook.ai",
+  "summary": {
+   "domain": "rehook.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:55:13+00:00",
+   "source": null
+  }
+ },
+ "akshay-sanghai-mysivi": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@mysivi.ai",
+  "summary": {
+   "domain": "mysivi.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:52:09+00:00",
+   "source": null
+  }
+ },
+ "akshay-suhag-rehook-ai": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@rehook.ai",
+  "summary": {
+   "domain": "rehook.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:55:13+00:00",
+   "source": null
+  }
+ },
+ "alagu-m-peoplebox-ai": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@peoplebox.ai",
+  "summary": {
+   "domain": "peoplebox.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:53:31+00:00",
+   "source": null
+  }
+ },
+ "amal-dani-harmoney": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@harmoney.in",
+  "summary": {
+   "domain": "harmoney.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:47:35+00:00",
+   "source": null
+  }
+ },
+ "amal-dani-inferedge": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@inferedge.com",
+  "summary": {
+   "domain": "inferedge.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:48:25+00:00",
+   "source": null
+  }
+ },
+ "amit-bansal-rdash": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@rdash.io",
+  "summary": {
+   "domain": "rdash.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:54:49+00:00",
+   "source": null
+  }
+ },
+ "amit-jangir-karbon-card": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@karboncard.com",
+  "summary": {
+   "domain": "karboncard.com",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:49:50+00:00",
+   "source": null
+  }
+ },
+ "amit-mishra-rdash": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@rdash.io",
+  "summary": {
+   "domain": "rdash.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:54:49+00:00",
+   "source": null
+  }
+ },
+ "anish-raj-sikka-hiration": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@hiration.com",
+  "summary": {
+   "domain": "hiration.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:48:12+00:00",
+   "source": null
+  }
+ },
+ "ankit-goyal-retape": {
+  "best_label": "pattern_supported",
+  "redacted": "a•••@retape.ai",
+  "summary": {
+   "domain": "retape.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:55:27+00:00",
+   "source": null
+  }
+ },
+ "ankit-khandelwal-gromo": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@gromo.in",
+  "summary": {
+   "domain": "gromo.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:46:33+00:00",
+   "source": null
+  }
+ },
+ "ankit-nayan": {
+  "best_label": "published",
+  "redacted": "a•••@signoz.io",
+  "summary": {
+   "domain": "signoz.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:57:10+00:00",
+   "source": {
+    "url": "https://signoz.io/legal/privacy/",
+    "retrieved_at": "2026-12-05T16:57:01+00:00"
+   }
+  }
+ },
+ "ankit-parasher-salt": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@salt.pe",
+  "summary": {
+   "domain": "salt.pe",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:55:53+00:00",
+   "source": null
+  }
+ },
+ "ankit-shrivastava-tradex": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@tradexapp.co",
+  "summary": {
+   "domain": "tradexapp.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:59:26+00:00",
+   "source": null
+  }
+ },
+ "ankit-solanki-clear": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@clear.in",
+  "summary": {
+   "domain": "clear.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:41:15+00:00",
+   "source": null
+  }
+ },
+ "anoop-jaiswal-mysivi": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@mysivi.ai",
+  "summary": {
+   "domain": "mysivi.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:52:09+00:00",
+   "source": null
+  }
+ },
+ "anshul-mishra-compup": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@compup.io",
+  "summary": {
+   "domain": "compup.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:42:42+00:00",
+   "source": null
+  }
+ },
+ "anuraag-gutgutia": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@truefoundry.com",
+  "summary": {
+   "domain": "truefoundry.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:59:40+00:00",
+   "source": null
+  }
+ },
+ "anurag-dixit-compup": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@compup.io",
+  "summary": {
+   "domain": "compup.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:42:42+00:00",
+   "source": null
+  }
+ },
+ "anurag-meena-neodocs": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@neodocs.in",
+  "summary": {
+   "domain": "neodocs.in",
+   "mx": "ok",
+   "mx_provider": "Zoho",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:52:22+00:00",
+   "source": null
+  }
+ },
+ "anushree-goenka-spark-studio": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@sparkstudio.co",
+  "summary": {
+   "domain": "sparkstudio.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:57:46+00:00",
+   "source": null
+  }
+ },
+ "apoorve-singhal-slidely-ai": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@slidely.ai",
+  "summary": {
+   "domain": "slidely.ai",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T16:57:20+00:00",
+   "source": null
+  }
+ },
+ "archit-gupta-clear": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@clear.in",
+  "summary": {
+   "domain": "clear.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:41:15+00:00",
+   "source": null
+  }
+ },
+ "arghya-bhattacharya-adalat-ai": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@adalat.ai",
+  "summary": {
+   "domain": "adalat.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:38:39+00:00",
+   "source": null
+  }
+ },
+ "arjun-paul-zoko": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@zoko.io",
+  "summary": {
+   "domain": "zoko.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T17:01:03+00:00",
+   "source": null
+  }
+ },
+ "aromal-sivadasan-zoko": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@zoko.io",
+  "summary": {
+   "domain": "zoko.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T17:01:03+00:00",
+   "source": null
+  }
+ },
+ "arpit-agarwal-farmtheory": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@farmtheory.in",
+  "summary": {
+   "domain": "farmtheory.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:45:06+00:00",
+   "source": null
+  }
+ },
+ "arpit-mohan": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@appsmith.com",
+  "summary": {
+   "domain": "appsmith.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:39:38+00:00",
+   "source": null
+  }
+ },
+ "aseem-gupta-superkalam": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@superkalam.com",
+  "summary": {
+   "domain": "superkalam.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:59:14+00:00",
+   "source": null
+  }
+ },
+ "ashish-agarwal-sigmamind-ai": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@sigmamind.ai",
+  "summary": {
+   "domain": "sigmamind.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:56:42+00:00",
+   "source": null
+  }
+ },
+ "ashutosh-pathak-cashbook": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@cashbook.in",
+  "summary": {
+   "domain": "cashbook.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:40:41+00:00",
+   "source": null
+  }
+ },
+ "avijit-sharma-frontpage": {
+  "best_label": "domain_ok",
+  "redacted": "a•••@front.page",
+  "summary": {
+   "domain": "front.page",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:45:49+00:00",
+   "source": null
+  }
+ },
+ "bhagaban-behera-affogato-ai": {
+  "best_label": "domain_ok",
+  "redacted": "b•••@affogato.ai",
+  "summary": {
+   "domain": "affogato.ai",
+   "mx": "ok",
+   "mx_provider": "other",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:39:09+00:00",
+   "source": null
+  }
+ },
+ "bharath-kumar-reddy-cone": {
+  "best_label": "domain_ok",
+  "redacted": "b•••@getcone.io",
+  "summary": {
+   "domain": "getcone.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T16:42:54+00:00",
+   "source": null
+  }
+ },
+ "bhavjot-kaur-clinikk": {
+  "best_label": "domain_ok",
+  "redacted": "b•••@clinikk.com",
+  "summary": {
+   "domain": "clinikk.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:41:40+00:00",
+   "source": null
+  }
+ },
+ "bo-li-karbon-card": {
+  "best_label": "domain_ok",
+  "redacted": "b•••@karboncard.com",
+  "summary": {
+   "domain": "karboncard.com",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:49:50+00:00",
+   "source": null
+  }
+ },
+ "darpan-khurana-gromo": {
+  "best_label": "domain_ok",
+  "redacted": "d•••@gromo.in",
+  "summary": {
+   "domain": "gromo.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:46:33+00:00",
+   "source": null
+  }
+ },
+ "deepak-thakur-shortloop": {
+  "best_label": "domain_ok",
+  "redacted": "d•••@shortloop.dev",
+  "summary": {
+   "domain": "shortloop.dev",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:56:27+00:00",
+   "source": null
+  }
+ },
+ "deepit-patil-craze": {
+  "best_label": "domain_ok",
+  "redacted": "d•••@craze.ai",
+  "summary": {
+   "domain": "craze.ai",
+   "mx": "ok",
+   "mx_provider": "other",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:43:47+00:00",
+   "source": null
+  }
+ },
+ "deepti-sanghi-kodo": {
+  "best_label": "domain_ok",
+  "redacted": "d•••@kodo.com",
+  "summary": {
+   "domain": "kodo.com",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:50:24+00:00",
+   "source": null
+  }
+ },
+ "dilip-jain-gullak-money": {
+  "best_label": "domain_ok",
+  "redacted": "d•••@gullak.money",
+  "summary": {
+   "domain": "gullak.money",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:47:03+00:00",
+   "source": null
+  }
+ },
+ "dipesh-mittal": {
+  "best_label": "domain_ok",
+  "redacted": "d•••@drdroid.io",
+  "summary": {
+   "domain": "drdroid.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:44:13+00:00",
+   "source": null
+  }
+ },
+ "divij-goyal-tradex": {
+  "best_label": "domain_ok",
+  "redacted": "d•••@tradexapp.co",
+  "summary": {
+   "domain": "tradexapp.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:59:26+00:00",
+   "source": null
+  }
+ },
+ "edul-patel-mudrex": {
+  "best_label": "domain_ok",
+  "redacted": "e•••@mudrex.com",
+  "summary": {
+   "domain": "mudrex.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 10,
+   "checked_at": "2026-12-05T16:51:58+00:00",
+   "source": null
+  }
+ },
+ "gaurav-kumar-okcredit": {
+  "best_label": "domain_ok",
+  "redacted": "g•••@okcredit.in",
+  "summary": {
+   "domain": "okcredit.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:52:36+00:00",
+   "source": null
+  }
+ },
+ "gaurav-luthra-savein": {
+  "best_label": "domain_ok",
+  "redacted": "g•••@savein.money",
+  "summary": {
+   "domain": "savein.money",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:56:06+00:00",
+   "source": null
+  }
+ },
+ "gaurav-thapa-kodo": {
+  "best_label": "domain_ok",
+  "redacted": "g•••@kodo.com",
+  "summary": {
+   "domain": "kodo.com",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:50:24+00:00",
+   "source": null
+  }
+ },
+ "harsh-jain-groww": {
+  "best_label": "domain_ok",
+  "redacted": "h•••@groww.in",
+  "summary": {
+   "domain": "groww.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:46:48+00:00",
+   "source": null
+  }
+ },
+ "harsh-pokharna-okcredit": {
+  "best_label": "domain_ok",
+  "redacted": "h•••@okcredit.in",
+  "summary": {
+   "domain": "okcredit.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:52:36+00:00",
+   "source": null
+  }
+ },
+ "harshil-mathur-razorpay": {
+  "best_label": "domain_ok",
+  "redacted": "h•••@razorpay.com",
+  "summary": {
+   "domain": "razorpay.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:54:37+00:00",
+   "source": null
+  }
+ },
+ "harshit-awasthi-kalam-labs": {
+  "best_label": "domain_ok",
+  "redacted": "h•••@kalamlabs.in",
+  "summary": {
+   "domain": "kalamlabs.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:49:39+00:00",
+   "source": null
+  }
+ },
+ "harshit-vaishnav-onefin": {
+  "best_label": "domain_ok",
+  "redacted": "h•••@onefin.in",
+  "summary": {
+   "domain": "onefin.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:52:54+00:00",
+   "source": null
+  }
+ },
+ "indrajeet-roy-tradex": {
+  "best_label": "domain_ok",
+  "redacted": "i•••@tradexapp.co",
+  "summary": {
+   "domain": "tradexapp.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:59:26+00:00",
+   "source": null
+  }
+ },
+ "investor-relations-clinikk-not-needed-clinikk": {
+  "best_label": "domain_ok",
+  "redacted": "i•••@clinikk.com",
+  "summary": {
+   "domain": "clinikk.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:41:40+00:00",
+   "source": null
+  }
+ },
+ "ishan-bansal-groww": {
+  "best_label": "domain_ok",
+  "redacted": "i•••@groww.in",
+  "summary": {
+   "domain": "groww.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:46:48+00:00",
+   "source": null
+  }
+ },
+ "ishan-sharma-cardboard": {
+  "best_label": "published",
+  "redacted": "i•••@cardboard.ai",
+  "summary": {
+   "domain": "cardboard.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:40:28+00:00",
+   "source": {
+    "url": "https://www.cardboard.ai/.well-known/security.txt",
+    "retrieved_at": "2026-12-05T16:40:28+00:00"
+   }
+  }
+ },
+ "j-richards-landeed": {
+  "best_label": "domain_ok",
+  "redacted": "j•••@landeed.com",
+  "summary": {
+   "domain": "landeed.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:51:07+00:00",
+   "source": null
+  }
+ },
+ "jack-chen-karbon-card": {
+  "best_label": "domain_ok",
+  "redacted": "j•••@karboncard.com",
+  "summary": {
+   "domain": "karboncard.com",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:49:50+00:00",
+   "source": null
+  }
+ },
+ "jahangir-mohammed-cone": {
+  "best_label": "domain_ok",
+  "redacted": "j•••@getcone.io",
+  "summary": {
+   "domain": "getcone.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T16:42:54+00:00",
+   "source": null
+  }
+ },
+ "jitin-bhasin-savein": {
+  "best_label": "domain_ok",
+  "redacted": "j•••@savein.money",
+  "summary": {
+   "domain": "savein.money",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:56:06+00:00",
+   "source": null
+  }
+ },
+ "jyothika-sahajanandan-spark-studio": {
+  "best_label": "domain_ok",
+  "redacted": "j•••@sparkstudio.co",
+  "summary": {
+   "domain": "sparkstudio.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:57:46+00:00",
+   "source": null
+  }
+ },
+ "kabir-nagral-craze": {
+  "best_label": "domain_ok",
+  "redacted": "k•••@craze.ai",
+  "summary": {
+   "domain": "craze.ai",
+   "mx": "ok",
+   "mx_provider": "other",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:43:47+00:00",
+   "source": null
+  }
+ },
+ "karan-mirchandani-helloverify": {
+  "best_label": "domain_ok",
+  "redacted": "k•••@helloverify.ae",
+  "summary": {
+   "domain": "helloverify.ae",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:47:47+00:00",
+   "source": null
+  }
+ },
+ "kaustubh-khade-spark-studio": {
+  "best_label": "domain_ok",
+  "redacted": "k•••@sparkstudio.co",
+  "summary": {
+   "domain": "sparkstudio.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:57:46+00:00",
+   "source": null
+  }
+ },
+ "khushboo-shrivastava-coulomb-ai": {
+  "best_label": "domain_ok",
+  "redacted": "k•••@coulomb.ai",
+  "summary": {
+   "domain": "coulomb.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:43:17+00:00",
+   "source": null
+  }
+ },
+ "kush-taneja-fampay": {
+  "best_label": "domain_ok",
+  "redacted": "k•••@fampay.in",
+  "summary": {
+   "domain": "fampay.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:44:52+00:00",
+   "source": null
+  }
+ },
+ "kushagra-manglik-coupl": {
+  "best_label": "domain_ok",
+  "redacted": "k•••@coupl.money",
+  "summary": {
+   "domain": "coupl.money",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:43:29+00:00",
+   "source": null
+  }
+ },
+ "kushal-mohta-optifye-ai": {
+  "best_label": "domain_ok",
+  "redacted": "k•••@optifye.ai",
+  "summary": {
+   "domain": "optifye.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:53:06+00:00",
+   "source": null
+  }
+ },
+ "lakshya-gupta-lab0": {
+  "best_label": "domain_ok",
+  "redacted": "l•••@lab0.ai",
+  "summary": {
+   "domain": "lab0.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:50:48+00:00",
+   "source": null
+  }
+ },
+ "lalit-keshre-groww": {
+  "best_label": "domain_ok",
+  "redacted": "l•••@groww.in",
+  "summary": {
+   "domain": "groww.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:46:48+00:00",
+   "source": null
+  }
+ },
+ "madhav-krishna-vahan": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@vahan.ai",
+  "summary": {
+   "domain": "vahan.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T17:00:17+00:00",
+   "source": null
+  }
+ },
+ "mainak-sarkar-explorex": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@explorex.co",
+  "summary": {
+   "domain": "explorex.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 10,
+   "checked_at": "2026-12-05T16:44:38+00:00",
+   "source": null
+  }
+ },
+ "maitreya-wagh": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@bolna.ai",
+  "summary": {
+   "domain": "bolna.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:40:16+00:00",
+   "source": null
+  }
+ },
+ "manik-aggarwal-core": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@getcore.me",
+  "summary": {
+   "domain": "getcore.me",
+   "mx": "ok",
+   "mx_provider": "other",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:43:06+00:00",
+   "source": null
+  }
+ },
+ "manish-shukla-chequpi": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@cheq.money",
+  "summary": {
+   "domain": "cheq.money",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:40:59+00:00",
+   "source": null
+  }
+ },
+ "manoj-koncha-core": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@getcore.me",
+  "summary": {
+   "domain": "getcore.me",
+   "mx": "ok",
+   "mx_provider": "other",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:43:06+00:00",
+   "source": null
+  }
+ },
+ "manthan-shah-gullak-money": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@gullak.money",
+  "summary": {
+   "domain": "gullak.money",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:47:03+00:00",
+   "source": null
+  }
+ },
+ "mayank-kale-loop-health": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@loophealth.com",
+  "summary": {
+   "domain": "loophealth.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:51:27+00:00",
+   "source": null
+  }
+ },
+ "mitul-mehta-streak": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@streakcard.com",
+  "summary": {
+   "domain": "streakcard.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:59:02+00:00",
+   "source": null
+  }
+ },
+ "mohammed-roshan-gosats": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@gosats.io",
+  "summary": {
+   "domain": "gosats.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:46:19+00:00",
+   "source": null
+  }
+ },
+ "mukul-anand-rehook-ai": {
+  "best_label": "domain_ok",
+  "redacted": "m•••@rehook.ai",
+  "summary": {
+   "domain": "rehook.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:55:13+00:00",
+   "source": null
+  }
+ },
+ "naimisha-rao-gullak-money": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@gullak.money",
+  "summary": {
+   "domain": "gullak.money",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:47:03+00:00",
+   "source": null
+  }
+ },
+ "nakul-kelkar-affogato-ai": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@affogato.ai",
+  "summary": {
+   "domain": "affogato.ai",
+   "mx": "ok",
+   "mx_provider": "other",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:39:09+00:00",
+   "source": null
+  }
+ },
+ "namita-goel-spark-studio": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@sparkstudio.co",
+  "summary": {
+   "domain": "sparkstudio.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:57:46+00:00",
+   "source": null
+  }
+ },
+ "neel-balar": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@clueso.io",
+  "summary": {
+   "domain": "clueso.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 14,
+   "checked_at": "2026-12-05T16:41:55+00:00",
+   "source": null
+  }
+ },
+ "neeraj-singh-groww": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@groww.in",
+  "summary": {
+   "domain": "groww.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:46:48+00:00",
+   "source": null
+  }
+ },
+ "nikhil-nandagopal": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@appsmith.com",
+  "summary": {
+   "domain": "appsmith.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:39:38+00:00",
+   "source": null
+  }
+ },
+ "nikhil-shah-slidely-ai": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@slidely.ai",
+  "summary": {
+   "domain": "slidely.ai",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T16:57:20+00:00",
+   "source": null
+  }
+ },
+ "nikhil-tiwari-frekil": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@frekil.com",
+  "summary": {
+   "domain": "frekil.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:45:35+00:00",
+   "source": null
+  }
+ },
+ "nikunj-bajaj": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@truefoundry.com",
+  "summary": {
+   "domain": "truefoundry.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 8,
+   "checked_at": "2026-12-05T16:59:40+00:00",
+   "source": null
+  }
+ },
+ "nikunj-malpani-neodocs": {
+  "best_label": "domain_ok",
+  "redacted": "n•••@neodocs.in",
+  "summary": {
+   "domain": "neodocs.in",
+   "mx": "ok",
+   "mx_provider": "Zoho",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:52:22+00:00",
+   "source": null
+  }
+ },
+ "omkar-ghaisas-harmoney": {
+  "best_label": "domain_ok",
+  "redacted": "o•••@harmoney.in",
+  "summary": {
+   "domain": "harmoney.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:47:35+00:00",
+   "source": null
+  }
+ },
+ "omkar-ghaisas-inferedge": {
+  "best_label": "domain_ok",
+  "redacted": "o•••@inferedge.com",
+  "summary": {
+   "domain": "inferedge.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:48:25+00:00",
+   "source": null
+  }
+ },
+ "onkar-borade-lab0": {
+  "best_label": "domain_ok",
+  "redacted": "o•••@lab0.ai",
+  "summary": {
+   "domain": "lab0.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:50:48+00:00",
+   "source": null
+  }
+ },
+ "parth-mudgal-100x": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@100x.bot",
+  "summary": {
+   "domain": "100x.bot",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:38:25+00:00",
+   "source": null
+  }
+ },
+ "pei-fu-hsieh-karbon-card": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@karboncard.com",
+  "summary": {
+   "domain": "karboncard.com",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:49:50+00:00",
+   "source": null
+  }
+ },
+ "prajwal-prakash": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@clueso.io",
+  "summary": {
+   "domain": "clueso.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 14,
+   "checked_at": "2026-12-05T16:41:55+00:00",
+   "source": null
+  }
+ },
+ "pranay-prateek": {
+  "best_label": "published",
+  "redacted": "p•••@signoz.io",
+  "summary": {
+   "domain": "signoz.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:57:10+00:00",
+   "source": {
+    "url": "https://signoz.io/about-us/",
+    "retrieved_at": "2026-12-05T16:56:47+00:00"
+   }
+  }
+ },
+ "prashant-upadhyay-primevault": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@primevault.com",
+  "summary": {
+   "domain": "primevault.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:53:52+00:00",
+   "source": null
+  }
+ },
+ "prateek-sachan": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@bolna.ai",
+  "summary": {
+   "domain": "bolna.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:40:16+00:00",
+   "source": null
+  }
+ },
+ "pratik-daudkhane": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@decentro.tech",
+  "summary": {
+   "domain": "decentro.tech",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:44:01+00:00",
+   "source": null
+  }
+ },
+ "pratik-lodha-neodocs": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@neodocs.in",
+  "summary": {
+   "domain": "neodocs.in",
+   "mx": "ok",
+   "mx_provider": "Zoho",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:52:22+00:00",
+   "source": null
+  }
+ },
+ "pratik-mundra-sigmamind-ai": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@sigmamind.ai",
+  "summary": {
+   "domain": "sigmamind.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:56:42+00:00",
+   "source": null
+  }
+ },
+ "pratish-gandhi-onefin": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@onefin.in",
+  "summary": {
+   "domain": "onefin.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:52:54+00:00",
+   "source": null
+  }
+ },
+ "pratyush-kumar": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@sarvam.ai",
+  "summary": {
+   "domain": "sarvam.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:56:06+00:00",
+   "source": null
+  }
+ },
+ "praveen-nale-stellapps": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@stellapps.com",
+  "summary": {
+   "domain": "stellapps.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:58:51+00:00",
+   "source": null
+  }
+ },
+ "pritam-khan-explorex": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@explorex.co",
+  "summary": {
+   "domain": "explorex.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 10,
+   "checked_at": "2026-12-05T16:44:38+00:00",
+   "source": null
+  }
+ },
+ "puneet-bansal-rdash": {
+  "best_label": "domain_ok",
+  "redacted": "p•••@rdash.io",
+  "summary": {
+   "domain": "rdash.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:54:49+00:00",
+   "source": null
+  }
+ },
+ "raghav-malik-algotest": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@algotest.in",
+  "summary": {
+   "domain": "algotest.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:39:22+00:00",
+   "source": null
+  }
+ },
+ "rajat-jaiswal-algotest": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@algotest.in",
+  "summary": {
+   "domain": "algotest.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:39:22+00:00",
+   "source": null
+  }
+ },
+ "rajesh-raikwar-volopay": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@volopay.com",
+  "summary": {
+   "domain": "volopay.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T17:00:39+00:00",
+   "source": null
+  }
+ },
+ "rajith-shaji-volopay": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@volopay.com",
+  "summary": {
+   "domain": "volopay.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T17:00:39+00:00",
+   "source": null
+  }
+ },
+ "ramesh-konatham-compup": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@compup.io",
+  "summary": {
+   "domain": "compup.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:42:42+00:00",
+   "source": null
+  }
+ },
+ "ranjith-mukundan-stellapps": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@stellapps.com",
+  "summary": {
+   "domain": "stellapps.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:58:51+00:00",
+   "source": null
+  }
+ },
+ "ravish-naresh-khatabook": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@khatabook.com",
+  "summary": {
+   "domain": "khatabook.com",
+   "mx": "ok",
+   "mx_provider": "other",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:50:08+00:00",
+   "source": null
+  }
+ },
+ "ravishankar-shiroor-stellapps": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@stellapps.com",
+  "summary": {
+   "domain": "stellapps.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:58:51+00:00",
+   "source": null
+  }
+ },
+ "reeju-datta": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@cashfree.com",
+  "summary": {
+   "domain": "cashfree.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:40:59+00:00",
+   "source": null
+  }
+ },
+ "rishi-laddha-waybill": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@waybill.to",
+  "summary": {
+   "domain": "waybill.to",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T17:00:51+00:00",
+   "source": null
+  }
+ },
+ "rohit-raj-esports-xo": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@esportsxo.gg",
+  "summary": {
+   "domain": "esportsxo.gg",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:44:26+00:00",
+   "source": null
+  }
+ },
+ "rohit-taneja": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@decentro.tech",
+  "summary": {
+   "domain": "decentro.tech",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:44:01+00:00",
+   "source": null
+  }
+ },
+ "roshni-aslam-gosats": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@gosats.io",
+  "summary": {
+   "domain": "gosats.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:46:19+00:00",
+   "source": null
+  }
+ },
+ "royal-jain": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@codeparrot.ai",
+  "summary": {
+   "domain": "codeparrot.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:42:06+00:00",
+   "source": null
+  }
+ },
+ "ryan-singh-loop-health": {
+  "best_label": "domain_ok",
+  "redacted": "r•••@loophealth.com",
+  "summary": {
+   "domain": "loophealth.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:51:27+00:00",
+   "source": null
+  }
+ },
+ "sachin-gupta-hacker-earth": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@hackerearth.com",
+  "summary": {
+   "domain": "hackerearth.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:47:24+00:00",
+   "source": null
+  }
+ },
+ "sahil-bansal-kosh": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@getkosh.com",
+  "summary": {
+   "domain": "getkosh.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:50:35+00:00",
+   "source": null
+  }
+ },
+ "sahil-singla-retape": {
+  "best_label": "published",
+  "redacted": "s•••@retape.ai",
+  "summary": {
+   "domain": "retape.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:55:27+00:00",
+   "source": {
+    "url": "https://retape.ai/",
+    "retrieved_at": "2026-12-05T16:55:15+00:00"
+   }
+  }
+ },
+ "sahil-sinha-solari-ai": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@usesolari.ai",
+  "summary": {
+   "domain": "usesolari.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:57:32+00:00",
+   "source": null
+  }
+ },
+ "saksham-aggarwal-cardboard": {
+  "best_label": "pattern_supported",
+  "redacted": "s•••@cardboard.ai",
+  "summary": {
+   "domain": "cardboard.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:40:28+00:00",
+   "source": null
+  }
+ },
+ "sakshi-agarwal-farmtheory": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@farmtheory.in",
+  "summary": {
+   "domain": "farmtheory.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:45:06+00:00",
+   "source": null
+  }
+ },
+ "samay-jain-better-opinions": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@betteropinions.in",
+  "summary": {
+   "domain": "betteropinions.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:39:50+00:00",
+   "source": null
+  }
+ },
+ "sambhav-jain-fampay": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@fampay.in",
+  "summary": {
+   "domain": "fampay.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:44:52+00:00",
+   "source": null
+  }
+ },
+ "sanjay-mandava-landeed": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@landeed.com",
+  "summary": {
+   "domain": "landeed.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:51:07+00:00",
+   "source": null
+  }
+ },
+ "sanjeev-barnwal-meesho": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@meesho.com",
+  "summary": {
+   "domain": "meesho.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:51:39+00:00",
+   "source": null
+  }
+ },
+ "santanu-mondal-coulomb-ai": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@coulomb.ai",
+  "summary": {
+   "domain": "coulomb.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:43:17+00:00",
+   "source": null
+  }
+ },
+ "sashakt-tripathi-kalam-labs": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@kalamlabs.in",
+  "summary": {
+   "domain": "kalamlabs.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:49:39+00:00",
+   "source": null
+  }
+ },
+ "satyam-baranwal-codingal": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@codingal.com",
+  "summary": {
+   "domain": "codingal.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:42:29+00:00",
+   "source": null
+  }
+ },
+ "saurabh-gupta-clickpe": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@clickpe.ai",
+  "summary": {
+   "domain": "clickpe.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:41:28+00:00",
+   "source": null
+  }
+ },
+ "shardul-lavekar-100x": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@100x.bot",
+  "summary": {
+   "domain": "100x.bot",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:38:25+00:00",
+   "source": null
+  }
+ },
+ "sharmin-ali-instoried": {
+  "best_label": "no_mail_routing",
+  "redacted": "s•••@instoried.com",
+  "summary": {
+   "domain": "instoried.com",
+   "mx": "none",
+   "mx_provider": "none",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T16:48:51+00:00",
+   "source": null
+  }
+ },
+ "shashank-kumar-razorpay": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@razorpay.com",
+  "summary": {
+   "domain": "razorpay.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:54:37+00:00",
+   "source": null
+  }
+ },
+ "shashwat-shrikhande-clickpe": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@clickpe.ai",
+  "summary": {
+   "domain": "clickpe.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:41:28+00:00",
+   "source": null
+  }
+ },
+ "shiv-bidani-streak": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@streakcard.com",
+  "summary": {
+   "domain": "streakcard.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:59:02+00:00",
+   "source": null
+  }
+ },
+ "shivam-gupta-mysivi": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@mysivi.ai",
+  "summary": {
+   "domain": "mysivi.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:52:09+00:00",
+   "source": null
+  }
+ },
+ "shivesh-gupta-frekil": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@frekil.com",
+  "summary": {
+   "domain": "frekil.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:45:35+00:00",
+   "source": null
+  }
+ },
+ "shourya-vir-jain-ramain": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@ramain.ai",
+  "summary": {
+   "domain": "ramain.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:54:13+00:00",
+   "source": null
+  }
+ },
+ "shubham-mishra-maya-labs": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@mayalabs.io",
+  "summary": {
+   "domain": "mayalabs.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T16:51:39+00:00",
+   "source": null
+  }
+ },
+ "shubham-rana-retape": {
+  "best_label": "pattern_supported",
+  "redacted": "s•••@retape.ai",
+  "summary": {
+   "domain": "retape.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:55:27+00:00",
+   "source": null
+  }
+ },
+ "shubham-sharma-kailash-labs": {
+  "best_label": "published",
+  "redacted": "s•••@kailashlabs.com",
+  "summary": {
+   "domain": "kailashlabs.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:49:26+00:00",
+   "source": {
+    "url": "https://www.kailashlabs.com/",
+    "retrieved_at": "2026-12-05T16:49:16+00:00"
+   }
+  }
+ },
+ "sibesh-kar-maya-labs": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@mayalabs.io",
+  "summary": {
+   "domain": "mayalabs.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T16:51:39+00:00",
+   "source": null
+  }
+ },
+ "siddarth-jain": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@drdroid.io",
+  "summary": {
+   "domain": "drdroid.io",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:44:13+00:00",
+   "source": null
+  }
+ },
+ "siddhant-ujjain-jovian": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@jovian.com",
+  "summary": {
+   "domain": "jovian.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 12,
+   "checked_at": "2026-12-05T16:49:14+00:00",
+   "source": null
+  }
+ },
+ "sidharth-choraria-infinity": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@infinityapp.in",
+  "summary": {
+   "domain": "infinityapp.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:48:37+00:00",
+   "source": null
+  }
+ },
+ "smiti-bhatt-deorah-advantage-club": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@advantageclub.co",
+  "summary": {
+   "domain": "advantageclub.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:38:56+00:00",
+   "source": null
+  }
+ },
+ "smriti-tomar-stack-finance": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@stackfinance.co",
+  "summary": {
+   "domain": "stackfinance.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:58:32+00:00",
+   "source": null
+  }
+ },
+ "soumyajit-das-better-opinions": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@betteropinions.in",
+  "summary": {
+   "domain": "betteropinions.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:39:50+00:00",
+   "source": null
+  }
+ },
+ "sourabh-deorah-advantage-club": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@advantageclub.co",
+  "summary": {
+   "domain": "advantageclub.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:38:56+00:00",
+   "source": null
+  }
+ },
+ "sourav-choraria-infinity": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@infinityapp.in",
+  "summary": {
+   "domain": "infinityapp.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:48:37+00:00",
+   "source": null
+  }
+ },
+ "sriharsha-setty-affogato-ai": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@affogato.ai",
+  "summary": {
+   "domain": "affogato.ai",
+   "mx": "ok",
+   "mx_provider": "other",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:39:09+00:00",
+   "source": null
+  }
+ },
+ "srinivas-sarkar-coupl": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@coupl.money",
+  "summary": {
+   "domain": "coupl.money",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:43:29+00:00",
+   "source": null
+  }
+ },
+ "srivatsan-chari-clear": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@clear.in",
+  "summary": {
+   "domain": "clear.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:41:15+00:00",
+   "source": null
+  }
+ },
+ "sudhanshu-shekhar-chequpi": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@cheq.money",
+  "summary": {
+   "domain": "cheq.money",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:40:59+00:00",
+   "source": null
+  }
+ },
+ "sujay-srivastava-lab0": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@lab0.ai",
+  "summary": {
+   "domain": "lab0.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:50:48+00:00",
+   "source": null
+  }
+ },
+ "sumit-mulchandani-shortloop": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@shortloop.dev",
+  "summary": {
+   "domain": "shortloop.dev",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:56:27+00:00",
+   "source": null
+  }
+ },
+ "sunil-kumar-karbon-card": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@karboncard.com",
+  "summary": {
+   "domain": "karboncard.com",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:49:50+00:00",
+   "source": null
+  }
+ },
+ "suraj-baliga-clinikk": {
+  "best_label": "domain_ok",
+  "redacted": "s•••@clinikk.com",
+  "summary": {
+   "domain": "clinikk.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:41:40+00:00",
+   "source": null
+  }
+ },
+ "sutanshu-raj-instoried": {
+  "best_label": "no_mail_routing",
+  "redacted": "s•••@instoried.com",
+  "summary": {
+   "domain": "instoried.com",
+   "mx": "none",
+   "mx_provider": "none",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T16:48:51+00:00",
+   "source": null
+  }
+ },
+ "tushar-dhara-rehook-ai": {
+  "best_label": "domain_ok",
+  "redacted": "t•••@rehook.ai",
+  "summary": {
+   "domain": "rehook.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:55:13+00:00",
+   "source": null
+  }
+ },
+ "tushar-goyal-waybill": {
+  "best_label": "domain_ok",
+  "redacted": "t•••@waybill.to",
+  "summary": {
+   "domain": "waybill.to",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T17:00:51+00:00",
+   "source": null
+  }
+ },
+ "tushar-vyas-stack-finance": {
+  "best_label": "domain_ok",
+  "redacted": "t•••@stackfinance.co",
+  "summary": {
+   "domain": "stackfinance.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:58:32+00:00",
+   "source": null
+  }
+ },
+ "udita-pal-salt": {
+  "best_label": "domain_ok",
+  "redacted": "u•••@salt.pe",
+  "summary": {
+   "domain": "salt.pe",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:55:53+00:00",
+   "source": null
+  }
+ },
+ "utkarsh-saxena-adalat-ai": {
+  "best_label": "domain_ok",
+  "redacted": "u•••@adalat.ai",
+  "summary": {
+   "domain": "adalat.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:38:39+00:00",
+   "source": null
+  }
+ },
+ "utsav-xo-esports-xo": {
+  "best_label": "domain_ok",
+  "redacted": "u•••@esportsxo.gg",
+  "summary": {
+   "domain": "esportsxo.gg",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:44:26+00:00",
+   "source": null
+  }
+ },
+ "vansh-ramani-ramain": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@ramain.ai",
+  "summary": {
+   "domain": "ramain.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 9,
+   "checked_at": "2026-12-05T16:54:13+00:00",
+   "source": null
+  }
+ },
+ "varun-mirchandani-helloverify": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@helloverify.ae",
+  "summary": {
+   "domain": "helloverify.ae",
+   "mx": "ok",
+   "mx_provider": "Microsoft 365",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:47:47+00:00",
+   "source": null
+  }
+ },
+ "vedant-agarwala": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@codeparrot.ai",
+  "summary": {
+   "domain": "codeparrot.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:42:06+00:00",
+   "source": null
+  }
+ },
+ "venkatesh-seshasayee-stellapps": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@stellapps.com",
+  "summary": {
+   "domain": "stellapps.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:58:51+00:00",
+   "source": null
+  }
+ },
+ "vidit-aatrey-meesho": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@meesho.com",
+  "summary": {
+   "domain": "meesho.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 0,
+   "checked_at": "2026-12-05T16:51:39+00:00",
+   "source": null
+  }
+ },
+ "vikas-goel-esports-xo": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@esportsxo.gg",
+  "summary": {
+   "domain": "esportsxo.gg",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:44:26+00:00",
+   "source": null
+  }
+ },
+ "vikul-goyal-bimaplan": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@bimaplan.co",
+  "summary": {
+   "domain": "bimaplan.co",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 2,
+   "checked_at": "2026-12-05T16:40:02+00:00",
+   "source": null
+  }
+ },
+ "vimal-singh-rathore-superkalam": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@superkalam.com",
+  "summary": {
+   "domain": "superkalam.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:59:14+00:00",
+   "source": null
+  }
+ },
+ "vishnu-vinjam-shortloop": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@shortloop.dev",
+  "summary": {
+   "domain": "shortloop.dev",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:56:27+00:00",
+   "source": null
+  }
+ },
+ "vivaan-baid-optifye-ai": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@optifye.ai",
+  "summary": {
+   "domain": "optifye.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 3,
+   "checked_at": "2026-12-05T16:53:06+00:00",
+   "source": null
+  }
+ },
+ "vivek-kumar-cashbook": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@cashbook.in",
+  "summary": {
+   "domain": "cashbook.in",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 5,
+   "checked_at": "2026-12-05T16:40:41+00:00",
+   "source": null
+  }
+ },
+ "vivek-kumar-primevault": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@primevault.com",
+  "summary": {
+   "domain": "primevault.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 1,
+   "checked_at": "2026-12-05T16:53:52+00:00",
+   "source": null
+  }
+ },
+ "vivek-prakash-codingal": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@codingal.com",
+  "summary": {
+   "domain": "codingal.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 4,
+   "checked_at": "2026-12-05T16:42:29+00:00",
+   "source": null
+  }
+ },
+ "vivek-prakash-hacker-earth": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@hackerearth.com",
+  "summary": {
+   "domain": "hackerearth.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 6,
+   "checked_at": "2026-12-05T16:47:24+00:00",
+   "source": null
+  }
+ },
+ "vivek-raghavan": {
+  "best_label": "domain_ok",
+  "redacted": "v•••@sarvam.ai",
+  "summary": {
+   "domain": "sarvam.ai",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:56:06+00:00",
+   "source": null
+  }
+ },
+ "yash-agrawal-gimbooks": {
+  "best_label": "domain_ok",
+  "redacted": "y•••@gimbooks.com",
+  "summary": {
+   "domain": "gimbooks.com",
+   "mx": "ok",
+   "mx_provider": "Zoho",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:46:02+00:00",
+   "source": null
+  }
+ },
+ "yawar-usmani-stellapps": {
+  "best_label": "domain_ok",
+  "redacted": "y•••@stellapps.com",
+  "summary": {
+   "domain": "stellapps.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 7,
+   "checked_at": "2026-12-05T16:58:51+00:00",
+   "source": null
+  }
+ },
+ "zj-lin-landeed": {
+  "best_label": "domain_ok",
+  "redacted": "z•••@landeed.com",
+  "summary": {
+   "domain": "landeed.com",
+   "mx": "ok",
+   "mx_provider": "Google Workspace",
+   "pages_checked": 11,
+   "checked_at": "2026-12-05T16:51:07+00:00",
+   "source": null
+  }
+ }
+}

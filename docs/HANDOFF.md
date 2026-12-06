@@ -222,6 +222,23 @@ send, outbox), Outreach (funnel, statuses, timeline), Data (coverage). Uploads a
 `GET events?person_id=`, `GET transitions`, `GET data/coverage`, `GET companies`, `GET|PUT settings`,
 `GET health` (includes the active AI model).
 
+## Submission track (decided 5 Dec)
+Submit as the **local app** (GitHub + README setup; the brief allows it). Hosted mode stays in the code but is
+not deployed; everything below under "production-ready" is optional after the deadline.
+
+Done for submission on 5 Dec:
+- Guided onboarding at `#start` (4 steps: CV → what you want → about you → check facts), Mapped-style flow in
+  our own look. Post-OAuth lands on `#start`.
+- Discover: "What connects you" chips (`connections` on `/people` rows and the dossier, shared ties first),
+  "Your next 10" strip with one-click drafting, 25-row paging, floating selection bar; dossier shows chips,
+  angles, then a collapsible "Why this rank?".
+- Messages: review queue ("Draft N of M", previous / skip, "I sent it, next" sets status `sent`).
+- Email copy: project descriptions cut at clause boundaries, readable tag/sector labels, talking points as
+  sentences; "APIs" removed from stack topics (E6 rerun).
+- Email discovery over all 90 companies; redacted summaries exported to `data/email_summaries.json` (committed)
+  and seeded by `pipeline.build`. Fixed a crash when two conventions give the same address ("Aakash N S").
+- README at the repo root; METHODOLOGY numbers refreshed; `docs/SUBMISSION.md` has the Tally answers.
+
 ## What's left to be production-ready end to end
 
 ### Needs you (accounts and keys; nothing goes in chat or git)

@@ -105,6 +105,16 @@ whether the irrelevant sector is pushed down. The generalist's #5 (CodeParrot, v
 plausible but weak match.
 
 
+**Rerun on the full 90-company set (5 Dec, after the importer):** P@5 0.80 / 0.60 / 0.40, P@10 0.40 / 0.50 /
+0.30 (student / backend / generalist). The labels still cover only the original 10 companies, so imported
+companies count as irrelevant. The unlabelled founders in the top 5 (Lab0 for the student via IIT Madras;
+Coulomb AI for the backend engineer via observability; GroMo, FrontPage and AlgoTest for the generalist via IIT
+Delhi and fintech) all look reasonable, but labelling them after seeing the ranking would make the score
+meaningless, so they stay unlabelled. **Change made:** "APIs" no longer counts as a stack topic. A generic
+FastAPI ↔ APIs match was putting Bolna above founders who shared the student's college; with it removed the
+student's top 5 leads with IIT Madras ties (student P@5 1.00 → 0.80, because an unlabelled IIT Madras founder
+took the freed slot). Regression test: `test_generic_api_skill_is_not_a_stack_match`.
+
 ## E7. AI-written emails on Groq, run 1: GPT-OSS 20B (5 Dec)
 **Question:** how often does a hosted open-weight model write an email that passes the fact checker, and how
 often does a passed email still say something untrue?

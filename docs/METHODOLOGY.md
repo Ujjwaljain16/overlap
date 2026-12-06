@@ -99,11 +99,20 @@ evidence it actually has.
 | Domain OK, mailbox unknown | The domain receives mail | Anything about this address |
 | No mail routing / Unknown | No MX records / DNS failed | Where they get email |
 
-**Result on the real sample** (cold run: every page fetched live, 10 companies, all 23 curated founders):
-- 80 pages read; 22 on-domain addresses found, 15 of them role inboxes (hello@, careers@, privacy@).
-- **2 founders published** (both SigNoz founders: on the about page, and one is also named as Privacy Officer in
-  the privacy policy, which is a useful Indian-specific source). I checked both by hand.
-- **21 founders domain-OK only**; all 10 domains run on Google Workspace.
+**Result on the real sample** (cold run, every page fetched live: all 90 companies, all 204 founders; full
+report in `docs/EMAIL_REPORT.md`):
+- 454 pages read, 620 skipped (14 by robots.txt; the rest 404s, off-site redirects or errors). 139 on-domain
+  addresses found, 97 of them role inboxes (hello@, careers@, privacy@).
+- **5 founders published (2%)** and **3 pattern supported (1%)**.
+  - SigNoz (2): on the about page, and one founder is named as Privacy Officer in the privacy policy, a useful
+    Indian-specific source.
+  - Cardboard, Kailash Labs and Retape (1 each, plus 3 co-founders by pattern): a first-name address used as
+    the company's contact (site footer, "write to …", security.txt). I checked each page by hand: the first
+    name matches a founder and nobody else on the known team, but the founder's full name isn't next to the
+    address, so identity is likely, not proven. A stricter rule (name beside the address) would move these
+    three to "pattern supported".
+- **194 founders domain-OK only (95%)**; 2 have no mail routing. 89 of 90 domains receive mail: Google
+  Workspace 79, Microsoft 365 4, Zoho 2, other 4.
 
 **What I deliberately didn't do:**
 - **SMTP mailbox probing.** Many servers accept every address or rate-limit probes, home connections usually
@@ -113,7 +122,8 @@ evidence it actually has.
 
 Individual addresses stay in the local database; the repo and the UI show redacted forms (`p•••@signoz.io`).
 
-**Honest takeaway.** Founders of these companies rarely publish a personal address (9% here). A source-based
+**Honest takeaway.** Founders of these companies rarely publish a personal address (2–4% here; 9% on the first
+10-company sample, which happened to include SigNoz). A source-based
 method gives high-confidence results for a few founders and an honest "domain only" for the rest. That residual
 is where a commercial finder earns its money (see Costs). A 30-founder comparison against Hunter's free tier
 (E10) is the next experiment; it isn't run yet.
@@ -151,11 +161,20 @@ doesn't name. The user confirms every fact before it's used.
 
 **Is the ranking any good?** I wrote three invented personas and labelled which companies were relevant for each
 *before* running the ranking. On the original 10 companies, precision@5 was 1.00, 1.00 and 0.80, and
-precision@10 was 1.00, 1.00 and 0.70. The student with no work history still got career-fit matches. On the
-90-company set the numbers drop (P@5 1.00 / 0.60 / 0.40), but that's because the labels only cover the
-original 10, so every new company counts as irrelevant. Extending the labels is listed under next steps. The
-labels and the weights were written by the same person, so this shows the ranking behaves sensibly; it doesn't
-prove the weights are optimal.
+precision@10 was 1.00, 1.00 and 0.70. The student with no work history still got career-fit matches.
+
+On the full 90-company set P@5 is 0.80 / 0.60 / 0.40 (student / backend / generalist). Those numbers undercount:
+the labels only cover the original 10 companies, so every imported company counts as irrelevant. The
+"irrelevant" founders in the top 5 are Lab0 (the student's IIT Madras link), Coulomb AI (observability, the
+backend engineer's field) and GroMo, FrontPage and AlgoTest (IIT Delhi founders of fintech companies, for the
+generalist). I'd call all of them reasonable, but I didn't add them to the labels: labelling after seeing the
+ranking would make the score meaningless. Labelling the other 80 companies blind is the next step.
+
+One change came out of this evaluation. A generic match between a "FastAPI" skill and a company tagged "APIs"
+was outranking founders who shared the student's college. "APIs" no longer counts as a technical stack topic,
+so the student's top 5 now leads with shared IIT Madras ties (P@5 on the full set went 1.00 → 0.80 because an
+unlabelled IIT Madras founder took the slot). The labels and weights were written by the same person, so this
+shows the ranking behaves sensibly; it doesn't prove the weights are optimal.
 
 **Writing the email.**
 - **Inputs:** the model gets a numbered packet of confirmed user facts and sourced founder and company facts,
@@ -174,8 +193,11 @@ prove the weights are optimal.
 - **Labels:** every draft says whether it was written by AI, by the template (and why) or edited by the user.
 
 The checker reduces the risk of invented claims; it can't prove every sentence true, which is why the user
-reviews every email before sending. The checker and generator have 26 tests, 16 of them adversarial claim cases. The real-model evaluation (30
-emails, hand-checked for unsupported claims, GPT-OSS 20B vs 120B) is ready to run and waiting on an API key.
+reviews every email before sending. The checker and generator have their own tests, including adversarial claim cases. On the real model (E7: 30
+emails per model, every passed email read by hand), GPT-OSS 20B wrote 22/30 emails that passed the checker and
+3 of those 22 still had an unsupported claim; 120B wrote 25/30 with 4 unsupported. I kept 20B as the default:
+same error rate, half the p95 latency (11.4 s vs 22.3 s). Failed drafts fall back to the template, which is
+accurate by construction.
 
 ---
 
@@ -217,9 +239,9 @@ Offline pipeline: import datasets → curate → validate → seed · fetch offi
 - **Fetching:** the fetcher re-checks every redirect, refuses private addresses, caps response size, honours
   robots.txt and caches pages on disk.
 - **AI usage log:** `ai_calls` records only the model, outcome, latency and tokens; never prompt or output text.
-- **Tests:** 88 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
+- **Tests:** 138 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
   email discovery and the API (including "a client-supplied recipient is ignored").
-- **Production plan:** Supabase Postgres with row-level security and Google sign-in plus anonymous demo
+- **Hosted mode (built, not deployed):** Supabase Postgres with row-level security and Google sign-in plus anonymous demo
   sessions; a static frontend host and a container for the API; an HTTPS email API, because Render's free tier
   blocks outbound SMTP ports 25, 465 and 587 (per Render's docs); GitHub Actions for CI. The working local version is tagged so it stays runnable
   throughout the migration.
@@ -230,13 +252,13 @@ Offline pipeline: import datasets → curate → validate → seed · fetch offi
 
 **What it costs to run today: ₹0.** Free datasets, free inference tiers, local SQLite, no paid service.
 
-**Founder email discovery, per 1,000 founders** (from the cold run: 186 HTTP requests, 10 DNS lookups and 200 s
-for 23 founders):
+**Founder email discovery, per 1,000 founders** (from the cold run: 1,579 HTTP requests, 90 DNS lookups and
+1,370 s for 204 founders at 90 companies):
 
 | Per 1,000 … | Requests | Machine time | Money |
 |---|---|---|---|
-| founders processed | ~8,100 | ~2.4 h (mostly the polite one-request-per-second wait; parallel across companies) | ₹0 |
-| founders with ≥ pattern-supported evidence | ~93,000 (because only 2 of 23 qualified) | — | ₹0 |
+| founders processed | ~7,700 | ~1.9 h (mostly the polite one-request-per-second wait; parallel across companies) | ₹0 |
+| founders with ≥ pattern-supported evidence | ~197,000 (only 8 of 204 qualified) | — | ₹0 |
 
 The second row is the honest one: a cheap per-founder cost hides a low yield. **Not yet measured:** human review
 time per founder, which is the real cost of this method and must be timed before quoting a labour figure.
@@ -250,14 +272,15 @@ time per founder, which is the real cost of this method and must be timed before
 | ZeroBounce | 100 free validations/month with a business-domain signup; pay-as-you-go from $39 for 2,000 | Verification only, not finding |
 
 **Hybrid model.** Run the free source-based method first, then send only unresolved founders to a paid finder.
-- At this sample's yield, about 910 of every 1,000 founders would go to the finder.
-- On Hunter Starter billed yearly (about $0.017 per credit), that costs at most about **$15.50** in credits per
+- At this sample's yield, about 960 of every 1,000 founders would go to the finder.
+- On Hunter Starter billed yearly (about $0.017 per credit), that costs at most about **$16.30** in credits per
   1,000 founders, since you pay only when an address is found.
 - That assumes the $408/year subscription is already paid; the free tier covers only 50 lookups a month.
-- How many of those 910 Hunter actually resolves is unknown until the E10 comparison runs.
+- How many of those 960 Hunter actually resolves is unknown until the E10 comparison runs.
 
-**AI inference.** Groq's free tier (no card). Tokens and latency per email are logged by the app but haven't been
-measured on a real run yet. Per-user and global daily caps keep a public demo inside the free allowance, and
+**AI inference.** Groq's free tier (no card). Measured in E7: about 2,200 tokens and a p50 of 2.1 s per email
+with GPT-OSS 20B, including retries, so 1,000 emails use about 2.2 million tokens. The free tier's limit of
+8,000 tokens a minute (hit in E7) allows about three emails a minute; I haven't priced the paid tier. Per-user and global daily caps keep a public demo inside the free allowance, and
 the app falls back to the template, with a visible notice, when the cap is reached.
 
 ---
@@ -268,7 +291,7 @@ the app falls back to the template, with a visible notice, when the cap is reach
   45% of founders meet the minimum useful profile. I chose sourced and sparse over complete and invented.
 - **Imported bios are third-hand.** Facts derived from accelerator and YC bios link to the directory page, not
   the founder's own page. They're good enough for an angle, but the user should check before relying on them.
-- **Email discovery yield is low** (9% published on the sample) and mailbox existence is never verified,
+- **Email discovery yield is low** (8 of 204 founders above "domain OK") and mailbox existence is never verified,
   because I chose not to probe real mail servers. The labels say exactly what's known.
 - **Rule-based CV reading** works on the layouts I tested but will miss some, especially two-column PDFs whose
   text comes out interleaved; scanned PDFs can't be read at all, and the app asks the user to paste text. The
@@ -278,8 +301,9 @@ the app falls back to the template, with a visible notice, when the cap is reach
 - **Ranking weights are reasoned, not learned.** There is no outcome data (replies) to learn from, and the
   persona labels were written by the same person who set the weights.
 - **Outreach tracking is simulated:** statuses are set by the user, since no real email is sent.
-- **Still local and single-user.** The multi-user hosted version (Supabase, sign-in, row-level security) is
-  planned and partly designed, not built.
+- **Submitted as a local app.** The multi-user mode (Supabase Postgres with row-level security, Google sign-in,
+  anonymous demo sessions) is built and was tested by hand with two accounts, but isn't deployed; the brief
+  allows GitHub plus setup steps, and running locally needs no account or key.
 
 ---
 
