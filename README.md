@@ -199,7 +199,7 @@ On Windows, use `.venv\Scripts\` where these say `.venv/bin/`.
 
 ```bash
 cd backend
-.venv/bin/python -m pytest -q        # 166 tests on SQLite; 2 Postgres isolation tests need TEST_DATABASE_URL
+.venv/bin/python -m pytest -q        # 168 tests on SQLite; 2 Postgres isolation tests need TEST_DATABASE_URL
 .venv/bin/ruff check .
 .venv/bin/python -m scripts.persona_eval    # ranking quality on three personas (EXPERIMENTS E6)
 .venv/bin/python -m scripts.ai_eval         # AI email quality on 30 pairs (EXPERIMENTS E7; needs GROQ_API_KEY)
@@ -233,6 +233,7 @@ cd backend
 .venv/bin/python -m pipeline.build --seed     # rebuild the snapshot from curated + imported data
 .venv/bin/python -m pipeline.emails --cold    # founder email discovery; writes docs/EMAIL_REPORT.md
 .venv/bin/python -m scripts.email_guess_eval  # address-guess accuracy, leave-one-out (EXPERIMENTS E12)
+.venv/bin/python -m scripts.hunter_compare 20  # free method vs Hunter (EXPERIMENTS E10; needs HUNTER_API_KEY)
 ```
 
 ## Repository layout

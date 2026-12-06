@@ -5,7 +5,7 @@
 Overlap helps a student or early-career engineer reach founders of Indian startups. It reads their CV, ranks
 founders by how well the company fits their goals and by what they genuinely share, shows a sourced dossier,
 drafts a short email from checked facts, lets them edit it and send a **test to their own inbox**, and tracks the
-conversation. This document covers the state as of 5 December 2026. Every number below comes from a real run in
+conversation. This document covers the state as of 6 December 2026. Every number below comes from a real run in
 the repo; things not yet measured are marked as such.
 
 ---
@@ -191,8 +191,9 @@ Individual addresses stay in the local database; the repo and the UI show redact
 **Honest takeaway.** Founders rarely publish a personal address on their website (5 of 204 here), but the
 company's own infrastructure and their own public posts give away more: DNS, Gravatar and Hacker News took
 founders with real evidence from 8 to 38 (19%). The other 81% still get an honest "domain only". That residual
-is where a commercial finder earns its money (see Costs). A 30-founder comparison against Hunter's free tier
-(E10) is the next experiment; it isn't run yet.
+is where a commercial finder earns its money, though not the way I expected: on a sample of those founders,
+Hunter's answer was our own first guess 14 times out of 16, and its value was checking the mailbox (E10, see
+Costs).
 
 ---
 
@@ -292,7 +293,7 @@ React + TypeScript (Vite)  ──/api──▶  FastAPI (Python 3.11)
   background · discover             drafts (angles, AI email + checker, template) · test send
   messages · outreach · data        outreach (state machine, timeline) · data (coverage)
                                           │
-                     SQLite today, Postgres (Supabase) for hosting
+                     SQLite locally, Postgres (Supabase) hosted
                      companies · people · facts · fact_sources · sources
                      profile · drafts · deliveries · outreach · events · ai_calls · email evidence
 
@@ -305,12 +306,12 @@ Offline pipeline: import datasets → curate → validate → seed · fetch offi
 - **Fetching:** the fetcher re-checks every redirect, refuses private addresses, caps response size, honours
   robots.txt and caches pages on disk.
 - **AI usage log:** `ai_calls` records only the model, outcome, latency and tokens; never prompt or output text.
-- **Tests:** 166 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
+- **Tests:** 168 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
   email discovery and the API (including "a client-supplied recipient is ignored").
-- **Hosted mode (built, not deployed):** Supabase Postgres with row-level security and Google sign-in plus anonymous demo
+- **Hosted mode (live at overlap-jade.vercel.app):** Supabase Postgres with row-level security and Google sign-in plus anonymous demo
   sessions; a static frontend host and a container for the API; an HTTPS email API, because Render's free tier
-  blocks outbound SMTP ports 25, 465 and 587 (per Render's docs); GitHub Actions for CI. The working local version is tagged so it stays runnable
-  throughout the migration.
+  blocks outbound SMTP ports 25, 465 and 587 (per Render's docs); GitHub Actions for CI. Per-user daily limits
+  (30 AI calls, 10 for demo sessions, 10 real sends) and account deletion are built in.
 
 ---
 
@@ -344,7 +345,11 @@ review time per founder, which is the real cost of this method and must be timed
 - On Hunter Starter billed yearly (about $0.017 per credit), that costs at most about **$14** in credits per
   1,000 founders, since you pay only when an address is found.
 - That assumes the $408/year subscription is already paid; the free tier covers only 50 lookups a month.
-- How many of those 810 Hunter actually resolves is unknown until the E10 comparison runs.
+- **Measured (E10, 45 founders, Hunter's free tier):** on 20 random "domain OK" founders Hunter found 16, and
+  14 of those were our own first guess; it called 10 of 20 "valid" (the rest sit on accept-all servers). On the
+  25 founders we already knew, it agreed 20 times out of 24. So a paid finder adds verification more than new
+  addresses: about **$11** per 1,000 founders (810 × 80% found × $0.017) turns roughly half the guesses into
+  checked mailboxes.
 
 **AI inference.** Groq's free tier (no card). Measured in E7: about 2,200 tokens and a p50 of 2.1 s per email
 with GPT-OSS 20B, including retries, so 1,000 emails use about 2.2 million tokens. The free tier's limit of
@@ -359,7 +364,7 @@ the app falls back to the template, with a visible notice, when the cap is reach
   45% of founders meet the minimum useful profile. I chose sourced and sparse over complete and invented.
 - **Imported bios are third-hand.** Facts derived from accelerator and YC bios link to the directory page, not
   the founder's own page. They're good enough for an angle, but the user should check before relying on them.
-- **Email discovery yield is still modest** (30 of 204 founders above "domain OK", 15%). Mailbox existence is
+- **Email discovery yield is still modest** (38 of 204 founders above "domain OK", 19%). Mailbox existence is
   only confirmed through Gravatar, never by probing mail servers, and most matches are first-name addresses whose
   owner is likely, not proven, to be the founder. The labels say exactly what's known.
 - **Rule-based CV reading** works on the layouts I tested but will miss some, especially two-column PDFs whose
@@ -370,9 +375,8 @@ the app falls back to the template, with a visible notice, when the cap is reach
 - **Ranking weights are reasoned, not learned.** There is no outcome data (replies) to learn from, and the
   persona labels were written by the same person who set the weights.
 - **Outreach tracking is simulated:** statuses are set by the user, since no real email is sent.
-- **Submitted as a local app.** The multi-user mode (Supabase Postgres with row-level security, Google sign-in,
-  anonymous demo sessions) is built and was tested by hand with two accounts, but isn't deployed; the brief
-  allows GitHub plus setup steps, and running locally needs no account or key.
+- **Free hosting has quirks.** The API can take about a minute to wake if it ever sleeps, and the free AI tier
+  limits how many emails can be written per minute.
 
 ---
 

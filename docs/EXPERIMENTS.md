@@ -277,3 +277,34 @@ problem: the risk is a namesake or a dead mailbox. That is why the identity chec
 more space in the UI than the guess ranking. Caveat: 20 is small, and published founders may not represent the
 ones who keep their address private.
 
+
+## E10. Free method vs a commercial finder (Hunter) (6 Dec)
+**Question:** the free method leaves about 80% of founders at "domain OK" with a guess. Would a paid finder do
+better on them, and does it agree with us where we already know the answer?
+
+**Method:** `python -m scripts.hunter_compare 20`, on a fresh cold discovery run (same counts as the committed
+report: 20 published, 5 registered, 13 pattern supported, 164 domain OK). Hunter's Email Finder (free tier, 50
+credits; a credit is charged only when it finds an address) was asked about two groups: all 25 founders whose
+address we know, and a seeded random sample of 20 "domain OK" founders. Only aggregates are printed.
+
+| Group | Hunter found | Same as ours | Hunter's verification | Hunter cited a public source |
+|---|---|---|---|---|
+| Known (published 20, registered 5) | 24 of 25 | 20 of 24 | accept-all 19, valid 5 | 18 of 24 |
+| "Domain OK" sample | 16 of 20 | 14 of 16 (our first guess) | valid 10, accept-all 6 | 9 of 16 |
+
+40 credits used.
+
+**What I learned.**
+- Where we know the address, Hunter agrees 20 times out of 24. The 4 disagreements are all published
+  founders, where we have a dated source for ours; I didn't spend more credits to find out which of Hunter's
+  sources is newer.
+- On the "domain OK" founders, Hunter's answer is our own first guess 14 times out of 16. A paid finder rarely
+  gives a different address here (2 of 20); what it adds is a mailbox check. It called 10 of 20 "valid". The
+  other 6 sit on accept-all servers, where nobody can tell from outside.
+- Most known founders are on Google Workspace, which Hunter reports as accept-all, so for them its "valid"
+  label isn't available either.
+- So the hybrid is worth it for verification, not for discovery: about $11 per 1,000 founders (810 unresolved
+  × 80% found × $0.017), and it would turn roughly half of the guesses into verified mailboxes.
+
+**Caveats:** 20 and 25 are small samples. Hunter's verification runs its own mail-server checks, which Overlap
+deliberately doesn't do itself.
