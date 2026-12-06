@@ -61,13 +61,14 @@ export default function Background({ go }: { go: Go }) {
   const applyProposal = (p: Proposal) => {
     setProposal(p)
     setFacts((current) => [...current.filter((f) => f.origin !== 'cv'), ...p.facts])
-    // Fill only what's still blank: anything the user already typed wins over what the CV says.
+    // A new CV wins wherever it says something: otherwise a sample profile, an earlier CV or the browser's
+    // address autofill would stay in these boxes. Anything the CV doesn't mention is left as it was.
     const s = p.suggested
-    if (s?.name && !name.trim()) setName(s.name)
-    if (s?.email && !email.trim()) setEmail(s.email)
-    if (s?.city && !answers.city.trim()) setAnswers((a) => ({ ...a, city: s.city }))
+    if (s?.name) setName(s.name)
+    if (s?.email) setEmail(s.email)
+    if (s?.city) setAnswers((a) => ({ ...a, city: s.city }))
     const cvInterests = p.facts.filter((f) => f.kind === 'interest').map((f) => f.value)
-    if (cvInterests.length && !interestsText.trim()) setInterestsText(cvInterests.join(', '))
+    if (cvInterests.length) setInterestsText(cvInterests.join(', '))
     touch()
     toast(p.message, p.facts.length ? 'ok' : 'error')
   }
@@ -203,11 +204,11 @@ export default function Background({ go }: { go: Go }) {
         <div className="grid2">
           <label>
             Your name
-            <input value={name} onChange={(e) => (setName(e.target.value), touch())} placeholder="Used to sign emails" />
+            <input value={name} autoComplete="name" onChange={(e) => (setName(e.target.value), touch())} placeholder="Used to sign emails" />
           </label>
           <label>
             Your email
-            <input value={email} onChange={(e) => (setEmail(e.target.value), touch())} placeholder="you@example.com" />
+            <input value={email} type="email" autoComplete="email" onChange={(e) => (setEmail(e.target.value), touch())} placeholder="you@example.com" />
           </label>
           <label className="span2">
             One line about you
@@ -226,6 +227,7 @@ export default function Background({ go }: { go: Go }) {
             Your city
             <input
               value={answers.city}
+              autoComplete="address-level2"
               onChange={(e) => (setAnswers({ ...answers, city: e.target.value }), touch())}
               placeholder="Bengaluru"
             />

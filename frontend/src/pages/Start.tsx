@@ -90,13 +90,14 @@ export default function Start() {
     try {
       const p = await load()
       setFacts((current) => [...current.filter((f) => f.origin !== 'cv'), ...p.facts])
-      // The CV fills only what is still blank; anything typed by the person wins.
+      // A new CV wins wherever it says something, so a sample profile, an earlier CV or browser autofill
+      // doesn't linger. Anything the CV doesn't mention is left as it was.
       const s = p.suggested
-      if (s?.name && !name.trim()) setName(s.name)
-      if (s?.email && !email.trim()) setEmail(s.email)
-      if (s?.city && !answers.city.trim()) setAnswers((a) => ({ ...a, city: s.city }))
+      if (s?.name) setName(s.name)
+      if (s?.email) setEmail(s.email)
+      if (s?.city) setAnswers((a) => ({ ...a, city: s.city }))
       const cvInterests = p.facts.filter((f) => f.kind === 'interest').map((f) => f.value)
-      if (cvInterests.length && !interests.trim()) setInterests(cvInterests.join(', '))
+      if (cvInterests.length) setInterests(cvInterests.join(', '))
       setNote({ text: p.message, tone: p.facts.length ? 'ok' : 'error' })
       setPasting(false)
       if (p.facts.length) setStep(1)
@@ -314,7 +315,7 @@ export default function Start() {
                 </label>
                 <label className="ob-q">
                   <span>City you live in</span>
-                  <input value={answers.city} onChange={(e) => setAnswers({ ...answers, city: e.target.value })} placeholder="Bengaluru" maxLength={60} />
+                  <input value={answers.city} autoComplete="address-level2" onChange={(e) => setAnswers({ ...answers, city: e.target.value })} placeholder="Bengaluru" maxLength={60} />
                 </label>
                 <label className="ob-q">
                   <span>Outside work</span>
