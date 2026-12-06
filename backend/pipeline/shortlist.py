@@ -1,7 +1,7 @@
 """Discovery: merge open datasets into a ranked candidate shortlist for curation.
 
 Usage (from backend/):  python -m pipeline.shortlist
-Inputs (gitignored, see docs/HANDOFF.md): data/raw/startups_india.json, data/raw/arthaive_funding.ts
+Inputs (gitignored, download commands in README.md): data/raw/startups_india.json, data/raw/arthaive_funding.ts
 Output: data/shortlist.csv. Only names, links and our own classification; no third-party prose.
 
 The shortlist is ordered by how useful a company would be in Overlap (target sector, founder data available,

@@ -39,8 +39,7 @@ about a minute.
 | The approach, data, email finding, matching, costs, limits (the 9 sections) | [docs/METHODOLOGY.md](docs/METHODOLOGY.md) |
 | Founder email discovery on the real sample, per company (redacted) | [docs/EMAIL_REPORT.md](docs/EMAIL_REPORT.md) |
 | Every measured decision (sources tried and dropped, ranking quality, AI model choice) | [docs/EXPERIMENTS.md](docs/EXPERIMENTS.md) |
-| Answers for the submission form | [docs/SUBMISSION.md](docs/SUBMISSION.md) |
-| Running state, setup details, what's left (for whoever continues the work) | [docs/HANDOFF.md](docs/HANDOFF.md) |
+| How each published email match was checked by hand | [docs/EMAIL_HAND_CHECK.md](docs/EMAIL_HAND_CHECK.md) |
 
 ## What it does
 
@@ -180,10 +179,19 @@ Copy `.env.example` to `.env` at the repo root; everything has a working default
 
 ### Deploy your own
 
-Render reads [render.yaml](render.yaml) (New → Blueprint) for the API and asks for the secrets. The frontend is
-a static Vite build (root `frontend`, output `dist`) with `VITE_API_BASE` set to the API URL. Set up a Supabase
-project (Google + anonymous sign-ins), a Brevo verified sender, then point `CORS_ORIGIN` and Supabase's redirect
-URLs at the frontend. Step by step: [docs/HANDOFF.md](docs/HANDOFF.md).
+1. **Supabase:** create a project, turn on Google and anonymous sign-ins, and copy the **session pooler** URL
+   (port 5432; the direct host is IPv6-only). The API creates its tables, the restricted `overlap_app` role and
+   the row-level security policies on first start.
+2. **Brevo:** verify a sender address and create an API key. Render's free tier blocks SMTP ports, so hosted
+   sends go over Brevo's HTTPS API.
+3. **API on Render:** New → Blueprint reads [render.yaml](render.yaml) (Singapore, free plan, Python 3.11.9)
+   and asks for the secrets: `DATABASE_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `GROQ_API_KEY`,
+   `BREVO_API_KEY`, `MAIL_FROM`, `CORS_ORIGIN`.
+4. **Frontend on Vercel** (or any static host): root `frontend`, build `npm run build`, output `dist`, with
+   `VITE_API_BASE` (the Render URL), `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+5. Put the frontend URL in Render's `CORS_ORIGIN` and in Supabase's Site URL and redirect URLs.
+
+Free Render services sleep after 15 idle minutes; the `keep-awake` workflow pings `/api/health` every 10.
 
 ## Quality checks
 
@@ -206,6 +214,20 @@ database role the deployed app uses.
 
 ## Rebuild the data (optional)
 
+The raw datasets are not in the repo. Download them only to re-run the importer or the source measurements:
+
+```bash
+mkdir -p backend/data/raw/contacts && cd backend/data/raw
+curl -sSfLo startups_india.json https://raw.githubusercontent.com/yigitmeteozcan/startups/main/data/by-country/india.json
+curl -sSfLo yc_companies_hf.csv https://huggingface.co/datasets/datahiveai/ycombinator-companies/resolve/main/yc-companies.csv
+curl -sSfLo arthaive_funding.ts https://raw.githubusercontent.com/kunthive-Labs/Arthaive/main/data/funding-data.ts
+curl -sSfLo awesome_india.md https://raw.githubusercontent.com/rshetye/AwesomeIndiaStartups/main/README.md
+curl -sSfLo contacts/koushith_yc_all.csv https://raw.githubusercontent.com/Koushith/YC-startups/main/yc_funded_startups_all.csv
+curl -sSfLo contacts/rummage_yc_s2024.csv https://huggingface.co/datasets/RummageLabs/ycombinator_s2024/resolve/main/yc_s2024.csv
+```
+
+Then:
+
 ```bash
 cd backend
 .venv/bin/python -m pipeline.build --seed     # rebuild the snapshot from curated + imported data
@@ -224,8 +246,8 @@ backend/
   tests/      pytest, incl. awkward-CV fixtures, adversarial checker cases, Postgres isolation
   scripts/    persona_eval (ranking), ai_eval (AI email quality)
 frontend/src/ pages: Landing, SignIn, Start (onboarding), Discover, Messages, Outreach, Data
-docs/         METHODOLOGY, EMAIL_REPORT, EXPERIMENTS, SUBMISSION, HANDOFF, screenshots
-render.yaml   API deploy blueprint · .github/workflows: ci, keep-awake
+docs/         METHODOLOGY, EMAIL_REPORT, EMAIL_HAND_CHECK, EXPERIMENTS, experiments/, screenshots
+render.yaml   API deploy blueprint · .github/workflows: ci, keep-awake, email-refresh
 ```
 
 ## Stack and cost

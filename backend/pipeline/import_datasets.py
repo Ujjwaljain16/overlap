@@ -2,7 +2,7 @@
 
 Usage (from backend/):  python -m pipeline.import_datasets [limit]
 
-Inputs (backend/data/raw/, see docs/HANDOFF.md for URLs):
+Inputs (backend/data/raw/, download commands in README.md):
   startups_india.json          accelerator portfolios (founders, roles, bios, YC/accelerator page URLs)
   yc_companies_hf.csv          YC companies with founder titles and bios
   arthaive_funding.ts          Indian funding rounds with the source article URL

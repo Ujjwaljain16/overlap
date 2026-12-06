@@ -30,3 +30,12 @@ Thumbs.db
 
 # third-party datasets downloaded for inspection (licences vary; not redistributed)
 backend/data/raw/
+
+# working notes, kept local only
+/PLAN.md
+docs/PLAN.md
+docs/PLAN_V3.md
+docs/SUBMISSION.md
+docs/HANDOFF.md
+docs/MAPPED_NOTES.md
+.mcp.json
