@@ -109,7 +109,18 @@ scraping anyone's terms and without touching a mail server.
    (SHA-256) and looked up on Gravatar's public avatar API with `d=404`. Gravatar only serves an avatar for an
    address its owner verified, so a hit proves the mailbox is real without contacting the company's mail
    server. Only the hash leaves the machine.
-6. **Label honestly:**
+6. **Hacker News.** HN's official search API (Algolia) returns posts and comments that mention the domain.
+   Founders end *Who is hiring?* posts with "email me at rohit@…": a public invitation to exactly the people
+   Overlap serves. Obfuscated forms (`rohit [at] acme [dot] io`) are decoded. Each hit keeps its post link and
+   date. This added 6 founders, the second-best source after DMARC.
+7. **The company's own past pages.** The Internet Archive's CDX API lists archived copies of the company's
+   team, about and contact pages; the oldest copy of up to four is read, because early sites often listed a
+   founder's own mailbox before switching to hello@. Paths the company's robots.txt disallows today are
+   skipped. 11 addresses this run; one was a founder's (CodeParrot's 2024 about page, since changed).
+8. **Identity check.** For every published match, the text around the address is read: *name beside* (full
+   name within ~300 characters), *named founder* (first name and a founder title, e.g. "our cofounder Smiti …
+   contact her at"), or *convention only*. The dossier says which.
+9. **Label honestly:**
 
 | Label | What it proves | What it doesn't |
 |---|---|---|
@@ -119,22 +130,36 @@ scraping anyone's terms and without touching a mail server.
 | Domain OK, mailbox unknown | The domain receives mail | Anything about this address |
 | No mail routing / Unknown | No MX records / DNS failed | Where they get email |
 
-The dossier also shows a shared founders' inbox (`founders@`, `ceo@`) when the company has one (16 founders),
-since that reaches a founder even when their own address is unknown.
+The dossier also shows a shared founders' inbox (`founders@`, `ceo@`) when the company has one (23 founders),
+since that reaches a founder even when their own address is unknown, and a one-line **best route** built from
+the evidence: write to the published address; if the evidence is 3+ years old, expect a bounce and fall back to
+the shared inbox or a warm intro; for a guess, prefer the shared inbox when there is one.
 
 **Result on the real sample** (cold run, every page fetched live: all 90 companies, all 204 founders; full
 report in `docs/EMAIL_REPORT.md`):
 
-| | Before (pages + MX only) | Now |
-|---|---|---|
-| Published | 5 | **13** (official page 5, DMARC 7, SOA 1) |
-| Registered (Gravatar) | — | **6** |
-| Pattern supported | 3 | **11** |
-| **Above "domain OK"** | **8 (4%)** | **30 (15%)** |
-| Domain OK / no mail routing / unknown | 194 / 2 / 0 | 172 / 2 / 0 |
-| Wall-clock time | 1,370 s (one company at a time) | 372 s (8 companies in parallel) |
+| | Pages + MX only | + DNS, Gravatar | + Hacker News, archive (now) |
+|---|---|---|---|
+| Published | 5 | 13 | **20** (DMARC 7, HN 6, official page 5, archived page 1, SOA 1) |
+| Registered (Gravatar) | — | 6 | **5** (one moved up to published via HN) |
+| Pattern supported | 3 | 11 | **13** |
+| **Above "domain OK"** | **8 (4%)** | **30 (15%)** | **38 (19%)** |
+| Domain OK / no mail routing / unknown | 194 / 2 / 0 | 172 / 2 / 0 | 164 / 2 / 0 |
+| Wall-clock time | 1,370 s (serial) | 372 s (8 in parallel) | 566 s (the archive is slow) |
 
-- 620 pages read, 217 on-domain addresses found (115 role inboxes), 59 of them from DNS rather than pages.
+- 625 pages read, 243 on-domain addresses found (131 role inboxes): 59 from DNS, 14 from Hacker News, 11 from
+  archived pages.
+- Identity of the 20 published matches: full name beside the address 2, first name and a founder title 2,
+  naming convention only 16.
+- **How good are the guesses?** Leave-one-out on the founders whose real address we know
+  (`python -m scripts.email_guess_eval`, EXPERIMENTS E12): hide each one, rank our guesses, see where the real
+  address lands. The first guess is right for **18 of 20** published founders (90%) and 5 of 5 registered ones;
+  the two misses use `last@` and `firstl@`. `first@` is the convention at 18 of 20, which is why a
+  first-name guess is a reasonable default here, and why identity, not the guess, is the weak link.
+- **Living dataset.** A weekly GitHub Action (`.github/workflows/email-refresh.yml`) rebuilds the database
+  from the committed snapshot, reruns discovery cold and commits the refreshed redacted summaries and report.
+  A gate refuses the commit if any full address appears or if founders with evidence drop by more than a
+  third (an outage on the runner, not real change).
 - Every published and registered match was checked by hand (EMAIL_REPORT, "Hand check"). Most are first-name
   addresses: the first name fits a founder and nobody else on the known team, but a namesake employee is
   possible, so the report calls identity likely, not proven.
@@ -146,6 +171,14 @@ report in `docs/EMAIL_REPORT.md`):
   on a volunteer-run service.
 - **GitHub commit metadata:** it works technically (a spike found a founder's address), but GitHub's
   Acceptable Use Policy forbids using its data for unsolicited email or for recruiters, which is this exact use.
+- **Common Crawl:** its index is by URL, not text, so it only re-finds the same company pages the archive
+  gives, more slowly (byte-range WARC reads).
+- **arXiv and podcast directories:** 0 founder addresses across the first ~40 companies.
+- **India's company register (MCA):** the open data on data.gov.in has no email column, and the MCA portal
+  shows the registered email only behind a captcha, which I won't bypass.
+- **PyPI / npm maintainer emails:** technically public, but whether their terms allow this use wasn't checked,
+  so not used.
+- **foundersemail.xyz** (suggested): the domain doesn't resolve.
 
 **What I deliberately didn't do:**
 - **SMTP mailbox probing.** Many servers accept every address or rate-limit probes, home connections usually
@@ -156,8 +189,8 @@ report in `docs/EMAIL_REPORT.md`):
 Individual addresses stay in the local database; the repo and the UI show redacted forms (`p•••@signoz.io`).
 
 **Honest takeaway.** Founders rarely publish a personal address on their website (5 of 204 here), but the
-company's own infrastructure gives away more: DNS and Gravatar nearly quadrupled the founders with real
-evidence (8 → 30). The other 85% still get an honest "domain only". That residual
+company's own infrastructure and their own public posts give away more: DNS, Gravatar and Hacker News took
+founders with real evidence from 8 to 38 (19%). The other 81% still get an honest "domain only". That residual
 is where a commercial finder earns its money (see Costs). A 30-founder comparison against Hunter's free tier
 (E10) is the next experiment; it isn't run yet.
 
@@ -272,7 +305,7 @@ Offline pipeline: import datasets → curate → validate → seed · fetch offi
 - **Fetching:** the fetcher re-checks every redirect, refuses private addresses, caps response size, honours
   robots.txt and caches pages on disk.
 - **AI usage log:** `ai_calls` records only the model, outcome, latency and tokens; never prompt or output text.
-- **Tests:** 159 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
+- **Tests:** 166 automated tests covering the pipeline, CV reading, matching, AI email checks, the AI CV pass,
   email discovery and the API (including "a client-supplied recipient is ignored").
 - **Hosted mode (built, not deployed):** Supabase Postgres with row-level security and Google sign-in plus anonymous demo
   sessions; a static frontend host and a container for the API; an HTTPS email API, because Render's free tier
@@ -285,17 +318,17 @@ Offline pipeline: import datasets → curate → validate → seed · fetch offi
 
 **What it costs to run today: ₹0.** Free datasets, free inference tiers, local SQLite, no paid service.
 
-**Founder email discovery, per 1,000 founders** (from the final cold run: 3,476 HTTP requests including
-Gravatar lookups, 270 DNS lookups and 372 s wall-clock for 204 founders at 90 companies, 8 companies in
-parallel):
+**Founder email discovery, per 1,000 founders** (from the final cold run: 3,774 HTTP requests including
+Gravatar, Hacker News and Internet Archive lookups, 270 DNS lookups and 566 s wall-clock for 204 founders at
+90 companies, 8 companies in parallel):
 
 | Per 1,000 … | Requests | Machine time | Money |
 |---|---|---|---|
-| founders processed | ~17,000 | ~0.5 h wall-clock (each site still at one request per second) | ₹0 |
-| founders with ≥ pattern-supported evidence | ~116,000 (30 of 204 qualified) | — | ₹0 |
+| founders processed | ~18,500 | ~0.8 h wall-clock (each site still at one request per second) | ₹0 |
+| founders with ≥ pattern-supported evidence | ~99,000 (38 of 204 qualified) | — | ₹0 |
 
-The second row is the honest one: a cheap per-founder cost hides a low yield. It fell from ~197,000 before DNS
-and Gravatar were added, because the yield rose faster than the request count. **Not yet measured:** human
+The second row is the honest one: a cheap per-founder cost hides a low yield. It fell from ~197,000 before DNS,
+Gravatar and Hacker News were added, because the yield rose faster than the request count. **Not yet measured:** human
 review time per founder, which is the real cost of this method and must be timed before quoting a labour figure.
 
 **Commercial comparison** (official pricing pages, checked 5 Dec 2026, before tax):
@@ -307,11 +340,11 @@ review time per founder, which is the real cost of this method and must be timed
 | ZeroBounce | 100 free validations/month with a business-domain signup; pay-as-you-go from $39 for 2,000 | Verification only, not finding |
 
 **Hybrid model.** Run the free source-based method first, then send only unresolved founders to a paid finder.
-- At this sample's yield, about 850 of every 1,000 founders would go to the finder.
-- On Hunter Starter billed yearly (about $0.017 per credit), that costs at most about **$14.50** in credits per
+- At this sample's yield, about 810 of every 1,000 founders would go to the finder.
+- On Hunter Starter billed yearly (about $0.017 per credit), that costs at most about **$14** in credits per
   1,000 founders, since you pay only when an address is found.
 - That assumes the $408/year subscription is already paid; the free tier covers only 50 lookups a month.
-- How many of those 850 Hunter actually resolves is unknown until the E10 comparison runs.
+- How many of those 810 Hunter actually resolves is unknown until the E10 comparison runs.
 
 **AI inference.** Groq's free tier (no card). Measured in E7: about 2,200 tokens and a p50 of 2.1 s per email
 with GPT-OSS 20B, including retries, so 1,000 emails use about 2.2 million tokens. The free tier's limit of

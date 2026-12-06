@@ -9,7 +9,7 @@ Deadline: **Mon 7 Dec 2026, 6 PM IST** (internal target 4 PM). Remote: `github.c
 
 **Live:** app https://overlap-jade.vercel.app · API https://overlap-api-tmdw.onrender.com/api/health.
 **Now (6 Dec):** hosted multi-user app is live and click-tested with a demo session; reviewer pieces done
-(README, screenshots, one-click sample profile, keep-awake). Email discovery v2 is merged (DNS, grievance pages, Gravatar: 8 → 30
+(README, screenshots, one-click sample profile, keep-awake). Email discovery v2 is merged (DNS, grievance pages, Gravatar, Hacker News, Internet Archive: 8 → 38
 founders above "domain OK"; see "Done on 6 Dec"). **Deploy note:** before this merge, a Brevo test send through
 the API failed the `deliveries.transport` CHECK (only capture/smtp); the fix migrates the table on startup
 (Render redeploys on every push). On startup `refresh_shared_data()` also brings a deployed database's redacted
@@ -57,7 +57,7 @@ The first start creates `backend/data/overlap.db` (gitignored) from `backend/dat
 curated/imported data: `python -m pipeline.build --seed` (upserts companies, people and facts; leaves the user's
 profile, drafts and outreach alone).
 
-Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (159 on SQLite; the 2 Postgres isolation tests are skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
+Checks (from `backend/`): `.venv\Scripts\python -m pytest -q` (166 on SQLite; the 2 Postgres isolation tests are skipped without `TEST_DATABASE_URL`), `.venv\Scripts\ruff check .`.
 From `frontend/`: `npx tsc -b`, `npx oxlint src`, `npm run build`.
 
 The API tests and the two-account isolation test can also run against Postgres: set `TEST_DATABASE_URL` (same
@@ -163,6 +163,15 @@ understated until the labels are extended (label first, then look at the ranking
   - **MX:** retried on timeout.
   - **Gravatar:** `confirm_registered()` hashes up to 6 candidates (SHA-256, `d=404`) through
     `Fetcher.get_api`; `gravatar.com` is in `API_ALLOWLIST`.
+  - **Hacker News:** `hn_addresses()` queries the Algolia API (comments and stories mentioning the domain);
+    keeps post URL, `posted` date and the surrounding text.
+  - **Internet Archive:** `wayback_addresses()` reads CDX, takes the oldest snapshot of up to 4 team/about/
+    contact paths (`WAYBACK_PATH_RE`), skips paths today's robots.txt disallows. `web.archive.org` gets 1.5 s
+    spacing and a 45 s timeout (`HOST_TIMEOUT_S`); it is flaky (503 "Temporarily Offline" seen) and degrades
+    to no hits.
+  - **Identity:** `context_of()` keeps ~300 chars around each address (also for `[at]` forms);
+    `identity_of()` → `name_beside` / `named_founder` / `convention_only`, stored in evidence and summary.
+    Context never leaves the local DB (stripped from the stored source).
 - **Matching:** addresses from text, `mailto:`, Cloudflare and `name [at] domain` forms, kept only on the company
   domain, `+tags` dropped. A founder match by convention reveals the convention for co-founders.
   `convention_hint()` orders guesses from unnamed staff addresses (the label stays domain OK).
@@ -175,15 +184,25 @@ understated until the labels are extended (label first, then look at the ranking
 - **Running:** companies run in parallel (`WORKERS = 8`); `Fetcher._throttle` holds a per-host lock, so each site
   still sees one request a second (`HOST_INTERVAL_S` gives gravatar.com 0.2 s).
 - **Last cold run (6 Dec, all 90 companies / 204 founders):**
-  - 3,476 requests, 270 DNS lookups, 372 s;
-  - published 13 (page 5, DMARC 7, SOA 1), registered 6, pattern supported 11, domain OK 172, no mail 2,
-    unknown 0;
-  - all hand-checked (EMAIL_REPORT "Hand check"; regenerating the report overwrites that section, so re-add it).
+  - 3,774 requests, 270 DNS lookups, 566 s;
+  - published 20 (DMARC 7, HN 6, page 5, archive 1, SOA 1), registered 5, pattern supported 13, domain OK
+    164, no mail 2, unknown 0;
+  - all hand-checked. The hand check lives in `docs/EMAIL_HAND_CHECK.md` and `email_report.py` splices it into
+    every regenerated report, so reruns keep it; update it by hand when new matches appear.
+- **Guess accuracy:** `python -m scripts.email_guess_eval` (EXPERIMENTS E12): top-1 18/20 published, 5/5
+  registered.
+- **Weekly refresh:** `.github/workflows/email-refresh.yml` (Mondays 01:30 UTC + manual): seeds the DB from the
+  snapshot, runs `pipeline.emails --cold`, gates with `scripts.check_email_export` (no full address; evidence
+  count may not drop by more than a third), commits `email_summaries.json` + `EMAIL_REPORT.md` as
+  overlap-refresh-bot. Render redeploys on that commit and `refresh_shared_data()` syncs the hosted DB. It has
+  not run on GitHub yet; trigger it once from the Actions tab to confirm.
 - **Rejected sources (E8):**
   - RDAP: privacy proxies.
   - keys.openpgp.org: 429s, no hits.
   - GitHub commit emails: GitHub's AUP forbids this use.
   - foundersemail.xyz: NXDOMAIN; .com unresponsive.
+  - Common Crawl (duplicates the archive), arXiv and podcast search (0 hits), MCA open data (no email column;
+    portal captcha), PyPI/npm (terms not checked).
 - Contact datasets measured (E11 numbers, not yet written into EXPERIMENTS.md): Koushith/YC-startups lists an
   email for 28/208 Indian companies, mostly role inboxes, none matching our founder-level findings on the 4
   overlapping companies; RummageLabs S2024 has 0 Indian companies.
@@ -282,6 +301,9 @@ Done for submission on 5 Dec:
 Done on 6 Dec:
 - Email discovery v2 (above): 8 → 30 founders above "domain OK"; parallel run 1,370 s → 372 s. E8 in
   EXPERIMENTS; METHODOLOGY §3/§7/§8, SUBMISSION, README and EMAIL_REPORT updated.
+- Round 2 (evening): Hacker News + Internet Archive sources, identity check, 30 → 38 (E8 round 2); guess
+  accuracy (E12); weekly refresh Action; dossier shows source link + date, identity and a **best route** line;
+  Outreach page drafts a **follow-up nudge** (`GET /api/outreach/{id}/nudge`, only for status `sent`).
 - Dossier email section says where the evidence came from (page, DMARC, SOA, Gravatar), the staff convention
   hint and a shared founders' inbox; Data page uses readable labels.
 - Fixes from a full live browser run:

@@ -41,7 +41,14 @@ gives it away. Every source below is public by design, nothing is sent, and no m
 4. **Gravatar confirmation:** the top guesses are hashed (SHA-256) and looked up on Gravatar's public API.
    Gravatar only shows an avatar for an address its owner verified, so a hit proves the mailbox is real. Only
    the hash leaves the machine.
-5. **Label each founder with the strongest evidence that exists:**
+5. **Hacker News:** HN's official search API finds posts mentioning the domain; founders end *Who is hiring?*
+   posts with "email me at …". Each hit keeps its post link and date.
+6. **The company's own past pages:** the Internet Archive's oldest copies of its team, about and contact pages
+   (early sites often listed a founder's mailbox before switching to hello@).
+7. **Identity check:** is the founder's full name, or their first name plus a founder title, next to the
+   address? The app says which, and suggests a **best route** per founder (direct, shared founders' inbox, or
+   warm intro when the evidence is years old).
+8. **Label each founder with the strongest evidence that exists:**
    - **published**
    - **registered**
    - **pattern supported**
@@ -53,12 +60,14 @@ gives it away. Every source below is public by design, nothing is sent, and no m
    shows redacted forms only.
 
 **Result on the real sample (all 90 companies, 204 founders, cold run):**
-- **30 founders (15%) have evidence stronger than "domain OK"**, up from 8 (4%) with pages alone:
-  - **published 13:** official page 5, DMARC 7, SOA 1;
-  - **registered via Gravatar 6;**
-  - **pattern supported 11.**
-- 16 founders have a shared founders' inbox (`founders@`) shown as an alternative route.
-- 172 are "domain OK" (89 of 90 domains receive mail; 79 on Google Workspace), and the app shows clearly
+- **38 founders (19%) have evidence stronger than "domain OK"**, up from 8 (4%) with pages alone:
+  - **published 20:** DMARC 7, Hacker News 6, official page 5, archived company page 1, SOA 1;
+  - **registered via Gravatar 5;**
+  - **pattern supported 13.**
+- **Guess accuracy, measured:** hiding each known address in turn, our first guess is right for 18 of 20
+  (90%) published founders and 5 of 5 registered ones.
+- 23 founders have a shared founders' inbox (`founders@`) shown as an alternative route.
+- 164 are "domain OK" (89 of 90 domains receive mail; 79 on Google Workspace), and the app shows clearly
   labelled guesses. 2 have no mail routing.
 - Every published and registered match was checked by hand. Most are first-name addresses: likely the founder,
   not proven, because a namesake employee is possible.
@@ -67,16 +76,20 @@ gives it away. Every source below is public by design, nothing is sent, and no m
   - **keys.openpgp.org:** rate-limited, zero hits.
   - **GitHub commit emails:** they work, but GitHub's Acceptable Use Policy forbids using them for unsolicited
     email or recruiting.
+  - **Common Crawl, arXiv, podcast directories:** no new founders; **India's company register:** no email in
+    the open data, captcha on the portal.
+- **Living dataset:** a weekly GitHub Action reruns discovery and commits refreshed redacted summaries, with a
+  gate that blocks any full address or an outage-sized drop.
 - Full report with per-company (redacted) results: [EMAIL_REPORT.md](EMAIL_REPORT.md).
 
-**Cost per 1,000 founders:** about **17,000 HTTP requests and 0.5 hours wall-clock, ₹0**, measured on the
-final run (3,476 requests, 270 DNS lookups, 372 s for 204 founders, 8 companies in parallel).
-- **Per 1,000 founders *with* evidence stronger than "domain OK":** about 116,000 requests, down from 197,000
-  before DNS and Gravatar.
+**Cost per 1,000 founders:** about **18,500 HTTP requests and 0.8 hours wall-clock, ₹0**, measured on the
+final run (3,774 requests, 270 DNS lookups, 566 s for 204 founders, 8 companies in parallel).
+- **Per 1,000 founders *with* evidence stronger than "domain OK":** about 99,000 requests, down from 197,000
+  before DNS, Gravatar and Hacker News.
 - **Human review time per founder:** not measured.
 
 A commercial finder (e.g. Hunter, about $0.017 per found email on the yearly Starter plan) would only be
-worth paying for the ~85% this free pass leaves at "domain OK": at most about $14.50 per 1,000 founders. See
+worth paying for the ~81% this free pass leaves at "domain OK": at most about $14 per 1,000 founders. See
 METHODOLOGY §7.
 
 ## Safety

@@ -7,8 +7,9 @@ security.txt), collects addresses on the company's domain, reads the domain's pu
 report addresses in _dmarc.<domain> TXT, the SOA zone contact), and checks the domain's MX records. Each founder then
 gets the best evidence level we can honestly claim:
 
-  published          the founder's own address appears on an official page (link + retrieval date) or in the
-                     company's own DNS records (DMARC report address, SOA zone contact)
+  published          the founder's own address appears on an official page (link + retrieval date), in the
+                     company's own DNS records (DMARC report address, SOA zone contact), or in a Hacker News post
+                     that mentions the company (often a "Who is hiring?" comment inviting applicants to write)
   registered         a guessed address has a Gravatar account: someone verified this exact mailbox with Gravatar
                      (looked up by SHA-256 hash, as the Gravatar API is meant to be used)
   pattern_supported  another founder's published address reveals the company's naming convention
@@ -25,6 +26,7 @@ the repo gets aggregates and redacted examples (docs/EMAIL_REPORT.md).
 from __future__ import annotations
 
 import hashlib
+import html as _html
 import json
 import re
 import sqlite3
@@ -113,6 +115,47 @@ def extract_addresses(html: str) -> set[str]:
     return {a.lower().strip(".") for a in found if not a.lower().endswith(ASSET_SUFFIXES)}
 
 
+TAG_RE = re.compile(r"<[^>]+>")
+
+
+def context_of(html: str, address: str, width: int = 160) -> str:
+    """Plain text around the first mention of an address (for the identity check; never stored in the repo).
+
+    The address may only appear inside a tag (a mailto: href with shortened link text), so fall back to the raw
+    HTML and strip tags from the window."""
+    for source in (re.sub(r"\s+", " ", TAG_RE.sub(" ", html)), html):
+        unescaped = _html.unescape(source)
+        i = unescaped.lower().find(address.lower())
+        if i >= 0:
+            window = unescaped[max(0, i - width * 2): i + len(address) + width * 2]
+            return re.sub(r"\s+", " ", TAG_RE.sub(" ", window))
+    # Obfuscated forms ("rohit [at] acme [dot] com"): anchor on the local part followed by an "at".
+    local = re.escape(address.split("@")[0])
+    m = re.search(rf"\b{local}\s*(?:@|[\[(]\s*at\s*[\])])", _html.unescape(html), re.I)
+    if m:
+        text = _html.unescape(html)
+        return re.sub(r"\s+", " ", TAG_RE.sub(" ", text[max(0, m.start() - width * 2): m.end() + width * 2]))
+    return ""
+
+
+FOUNDER_WORDS = {"founder", "cofounder", "co-founder", "ceo", "cto", "coo"}
+
+
+def identity_of(name: str, context: str) -> str:
+    """How firmly the text around an address ties it to this founder:
+    'name_beside'      first and last name both appear near it;
+    'named_founder'    their first name and a founder title appear ("our cofounder Smiti ... contact her at");
+    'convention_only'  the match rests on the address fitting their name's shape."""
+    first, last = name_parts(name)
+    text = ascii_lower(context)
+    words = set(re.split(r"[^a-z]+", text))
+    if first and last and first in words and last in words:
+        return "name_beside"
+    if first and first in words and any(w in text for w in FOUNDER_WORDS):
+        return "named_founder"
+    return "convention_only"
+
+
 def domain_of(website: str) -> str:
     return (urlparse(website).hostname or "").removeprefix("www.")
 
@@ -187,6 +230,83 @@ def dns_addresses(domain: str) -> dict[str, dict]:
     return found
 
 
+def hn_addresses(fetcher: Fetcher, domain: str) -> dict[str, dict]:
+    """On-domain addresses in Hacker News comments and posts that mention the domain, via HN's official Algolia
+    API. Founders post "Who is hiring?" comments ending in "email me at rohit@company.com": an explicit
+    invitation to job-seekers, which is exactly who uses Overlap. Each address keeps its post link, date and text
+    around it (for the identity check)."""
+    found: dict[str, dict] = {}
+    for tag in ("comment", "story"):
+        url = f"https://hn.algolia.com/api/v1/search?query=%22{domain}%22&tags={tag}&hitsPerPage=50"
+        try:
+            page = fetcher.get_api(url)
+        except FetchError:
+            continue
+        if page.status != 200:
+            continue
+        try:
+            hits = json.loads(page.text).get("hits", [])
+        except ValueError:
+            continue
+        for h in hits:
+            text = " ".join(filter(None, (h.get("comment_text"), h.get("story_text"), h.get("title"))))
+            for address in extract_addresses(text):
+                if on_domain(address, domain):
+                    found.setdefault(address, {
+                        "url": f"https://news.ycombinator.com/item?id={h.get('objectID')}",
+                        "retrieved_at": now(), "kind": "hn", "posted": (h.get("created_at") or "")[:10],
+                        "context": context_of(text, address)})
+    return found
+
+
+# Whole-page names only, at most one folder deep ("/company/team"), so blog posts mentioning a team are skipped.
+WAYBACK_PATH_RE = re.compile(r"^(?:/[a-z-]+)?/(?:our-)?"
+                             r"(?:founders?|team|people|leadership|about(?:-us)?|contact(?:-us)?)"
+                             r"(?:\.html?|\.php)?$", re.I)
+WAYBACK_MAX_SNAPSHOTS = 4
+
+
+def wayback_addresses(fetcher: Fetcher, domain: str) -> dict[str, dict]:
+    """On-domain addresses on the company's *own* past team, about and contact pages, via the Internet Archive.
+
+    Early-stage sites often listed founders' personal mailboxes before switching to hello@. The evidence is still
+    the company's own page, just an older copy, so each hit keeps the snapshot URL and date. We take the oldest
+    snapshot of up to four matching paths (founder/team pages first) and skip any path the company's robots.txt
+    disallows today."""
+    cdx = (f"https://web.archive.org/cdx/search/cdx?url={domain}/*&output=json&fl=timestamp,original"
+           "&filter=statuscode:200&filter=mimetype:text/html&collapse=urlkey&limit=2000")
+    try:
+        page = fetcher.get_api(cdx)
+        rows = json.loads(page.text)[1:] if page.status == 200 and page.text.strip() else []
+    except (FetchError, ValueError):
+        return {}
+    oldest: dict[str, tuple[str, str]] = {}
+    for stamp, original in sorted(rows):
+        path = urlparse(original).path.rstrip("/").lower()
+        if WAYBACK_PATH_RE.match(path) and path not in oldest:
+            oldest[path] = (stamp, original)
+    rank = ("founder", "team", "people", "leadership", "contact", "about")
+    picked = sorted(oldest.items(), key=lambda kv: next(i for i, w in enumerate(rank) if w in kv[0]))
+    found: dict[str, dict] = {}
+    for _, (stamp, original) in picked[:WAYBACK_MAX_SNAPSHOTS]:
+        live = "https://" + original.split("://", 1)[-1]
+        try:
+            if not fetcher.allowed(live):
+                continue
+            snap = fetcher.get_api(f"https://web.archive.org/web/{stamp}id_/{original}")
+        except FetchError:
+            continue
+        if snap.status != 200:
+            continue
+        for address in extract_addresses(snap.text):
+            if on_domain(address, domain):
+                found.setdefault(address, {
+                    "url": f"https://web.archive.org/web/{stamp}/{original}", "retrieved_at": snap.retrieved_at,
+                    "kind": "wayback", "posted": f"{stamp[:4]}-{stamp[4:6]}-{stamp[6:8]}",
+                    "context": context_of(snap.text, address)})
+    return found
+
+
 def convention_hint(locals_: list[str]) -> str | None:
     """Guess a naming convention from staff addresses whose owner we can't name (weak: `ravi` could be `first`
     or a nickname). Dotted `a.b` -> first.last / f.last; plain letters -> first."""
@@ -239,7 +359,8 @@ def scan_company(fetcher: Fetcher, slug: str, website: str) -> CompanyRun:
         run.pages_ok.append({"url": page.final_url, "retrieved_at": page.retrieved_at})
         for address in extract_addresses(page.text):
             if on_domain(address, run.domain):
-                run.addresses.setdefault(address, {"url": page.final_url, "retrieved_at": page.retrieved_at})
+                run.addresses.setdefault(address, {"url": page.final_url, "retrieved_at": page.retrieved_at,
+                                                   "context": context_of(page.text, address)})
         if url == base + "/":
             _, links, _ = html_to_text(page.text)
             for href, text in links:
@@ -249,6 +370,10 @@ def scan_company(fetcher: Fetcher, slug: str, website: str) -> CompanyRun:
                     queue.append(full)
     run.mx, run.mx_hosts = check_mx(run.domain)
     for address, where in dns_addresses(run.domain).items():
+        run.addresses.setdefault(address, where)
+    for address, where in hn_addresses(fetcher, run.domain).items():
+        run.addresses.setdefault(address, where)
+    for address, where in wayback_addresses(fetcher, run.domain).items():
         run.addresses.setdefault(address, where)
     return run
 
@@ -280,8 +405,10 @@ def classify(run: CompanyRun, founders: list[dict]) -> list[dict]:
         candidates = []
         if f["id"] in published:
             address, where, p = published[f["id"]]
+            identity = identity_of(f["name"], where.get("context", ""))
+            source = {k: v for k, v in where.items() if k != "context"}
             candidates.append({"address": address, "published": "yes", "pattern": "published", "rank": 0,
-                               "evidence": {"source": where, "convention": p}})
+                               "evidence": {"source": source, "convention": p, "identity": identity}})
             level = "published"
         else:
             lead = convention or hint
@@ -372,6 +499,7 @@ def store(conn: sqlite3.Connection, run: CompanyRun, results: list[dict]) -> Non
                  _json({"domain": run.domain, "mx": run.mx, "mx_provider": mail_provider(run.mx_hosts),
                         "pages_checked": len(run.pages_ok), "checked_at": checked,
                         "source": best["evidence"].get("source") if best else None,
+                        "identity": best["evidence"].get("identity") if best else None,
                         # The hint orders guesses; once a candidate is confirmed it no longer explains the order.
                         "convention_hint": r.get("hint") if r["level"] == "domain_ok" else None,
                         "shared_inbox": redact(r["shared_inbox"][0]) if r.get("shared_inbox") else None})))

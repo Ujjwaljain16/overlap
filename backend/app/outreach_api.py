@@ -16,7 +16,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field
 
 from app.auth import Identity, current_user, recipient_for
-from app.compose import angles_for
+from app.compose import _first_name, angles_for
 from app.config import Settings
 from app.db import now, transaction
 from app.deps import get_conn, get_llm, get_settings
@@ -334,6 +334,35 @@ def change_status(person_id: int, body: StatusIn, conn: sqlite3.Connection = Dep
                 log_event(conn, person_id, "follow_up", "cleared")
     return {"person_id": person_id, "status": body.to,
             "allowed_next": sorted(TRANSITIONS[body.to], key=PIPELINE_ORDER.index), "follow_up_on": follow_up}
+
+
+def nudge_text(first: str, subject: str, sent_on: str | None) -> dict:
+    """A short follow-up in the same thread. Deterministic and fact-free on purpose: everything worth saying was in
+    the first email, and a nudge that adds new claims is one more thing that can be wrong."""
+    sent = datetime.fromisoformat(sent_on) if sent_on else None
+    when = f" from {sent.day} {sent:%b}" if sent else ""
+    re_subject = subject if subject.lower().startswith("re:") else f"Re: {subject}"
+    body = "\n\n".join([
+        f"Hi {first},",
+        f"Bumping my note{when} in case it got buried. Happy to keep it to a 15-minute call, or to send a short "
+        "written answer to anything you'd want to know first.",
+        "If the timing's wrong, no reply needed, and thanks for reading."])
+    return {"subject": re_subject, "body": body}
+
+
+@router.get("/outreach/{person_id}/nudge")
+def nudge(person_id: int, conn: sqlite3.Connection = Depends(get_conn)) -> dict:  # noqa: B008
+    """Draft the follow-up for a founder who was emailed but hasn't replied."""
+    row = conn.execute(
+        "SELECT p.name, d.subject, o.status FROM people p JOIN outreach o ON o.person_id = p.id "
+        "JOIN drafts d ON d.person_id = p.id WHERE p.id = ? ORDER BY d.id DESC LIMIT 1", (person_id,)).fetchone()
+    if not row:
+        raise HTTPException(404, "No draft for this founder")
+    if row["status"] != "sent":
+        raise HTTPException(409, "Nudges are for founders who were emailed and haven't replied")
+    sent = conn.execute("SELECT at FROM events WHERE person_id = ? AND kind = 'status' AND detail = 'sent' "
+                        "ORDER BY id DESC LIMIT 1", (person_id,)).fetchone()
+    return nudge_text(_first_name(row["name"]), row["subject"], sent["at"] if sent else None)
 
 
 @router.patch("/outreach/{person_id}")

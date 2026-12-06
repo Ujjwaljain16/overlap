@@ -7,8 +7,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 19,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -21,8 +22,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:21:42+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -35,8 +37,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 11,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:16:48+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -49,10 +52,11 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 11,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
-   "shared_inbox": null
+   "shared_inbox": "f•••@truefoundry.com"
   }
  },
  "abhishek-choudhary-recordbook": {
@@ -63,22 +67,29 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
  },
  "abhishek-nayak": {
-  "best_label": "domain_ok",
+  "best_label": "published",
   "redacted": "a•••@appsmith.com",
   "summary": {
    "domain": "appsmith.com",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 9,
-   "checked_at": "2026-12-06T11:18:56+00:00",
-   "source": null,
+   "checked_at": "2026-12-06T12:11:28+00:00",
+   "source": {
+    "url": "https://news.ycombinator.com/item?id=40942719",
+    "retrieved_at": "2026-12-06T12:10:32+00:00",
+    "kind": "hn",
+    "posted": "2024-07-12"
+   },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -91,9 +102,10 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:21:01+00:00",
+   "checked_at": "2026-12-06T12:14:37+00:00",
    "source": null,
-   "convention_hint": null,
+   "identity": null,
+   "convention_hint": "first",
    "shared_inbox": null
   }
  },
@@ -105,8 +117,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:21:20+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -119,8 +132,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:43+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -133,8 +147,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:21:20+00:00",
+   "checked_at": "2026-12-06T12:14:37+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -147,8 +162,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -161,8 +177,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 20,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -175,8 +192,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 12,
-   "checked_at": "2026-12-06T11:19:22+00:00",
+   "checked_at": "2026-12-06T12:12:21+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -189,8 +207,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:22:56+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -203,8 +222,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:41+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -217,8 +237,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:22:56+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -231,8 +252,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 11,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:16:48+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -245,9 +267,10 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:21:01+00:00",
+   "checked_at": "2026-12-06T12:14:37+00:00",
    "source": null,
-   "convention_hint": null,
+   "identity": null,
+   "convention_hint": "first",
    "shared_inbox": null
   }
  },
@@ -259,8 +282,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:21:20+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -273,8 +297,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -287,8 +312,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -301,8 +327,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -315,8 +342,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:21:20+00:00",
+   "checked_at": "2026-12-06T12:14:37+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -329,8 +357,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:22:56+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -343,8 +372,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:40+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -357,11 +387,12 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 13,
-   "checked_at": "2026-12-06T11:23:45+00:00",
+   "checked_at": "2026-12-06T12:18:55+00:00",
    "source": {
     "url": "https://signoz.io/legal/privacy/",
-    "retrieved_at": "2026-12-06T11:23:13+00:00"
+    "retrieved_at": "2026-12-06T12:17:39+00:00"
    },
+   "identity": "name_beside",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -374,8 +405,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 19,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -388,8 +420,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -402,8 +435,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:21+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -416,8 +450,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:41+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -430,8 +465,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -444,10 +480,11 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 11,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
-   "shared_inbox": null
+   "shared_inbox": "f•••@truefoundry.com"
   }
  },
  "anurag-dixit-compup": {
@@ -458,8 +495,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -472,8 +510,9 @@
    "mx": "ok",
    "mx_provider": "Zoho",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:41+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -486,8 +525,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:23:45+00:00",
+   "checked_at": "2026-12-06T12:18:55+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -500,8 +540,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:23:45+00:00",
+   "checked_at": "2026-12-06T12:18:55+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -514,8 +555,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:21+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -528,8 +570,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:18:51+00:00",
+   "checked_at": "2026-12-06T12:10:52+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -542,8 +585,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:24:28+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -556,8 +600,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:24:28+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -570,22 +615,24 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:20:22+00:00",
+   "checked_at": "2026-12-06T12:13:11+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
  },
  "arpit-mohan": {
-  "best_label": "domain_ok",
+  "best_label": "pattern_supported",
   "redacted": "a•••@appsmith.com",
   "summary": {
    "domain": "appsmith.com",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 9,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -598,8 +645,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -612,8 +660,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:52+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -626,8 +675,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:19:12+00:00",
+   "checked_at": "2026-12-06T12:11:50+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -640,8 +690,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:36+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -654,8 +705,9 @@
    "mx": "ok",
    "mx_provider": "other",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -668,8 +720,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -682,8 +735,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 19,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:26+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -696,8 +750,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -710,8 +765,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:40+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -724,8 +780,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": "f•••@shortloop.dev"
   }
@@ -738,8 +795,9 @@
    "mx": "ok",
    "mx_provider": "other",
    "pages_checked": 11,
-   "checked_at": "2026-12-06T11:20:10+00:00",
+   "checked_at": "2026-12-06T12:13:00+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -752,8 +810,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 12,
-   "checked_at": "2026-12-06T11:21:42+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -766,12 +825,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:20:48+00:00",
+   "checked_at": "2026-12-06T12:13:47+00:00",
    "source": {
     "url": "dns:_dmarc.gullak.money TXT",
-    "retrieved_at": "2026-12-06T11:20:44+00:00",
+    "retrieved_at": "2026-12-06T12:13:35+00:00",
     "kind": "dmarc"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -784,12 +844,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:20:11+00:00",
+   "checked_at": "2026-12-06T12:13:00+00:00",
    "source": {
     "url": "dns:_dmarc.drdroid.io TXT",
-    "retrieved_at": "2026-12-06T11:20:06+00:00",
+    "retrieved_at": "2026-12-06T12:12:44+00:00",
     "kind": "dmarc"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -802,8 +863,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -816,8 +878,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 20,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:41+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -830,8 +893,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:43+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -844,8 +908,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -858,8 +923,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 12,
-   "checked_at": "2026-12-06T11:21:42+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -872,8 +938,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 12,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -886,8 +953,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:43+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -900,12 +968,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 14,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": {
     "url": "gravatar:sha256",
     "kind": "gravatar",
-    "retrieved_at": "2026-12-06T11:22:52+00:00"
+    "retrieved_at": "2026-12-06T12:17:22+00:00"
    },
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -918,8 +987,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -932,12 +1002,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:45+00:00",
    "source": {
     "url": "dns:_dmarc.onefin.in TXT",
-    "retrieved_at": "2026-12-06T11:22:07+00:00",
+    "retrieved_at": "2026-12-06T12:16:05+00:00",
     "kind": "dmarc"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -950,8 +1021,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -964,8 +1036,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 19,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:26+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -978,8 +1051,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 12,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -992,11 +1066,12 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:19:08+00:00",
+   "checked_at": "2026-12-06T12:11:34+00:00",
    "source": {
     "url": "https://www.cardboard.ai/.well-known/security.txt",
-    "retrieved_at": "2026-12-06T11:19:00+00:00"
+    "retrieved_at": "2026-12-06T12:10:49+00:00"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1009,8 +1084,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 14,
-   "checked_at": "2026-12-06T11:22:02+00:00",
+   "checked_at": "2026-12-06T12:15:49+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1023,8 +1099,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1037,8 +1114,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1051,8 +1129,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1065,8 +1144,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:23:45+00:00",
+   "checked_at": "2026-12-06T12:18:55+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1079,8 +1159,9 @@
    "mx": "ok",
    "mx_provider": "other",
    "pages_checked": 11,
-   "checked_at": "2026-12-06T11:20:10+00:00",
+   "checked_at": "2026-12-06T12:13:00+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1093,8 +1174,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:21:01+00:00",
+   "checked_at": "2026-12-06T12:14:37+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1107,12 +1189,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:23:45+00:00",
+   "checked_at": "2026-12-06T12:18:55+00:00",
    "source": {
     "url": "gravatar:sha256",
     "kind": "gravatar",
-    "retrieved_at": "2026-12-06T11:23:21+00:00"
+    "retrieved_at": "2026-12-06T12:17:59+00:00"
    },
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1125,8 +1208,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1139,8 +1223,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:20:20+00:00",
+   "checked_at": "2026-12-06T12:13:10+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1153,8 +1238,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:19:59+00:00",
+   "checked_at": "2026-12-06T12:12:45+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1167,10 +1253,11 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:22:24+00:00",
+   "checked_at": "2026-12-06T12:16:45+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
-   "shared_inbox": null
+   "shared_inbox": "f•••@optifye.ai"
   }
  },
  "lakshya-gupta-lab0": {
@@ -1181,8 +1268,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:21:43+00:00",
+   "checked_at": "2026-12-06T12:15:48+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": "f•••@lab0.ai"
   }
@@ -1195,8 +1283,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 12,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1209,12 +1298,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": {
     "url": "dns:vahan.ai SOA",
-    "retrieved_at": "2026-12-06T11:24:16+00:00",
+    "retrieved_at": "2026-12-06T12:19:04+00:00",
     "kind": "soa"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1227,8 +1317,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 16,
-   "checked_at": "2026-12-06T11:20:11+00:00",
+   "checked_at": "2026-12-06T12:13:08+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1241,8 +1332,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:19:04+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": "f•••@bolna.ai"
   }
@@ -1255,8 +1347,9 @@
    "mx": "ok",
    "mx_provider": "other",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1269,8 +1362,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:19:22+00:00",
+   "checked_at": "2026-12-06T12:12:21+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1283,8 +1377,9 @@
    "mx": "ok",
    "mx_provider": "other",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1297,8 +1392,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:20:48+00:00",
+   "checked_at": "2026-12-06T12:13:47+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1311,8 +1407,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 10,
-   "checked_at": "2026-12-06T11:22:02+00:00",
+   "checked_at": "2026-12-06T12:16:16+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1325,8 +1422,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1339,12 +1437,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:36+00:00",
    "source": {
     "url": "dns:_dmarc.gosats.io TXT",
-    "retrieved_at": "2026-12-06T11:20:37+00:00",
+    "retrieved_at": "2026-12-06T12:13:23+00:00",
     "kind": "dmarc"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1357,8 +1456,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:22:56+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1371,8 +1471,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:20:48+00:00",
+   "checked_at": "2026-12-06T12:13:47+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1385,8 +1486,9 @@
    "mx": "ok",
    "mx_provider": "other",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1399,8 +1501,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:23:45+00:00",
+   "checked_at": "2026-12-06T12:18:55+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1413,8 +1516,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 20,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1427,22 +1531,24 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 12,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
  },
  "nikhil-nandagopal": {
-  "best_label": "domain_ok",
+  "best_label": "pattern_supported",
   "redacted": "n•••@appsmith.com",
   "summary": {
    "domain": "appsmith.com",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 9,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1455,8 +1561,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:23:45+00:00",
+   "checked_at": "2026-12-06T12:18:55+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1469,12 +1576,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:36+00:00",
    "source": {
     "url": "dns:_dmarc.frekil.com TXT",
-    "retrieved_at": "2026-12-06T11:20:42+00:00",
+    "retrieved_at": "2026-12-06T12:13:26+00:00",
     "kind": "dmarc"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": "f•••@frekil.com"
   }
@@ -1487,10 +1595,11 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 11,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
-   "shared_inbox": null
+   "shared_inbox": "f•••@truefoundry.com"
   }
  },
  "nikunj-malpani-neodocs": {
@@ -1501,8 +1610,9 @@
    "mx": "ok",
    "mx_provider": "Zoho",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:41+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1515,9 +1625,10 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:21:01+00:00",
+   "checked_at": "2026-12-06T12:14:37+00:00",
    "source": null,
-   "convention_hint": null,
+   "identity": null,
+   "convention_hint": "first",
    "shared_inbox": null
   }
  },
@@ -1529,8 +1640,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:21:20+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1543,8 +1655,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:21:43+00:00",
+   "checked_at": "2026-12-06T12:15:48+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": "f•••@lab0.ai"
   }
@@ -1557,8 +1670,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:18:44+00:00",
+   "checked_at": "2026-12-06T12:10:37+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1571,8 +1685,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1585,8 +1700,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 20,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1599,11 +1715,12 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 13,
-   "checked_at": "2026-12-06T11:23:45+00:00",
+   "checked_at": "2026-12-06T12:18:55+00:00",
    "source": {
     "url": "https://signoz.io/about-us/",
-    "retrieved_at": "2026-12-06T11:22:59+00:00"
+    "retrieved_at": "2026-12-06T12:17:25+00:00"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1616,8 +1733,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:16:48+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1630,8 +1748,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:19:04+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": "f•••@bolna.ai"
   }
@@ -1644,12 +1763,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 11,
-   "checked_at": "2026-12-06T11:20:10+00:00",
+   "checked_at": "2026-12-06T12:13:00+00:00",
    "source": {
     "url": "gravatar:sha256",
     "kind": "gravatar",
-    "retrieved_at": "2026-12-06T11:20:09+00:00"
+    "retrieved_at": "2026-12-06T12:13:00+00:00"
    },
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1662,8 +1782,9 @@
    "mx": "ok",
    "mx_provider": "Zoho",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:41+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1676,12 +1797,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:52+00:00",
    "source": {
     "url": "dns:_dmarc.sigmamind.ai TXT",
-    "retrieved_at": "2026-12-06T11:23:13+00:00",
+    "retrieved_at": "2026-12-06T12:17:27+00:00",
     "kind": "dmarc"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1694,8 +1816,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:45+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1708,8 +1831,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 9,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1722,8 +1846,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -1736,8 +1861,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 16,
-   "checked_at": "2026-12-06T11:20:11+00:00",
+   "checked_at": "2026-12-06T12:13:08+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1750,8 +1876,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1764,8 +1891,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1778,8 +1906,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1792,8 +1921,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:24:28+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1806,8 +1936,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:24:28+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1820,8 +1951,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -1834,8 +1966,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -1848,8 +1981,9 @@
    "mx": "ok",
    "mx_provider": "other",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1862,8 +1996,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -1876,8 +2011,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 12,
-   "checked_at": "2026-12-06T11:19:22+00:00",
+   "checked_at": "2026-12-06T12:12:21+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1890,8 +2026,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:24:28+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1903,9 +2040,10 @@
    "domain": "esportsxo.gg",
    "mx": "ok",
    "mx_provider": "Google Workspace",
-   "pages_checked": 0,
-   "checked_at": "2026-12-06T11:20:11+00:00",
+   "pages_checked": 5,
+   "checked_at": "2026-12-06T12:13:00+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1918,12 +2056,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 11,
-   "checked_at": "2026-12-06T11:20:10+00:00",
+   "checked_at": "2026-12-06T12:13:00+00:00",
    "source": {
     "url": "gravatar:sha256",
     "kind": "gravatar",
-    "retrieved_at": "2026-12-06T11:20:09+00:00"
+    "retrieved_at": "2026-12-06T12:13:00+00:00"
    },
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1936,24 +2075,31 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:36+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
  },
  "royal-jain": {
-  "best_label": "domain_ok",
+  "best_label": "published",
   "redacted": "r•••@codeparrot.ai",
   "summary": {
    "domain": "codeparrot.ai",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:19:40+00:00",
-   "source": null,
+   "checked_at": "2026-12-06T12:12:38+00:00",
+   "source": {
+    "url": "https://news.ycombinator.com/item?id=35201036",
+    "retrieved_at": "2026-12-06T12:11:49+00:00",
+    "kind": "hn",
+    "posted": "2023-03-17"
+   },
+   "identity": "convention_only",
    "convention_hint": null,
-   "shared_inbox": null
+   "shared_inbox": "f•••@codeparrot.ai"
   }
  },
  "ryan-singh-loop-health": {
@@ -1964,8 +2110,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 10,
-   "checked_at": "2026-12-06T11:22:02+00:00",
+   "checked_at": "2026-12-06T12:16:16+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -1978,12 +2125,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:20:54+00:00",
+   "checked_at": "2026-12-06T12:13:57+00:00",
    "source": {
     "url": "gravatar:sha256",
     "kind": "gravatar",
-    "retrieved_at": "2026-12-06T11:20:53+00:00"
+    "retrieved_at": "2026-12-06T12:13:57+00:00"
    },
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -1996,8 +2144,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:21:42+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2010,11 +2159,12 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:22:56+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": {
     "url": "https://retape.ai/",
-    "retrieved_at": "2026-12-06T11:22:26+00:00"
+    "retrieved_at": "2026-12-06T12:16:47+00:00"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2027,8 +2177,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:23:45+00:00",
+   "checked_at": "2026-12-06T12:18:55+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2041,8 +2192,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:19:08+00:00",
+   "checked_at": "2026-12-06T12:11:34+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2055,8 +2207,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:20:22+00:00",
+   "checked_at": "2026-12-06T12:13:11+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2069,8 +2222,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2083,8 +2237,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:20:20+00:00",
+   "checked_at": "2026-12-06T12:13:10+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2097,8 +2252,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 14,
-   "checked_at": "2026-12-06T11:22:02+00:00",
+   "checked_at": "2026-12-06T12:15:49+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2111,8 +2267,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:22:02+00:00",
+   "checked_at": "2026-12-06T12:16:18+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2125,12 +2282,13 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": {
     "url": "dns:_dmarc.coulomb.ai TXT",
-    "retrieved_at": "2026-12-06T11:19:50+00:00",
+    "retrieved_at": "2026-12-06T12:12:23+00:00",
     "kind": "dmarc"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2143,8 +2301,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2157,8 +2316,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2171,8 +2331,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:21+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": "f•••@clickpe.ai"
   }
@@ -2185,8 +2346,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:18:44+00:00",
+   "checked_at": "2026-12-06T12:10:37+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2199,26 +2361,29 @@
    "mx": "none",
    "mx_provider": "none",
    "pages_checked": 2,
-   "checked_at": "2026-12-06T11:21:20+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
  },
  "shashank-kumar-razorpay": {
-  "best_label": "registered",
+  "best_label": "published",
   "redacted": "s•••@razorpay.com",
   "summary": {
    "domain": "razorpay.com",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 14,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": {
-    "url": "gravatar:sha256",
-    "kind": "gravatar",
-    "retrieved_at": "2026-12-06T11:22:53+00:00"
+    "url": "https://news.ycombinator.com/item?id=9814085",
+    "retrieved_at": "2026-12-06T12:16:58+00:00",
+    "kind": "hn",
+    "posted": "2015-07-01"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2231,8 +2396,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:21+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": "f•••@clickpe.ai"
   }
@@ -2245,8 +2411,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2259,8 +2426,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:22:19+00:00",
+   "checked_at": "2026-12-06T12:16:41+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2273,8 +2441,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:36+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": "f•••@frekil.com"
   }
@@ -2287,8 +2456,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 10,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:16:53+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": "f•••@ramain.ai"
   }
@@ -2301,8 +2471,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:22:02+00:00",
+   "checked_at": "2026-12-06T12:16:18+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": "f•••@mayalabs.io"
   }
@@ -2315,8 +2486,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:22:56+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2329,11 +2501,12 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": {
     "url": "https://www.kailashlabs.com/",
-    "retrieved_at": "2026-12-06T11:20:56+00:00"
+    "retrieved_at": "2026-12-06T12:14:02+00:00"
    },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2346,22 +2519,29 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:22:02+00:00",
+   "checked_at": "2026-12-06T12:16:18+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": "f•••@mayalabs.io"
   }
  },
  "siddarth-jain": {
-  "best_label": "pattern_supported",
+  "best_label": "published",
   "redacted": "s•••@drdroid.io",
   "summary": {
    "domain": "drdroid.io",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:20:11+00:00",
-   "source": null,
+   "checked_at": "2026-12-06T12:13:00+00:00",
+   "source": {
+    "url": "https://news.ycombinator.com/item?id=41132946",
+    "retrieved_at": "2026-12-06T12:12:50+00:00",
+    "kind": "hn",
+    "posted": "2024-08-01"
+   },
+   "identity": "convention_only",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2374,8 +2554,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 19,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2388,22 +2569,29 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:21:20+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
  },
  "smiti-bhatt-deorah-advantage-club": {
-  "best_label": "domain_ok",
+  "best_label": "published",
   "redacted": "s•••@advantageclub.co",
   "summary": {
    "domain": "advantageclub.co",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:18:56+00:00",
-   "source": null,
+   "checked_at": "2026-12-06T12:11:08+00:00",
+   "source": {
+    "url": "https://news.ycombinator.com/item?id=39928140",
+    "retrieved_at": "2026-12-06T12:10:34+00:00",
+    "kind": "hn",
+    "posted": "2024-04-04"
+   },
+   "identity": "named_founder",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2416,8 +2604,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2430,22 +2619,24 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
  },
  "sourabh-deorah-advantage-club": {
-  "best_label": "domain_ok",
+  "best_label": "pattern_supported",
   "redacted": "s•••@advantageclub.co",
   "summary": {
    "domain": "advantageclub.co",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:08+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2458,8 +2649,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:21:20+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2472,8 +2664,9 @@
    "mx": "ok",
    "mx_provider": "other",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2486,8 +2679,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:19:59+00:00",
+   "checked_at": "2026-12-06T12:12:45+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2500,8 +2694,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:21+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -2514,8 +2709,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:19:22+00:00",
+   "checked_at": "2026-12-06T12:12:21+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2528,8 +2724,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:21:43+00:00",
+   "checked_at": "2026-12-06T12:15:48+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": "f•••@lab0.ai"
   }
@@ -2542,8 +2739,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": "f•••@shortloop.dev"
   }
@@ -2556,8 +2754,9 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:21:37+00:00",
+   "checked_at": "2026-12-06T12:15:20+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2570,8 +2769,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 19,
-   "checked_at": "2026-12-06T11:19:40+00:00",
+   "checked_at": "2026-12-06T12:12:26+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2584,8 +2784,9 @@
    "mx": "none",
    "mx_provider": "none",
    "pages_checked": 2,
-   "checked_at": "2026-12-06T11:21:20+00:00",
+   "checked_at": "2026-12-06T12:15:05+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2598,8 +2799,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:22:56+00:00",
+   "checked_at": "2026-12-06T12:17:22+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2612,8 +2814,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:24:28+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2626,8 +2829,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2640,8 +2844,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 19,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2654,8 +2859,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:18:51+00:00",
+   "checked_at": "2026-12-06T12:10:52+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2667,9 +2873,10 @@
    "domain": "esportsxo.gg",
    "mx": "ok",
    "mx_provider": "Google Workspace",
-   "pages_checked": 0,
-   "checked_at": "2026-12-06T11:20:11+00:00",
+   "pages_checked": 5,
+   "checked_at": "2026-12-06T12:13:00+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2682,8 +2889,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 10,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:16:53+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": "f•••@ramain.ai"
   }
@@ -2696,24 +2904,31 @@
    "mx": "ok",
    "mx_provider": "Microsoft 365",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:21:01+00:00",
+   "checked_at": "2026-12-06T12:14:37+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
  },
  "vedant-agarwala": {
-  "best_label": "domain_ok",
+  "best_label": "published",
   "redacted": "v•••@codeparrot.ai",
   "summary": {
    "domain": "codeparrot.ai",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 17,
-   "checked_at": "2026-12-06T11:19:40+00:00",
-   "source": null,
+   "checked_at": "2026-12-06T12:12:38+00:00",
+   "source": {
+    "url": "https://web.archive.org/web/20240906233951/https://codeparrot.ai/about",
+    "retrieved_at": "2026-12-06T12:12:05+00:00",
+    "kind": "wayback",
+    "posted": "2024-09-06"
+   },
+   "identity": "named_founder",
    "convention_hint": null,
-   "shared_inbox": null
+   "shared_inbox": "f•••@codeparrot.ai"
   }
  },
  "venkatesh-seshasayee-stellapps": {
@@ -2724,8 +2939,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -2738,8 +2954,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 0,
-   "checked_at": "2026-12-06T11:22:02+00:00",
+   "checked_at": "2026-12-06T12:16:18+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2751,9 +2968,10 @@
    "domain": "esportsxo.gg",
    "mx": "ok",
    "mx_provider": "Google Workspace",
-   "pages_checked": 0,
-   "checked_at": "2026-12-06T11:20:11+00:00",
+   "pages_checked": 5,
+   "checked_at": "2026-12-06T12:13:00+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2766,8 +2984,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 2,
-   "checked_at": "2026-12-06T11:18:56+00:00",
+   "checked_at": "2026-12-06T12:11:28+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2780,8 +2999,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 4,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2794,8 +3014,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 5,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": "f•••@shortloop.dev"
   }
@@ -2808,10 +3029,11 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 3,
-   "checked_at": "2026-12-06T11:22:24+00:00",
+   "checked_at": "2026-12-06T12:16:45+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
-   "shared_inbox": null
+   "shared_inbox": "f•••@optifye.ai"
   }
  },
  "vivek-kumar-cashbook": {
@@ -2822,8 +3044,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:19:12+00:00",
+   "checked_at": "2026-12-06T12:11:50+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2836,8 +3059,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 1,
-   "checked_at": "2026-12-06T11:22:53+00:00",
+   "checked_at": "2026-12-06T12:16:48+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2850,22 +3074,29 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 6,
-   "checked_at": "2026-12-06T11:19:52+00:00",
+   "checked_at": "2026-12-06T12:12:38+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
  },
  "vivek-prakash-hacker-earth": {
-  "best_label": "domain_ok",
+  "best_label": "published",
   "redacted": "v•••@hackerearth.com",
   "summary": {
    "domain": "hackerearth.com",
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:20:54+00:00",
-   "source": null,
+   "checked_at": "2026-12-06T12:13:57+00:00",
+   "source": {
+    "url": "https://news.ycombinator.com/item?id=8585725",
+    "retrieved_at": "2026-12-06T12:13:43+00:00",
+    "kind": "hn",
+    "posted": "2014-11-10"
+   },
+   "identity": "name_beside",
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2878,8 +3109,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 9,
-   "checked_at": "2026-12-06T11:23:27+00:00",
+   "checked_at": "2026-12-06T12:17:46+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }
@@ -2892,8 +3124,9 @@
    "mx": "ok",
    "mx_provider": "Zoho",
    "pages_checked": 8,
-   "checked_at": "2026-12-06T11:20:45+00:00",
+   "checked_at": "2026-12-06T12:13:36+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": null,
    "shared_inbox": null
   }
@@ -2906,8 +3139,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 7,
-   "checked_at": "2026-12-06T11:24:21+00:00",
+   "checked_at": "2026-12-06T12:19:27+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first.last",
    "shared_inbox": null
   }
@@ -2920,8 +3154,9 @@
    "mx": "ok",
    "mx_provider": "Google Workspace",
    "pages_checked": 14,
-   "checked_at": "2026-12-06T11:22:02+00:00",
+   "checked_at": "2026-12-06T12:15:49+00:00",
    "source": null,
+   "identity": null,
    "convention_hint": "first",
    "shared_inbox": null
   }

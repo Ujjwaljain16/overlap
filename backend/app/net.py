@@ -30,12 +30,18 @@ MIN_INTERVAL_S = 1.0
 CACHE_DIR = Path(__file__).resolve().parent.parent / "data" / "cache"
 API_ALLOWLIST = ("https://en.wikipedia.org/w/api.php?", "https://www.wikidata.org/w/api.php?",
                  "https://query.wikidata.org/sparql?",
-                 "https://gravatar.com/avatar/")  # public avatar API, looked up by hash (pipeline.emails)
+                 "https://gravatar.com/avatar/",  # public avatar API, looked up by hash (pipeline.emails)
+                 "https://hn.algolia.com/api/v1/",  # Hacker News' official search API (pipeline.emails)
+                 # Internet Archive's documented CDX and raw-snapshot endpoints (pipeline.emails)
+                 "https://web.archive.org/cdx/search/cdx?", "https://web.archive.org/web/")
 
 
 # Hosts built for high-volume API traffic get a shorter, still gentle interval. Gravatar is a global avatar CDN
-# serving every page that shows an avatar; five lookups a second is far below normal page-load traffic.
-HOST_INTERVAL_S = {"gravatar.com": 0.2}
+# serving every page that shows an avatar; five lookups a second is far below normal page-load traffic. The
+# Internet Archive asks bulk users to go slowly, so it gets a longer one.
+HOST_INTERVAL_S = {"gravatar.com": 0.2, "web.archive.org": 1.5}
+# The archive's index queries are slow (10-30 s is normal), so it gets a longer read timeout.
+HOST_TIMEOUT_S = {"web.archive.org": 45.0}
 
 
 class FetchError(Exception):
@@ -113,7 +119,7 @@ class Fetcher:
             self._throttle(urlparse(current).hostname or "")
             with self._locks_guard:
                 self.requests_made += 1
-            resp = self.client.get(current)
+            resp = self.client.get(current, timeout=HOST_TIMEOUT_S.get(urlparse(current).hostname or "", TIMEOUT_S))
             if resp.is_redirect and "location" in resp.headers:
                 current = urljoin(current, resp.headers["location"])
                 continue

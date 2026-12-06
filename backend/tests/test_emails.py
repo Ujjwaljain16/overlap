@@ -199,3 +199,76 @@ def test_published_founders_are_not_rechecked():
     seen = []
     confirm_registered(results, lambda a: seen.append(a) or False)
     assert not any(a.startswith("asha") for a in seen)
+
+
+def test_identity_is_proven_only_when_the_full_name_is_beside_the_address():
+    from pipeline.emails import context_of, identity_of
+
+    html = ("<p>Grievance Officer: <b>Asha Bose</b>, Co-founder. Write to "
+            "<a href='mailto:asha@acme.example'>asha@acme.example</a></p>")
+    ctx = context_of(html, "asha@acme.example")
+    assert "Asha Bose" in ctx
+    assert identity_of("Asha Bose", ctx) == "name_beside"
+    assert identity_of("Asha Bose", context_of("<p>Say hi: asha@acme.example</p>", "asha@acme.example")) == \
+        "convention_only"
+    assert identity_of("Asha Bose", "Our cofounder Asha is on this. Contact her at asha@acme.example") == \
+        "named_founder"
+    run = CompanyRun("acme", "acme.example", mx="ok",
+                     addresses={"asha@acme.example": {"url": "u", "retrieved_at": "d", "context": ctx}})
+    top = {r["person_id"]: r for r in classify(run, FOUNDERS)}[1]["candidates"][0]
+    assert top["evidence"]["identity"] == "name_beside" and "context" not in top["evidence"]["source"]
+
+
+class _FakeFetcher:
+    """Answers get_api from a dict of URL prefix -> body; records every URL asked for."""
+
+    def __init__(self, routes, disallowed=()):
+        self.routes, self.disallowed, self.asked = routes, disallowed, []
+
+    def get_api(self, url):
+        from app.net import Page
+
+        self.asked.append(url)
+        for prefix, body in self.routes.items():
+            if url.startswith(prefix):
+                return Page(url, url, 200, body, "2026-12-06T00:00:00+00:00")
+        return Page(url, url, 404, "", "2026-12-06T00:00:00+00:00")
+
+    def allowed(self, url):
+        return not any(d in url for d in self.disallowed)
+
+
+def test_hacker_news_posts_yield_dated_addresses_with_context():
+    import json
+
+    from pipeline.emails import hn_addresses
+
+    hit = {"objectID": "41132946", "created_at": "2024-08-01T10:00:00Z",
+           "comment_text": "Acme | Bangalore | We are hiring. Asha Bose here, email asha [at] acme [dot] example"}
+    fetcher = _FakeFetcher({"https://hn.algolia.com/api/v1/search?query=%22acme.example%22&tags=comment":
+                            json.dumps({"hits": [hit]})})
+    found = hn_addresses(fetcher, "acme.example")
+    where = found["asha@acme.example"]
+    assert where["url"] == "https://news.ycombinator.com/item?id=41132946" and where["posted"] == "2024-08-01"
+    assert where["kind"] == "hn" and "Asha Bose" in where["context"]
+
+
+def test_wayback_reads_oldest_team_page_and_respects_todays_robots():
+    import json
+
+    from pipeline.emails import wayback_addresses
+
+    rows = [["timestamp", "original"],
+            ["20190101000000", "http://acme.example/team"],
+            ["20230101000000", "http://acme.example/team"],
+            ["20190301000000", "http://acme.example/blog/a-very/long/post-about-team"],
+            ["20190201000000", "http://acme.example/contact"]]
+    fetcher = _FakeFetcher({"https://web.archive.org/cdx/": json.dumps(rows),
+                            "https://web.archive.org/web/20190101000000id_/":
+                                "<p>Asha Bose, CEO: asha@acme.example</p>"},
+                           disallowed=("/contact",))
+    found = wayback_addresses(fetcher, "acme.example")
+    assert found["asha@acme.example"]["posted"] == "2019-01-01"
+    assert found["asha@acme.example"]["kind"] == "wayback"
+    snaps = [u for u in fetcher.asked if "/web/" in u]
+    assert snaps == ["https://web.archive.org/web/20190101000000id_/http://acme.example/team"]

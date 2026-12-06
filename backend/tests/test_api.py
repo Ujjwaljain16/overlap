@@ -137,7 +137,12 @@ def test_full_flow(client, tmp_path):
     assert client.post(f"/api/outreach/{pid}/status", json={"to": "call_booked"}).status_code == 409
     sent_status = client.post(f"/api/outreach/{pid}/status", json={"to": "sent"}).json()
     assert sent_status["follow_up_on"] > date.today().isoformat()  # "sent" sets a nudge reminder
+    nudge = client.get(f"/api/outreach/{pid}/nudge").json()
+    current = client.get(f"/api/drafts/{draft['id']}").json()["subject"]
+    assert nudge["subject"] == "Re: " + current and nudge["body"].startswith("Hi ")
+    assert "Bumping my note from" in nudge["body"]
     assert client.post(f"/api/outreach/{pid}/status", json={"to": "replied"}).status_code == 200
+    assert client.get(f"/api/outreach/{pid}/nudge").status_code == 409  # no nudging someone who replied
     assert client.get("/api/outreach").json()["people"][0]["follow_up_on"] is None  # a reply clears it
     assert client.post(f"/api/outreach/{pid}/status", json={"to": "call_booked"}).status_code == 200
     client.patch(f"/api/outreach/{pid}", json={"notes": "Call on Tuesday", "follow_up_on": "2026-12-01"})

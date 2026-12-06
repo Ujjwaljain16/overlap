@@ -265,6 +265,7 @@ export const api = {
     request<Delivery>('POST', `/drafts/${id}/test-send`, { idempotency_key }),
   outbox: () => request<Delivery[]>('GET', '/outbox'),
   outreach: () => request<Pipeline>('GET', '/outreach'),
+  nudge: (pid: number) => request<{ subject: string; body: string }>('GET', `/outreach/${pid}/nudge`),
   setStatus: (pid: number, to: string) => request<{ status: string }>('POST', `/outreach/${pid}/status`, { to }),
   editOutreach: (pid: number, patch: { notes?: string; follow_up_on?: string | null }) =>
     request<OutreachRow>('PATCH', `/outreach/${pid}`, patch),

@@ -171,6 +171,7 @@ export default function Outreach({ go }: { go: Go }) {
             {data.follow_ups_due.map((r) => (
               <li key={r.person_id}>
                 <strong>{r.name}</strong> ({r.company}) · due {r.follow_up_on} · {STATUS_LABEL[r.status]}
+                {r.status === 'sent' && <Nudge pid={r.person_id} />}
               </li>
             ))}
           </ul>
@@ -203,6 +204,33 @@ export default function Outreach({ go }: { go: Go }) {
           </tbody>
         </table>
       )}
+    </div>
+  )
+}
+
+/** Draft the follow-up on demand; the user copies it into their own mail client's thread. */
+function Nudge({ pid }: { pid: number }) {
+  const toast = useToast()
+  const [text, setText] = useState<{ subject: string; body: string } | null>(null)
+  if (!text)
+    return (
+      <>
+        {' '}
+        <button className="btn small" onClick={() => api.nudge(pid).then(setText, (e: Error) => toast(e.message, 'error'))}>
+          Draft nudge
+        </button>
+      </>
+    )
+  return (
+    <div className="nudge">
+      <p className="small muted">Subject: {text.subject}</p>
+      <pre className="nudge-body">{text.body}</pre>
+      <button
+        className="btn small"
+        onClick={() => navigator.clipboard.writeText(text.body).then(() => toast('Nudge copied'), () => toast('Copy failed', 'error'))}
+      >
+        Copy
+      </button>
     </div>
   )
 }

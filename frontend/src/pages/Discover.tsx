@@ -172,7 +172,10 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
             <>
               <strong>{EMAIL_LABEL[d.email.label]?.[0] ?? d.email.label}</strong>
               {d.email.redacted && <> · {d.email.redacted}</>}. {EMAIL_LABEL[d.email.label]?.[1]}
-              {emailSource(d.email.summary) && <> Found in: {emailSource(d.email.summary)}.</>}
+              <EmailSource summary={d.email.summary} />
+              {d.email.summary.identity === 'name_beside' && <> Their full name appears right next to the address there.</>}
+              {d.email.summary.identity === 'named_founder' && <> The text there calls them a founder by first name.</>}
+              {d.email.summary.identity === 'convention_only' && <> Matched to them by naming convention; their full name isn't next to it.</>}
               {typeof d.email.summary.convention_hint === 'string' && (
                 <> Staff addresses at this domain use the <code>{d.email.summary.convention_hint}</code> convention, so that guess is listed first.</>
               )}
@@ -182,6 +185,9 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
             </>
           )}{' '}
           Overlap never emails founders; drafts go only to your own test inbox.
+        </p>
+        <p className="small">
+          <strong>Best route:</strong> {bestRoute(d.email.label, d.email.summary)}
         </p>
       </section>
       {d.outreach && (
@@ -205,14 +211,49 @@ const EMAIL_LABEL: Record<string, [string, string]> = {
   unknown: ['Unknown', "We couldn't check the domain."],
 }
 
-function emailSource(summary: Record<string, unknown>): string | null {
-  const src = summary.source as { url?: string } | null | undefined
+function EmailSource({ summary }: { summary: Record<string, unknown> }) {
+  const src = summary.source as { url?: string; kind?: string; posted?: string } | null | undefined
   const url = src?.url
   if (!url) return null
-  if (url.startsWith('dns:_dmarc')) return "the company's DMARC DNS record (where it gets mail reports)"
-  if (url.startsWith('dns:')) return "the company's DNS zone contact (SOA record)"
-  if (url.startsWith('gravatar:')) return 'Gravatar (an account is registered to this exact address)'
-  return url
+  let text: string
+  let href: string | null = null
+  if (url.startsWith('dns:_dmarc')) text = "the company's DMARC DNS record (where it gets mail reports)"
+  else if (url.startsWith('dns:')) text = "the company's DNS zone contact (SOA record)"
+  else if (url.startsWith('gravatar:')) text = 'Gravatar (an account is registered to this exact address)'
+  else if (src?.kind === 'hn') [text, href] = [`a Hacker News post (${src.posted})`, url]
+  else if (src?.kind === 'wayback') [text, href] = [`an archived copy of the company's own page (${src.posted})`, url]
+  else [text, href] = [url, url]
+  return (
+    <>
+      {' '}Found in: {href ? <a href={href} target="_blank" rel="noreferrer">{text}</a> : text}.
+    </>
+  )
+}
+
+/** One-line recommendation for how to reach this founder, from the strongest evidence we have. */
+function bestRoute(label: string, summary: Record<string, unknown>): string {
+  const posted = (summary.source as { posted?: string } | null | undefined)?.posted
+  const year = posted ? Number(posted.slice(0, 4)) : null
+  const stale = year !== null && new Date().getFullYear() - year >= 3
+  const shared = typeof summary.shared_inbox === 'string' ? summary.shared_inbox : null
+  switch (label) {
+    case 'published':
+      return stale
+        ? `Their own address, but the evidence is from ${year}. Send it, and if it bounces use ${shared ?? 'a warm intro or LinkedIn'}.`
+        : 'Email their published address directly. It is the strongest evidence we have.'
+    case 'registered':
+      return 'Email the registered address. The mailbox exists; one short line on why you are writing helps if it is a namesake.'
+    case 'pattern_supported':
+      return "Email the first guess; a co-founder's real address shows the convention."
+    case 'domain_ok':
+      return shared
+        ? `Write to the shared founders' inbox (${shared}); a guess at a personal address may bounce.`
+        : 'The personal address is a guess. Send to the first guess and watch for a bounce, or ask for a warm intro.'
+    case 'no_mail_routing':
+      return 'The domain takes no mail. Use LinkedIn, X or a warm intro.'
+    default:
+      return 'Run email discovery first.'
+  }
 }
 
 const PAGE = 25

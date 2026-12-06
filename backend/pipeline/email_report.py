@@ -6,6 +6,8 @@ from collections import Counter
 from pathlib import Path
 
 REPORT = Path(__file__).resolve().parents[2] / "docs" / "EMAIL_REPORT.md"
+# Written by a person after reading the matches; spliced into every regenerated report so it survives reruns.
+HAND_CHECK = REPORT.with_name("EMAIL_HAND_CHECK.md")
 
 LEVELS = [
     ("published", "Published",
@@ -33,6 +35,16 @@ def _per_1000(value: float, denominator: int) -> str:
     return f"{1000 * value / denominator:,.0f}" if denominator else "not computable (0 in sample)"
 
 
+SOURCE_NAME = {"page": "official page", "dmarc": "DMARC record", "soa": "SOA record", "hn": "Hacker News post",
+               "wayback": "archived company page"}
+
+
+def _hand_check() -> list[str]:
+    if not HAND_CHECK.exists():
+        return []
+    return HAND_CHECK.read_text(encoding="utf-8").rstrip().splitlines() + [""]
+
+
 def write_report(runs: list, results: list[dict], *, requests: int, elapsed: float, cold: bool, ran_at: str) -> Path:
     from pipeline.emails import MAX_PAGES, ROLE_LOCALS, mail_provider
 
@@ -51,7 +63,10 @@ def write_report(runs: list, results: list[dict], *, requests: int, elapsed: flo
     dns_queries = 3 * len(runs)  # MX, _dmarc TXT, SOA per domain
     by_source = Counter((r["candidates"][0]["evidence"]["source"].get("kind") or "page")
                         for r in results if r["level"] == "published")
-    dns_addrs = sum(1 for run, _, _ in runs for w in run.addresses.values() if w.get("kind"))
+    dns_addrs = sum(1 for run, _, _ in runs for w in run.addresses.values() if w.get("kind") in ("dmarc", "soa"))
+    off_site = Counter(w["kind"] for run, _, _ in runs for w in run.addresses.values()
+                       if w.get("kind") in ("hn", "wayback"))
+    identity = Counter(r["candidates"][0]["evidence"].get("identity") for r in results if r["level"] == "published")
     hinted = sum(1 for r in results if r.get("hint"))
     shared = sum(1 for r in results if r.get("shared_inbox"))
 
@@ -90,7 +105,17 @@ def write_report(runs: list, results: list[dict], *, requests: int, elapsed: flo
         "   are hashed (SHA-256) and looked up on Gravatar's public avatar API with `d=404`. Gravatar serves an",
         "   avatar only for an address its owner has verified, so a hit shows the mailbox exists, without",
         "   contacting the company's mail server. The first hit in convention order becomes *registered*.",
-        "7. **Otherwise, guess honestly.** Candidates from common conventions, labelled as guesses, ranked.",
+        "7. **Hacker News.** HN's official search API (Algolia) for posts and comments that mention the domain.",
+        "   Founders write \"email me at rohit@...\" in *Who is hiring?* threads: a public invitation to exactly",
+        "   the people Overlap serves. Each hit keeps the post link and date.",
+        "8. **The company's own past pages.** The Internet Archive's CDX API lists archived copies of the",
+        "   company's team, about and contact pages; the oldest copy of up to four of them is read (early sites",
+        "   often listed founders' own mailboxes before switching to hello@). Still the company's own page, just",
+        "   older, so the snapshot link and date are kept, and paths its robots.txt disallows today are skipped.",
+        "9. **Identity check.** For each published match, is the founder's full name within ~300 characters of",
+        "   the address? *Name beside* means the page ties that address to that person; *convention only* means",
+        "   the address merely fits their name's shape.",
+        "10. **Otherwise, guess honestly.** Candidates from common conventions, labelled as guesses, ranked.",
         "",
         "## Results",
         "",
@@ -111,8 +136,12 @@ def write_report(runs: list, results: list[dict], *, requests: int, elapsed: flo
         f"- Domains receiving mail (MX present): **{mx_ok}/{len(runs)}**. Providers: "
         + ", ".join(f"{k} {v}" for k, v in providers.most_common()) + ".",
         "- Published founder addresses by source: "
-        + ", ".join(f"{ {'page': 'official page', 'dmarc': 'DMARC record', 'soa': 'SOA record'}.get(k, k)} {v}"
-                    for k, v in by_source.most_common()) + ".",
+        + ", ".join(f"{SOURCE_NAME.get(k, k)} {v}" for k, v in by_source.most_common()) + ".",
+        f"- Identity of published matches: full name beside the address **{identity.get('name_beside', 0)}**, "
+        f"first name and a founder title beside it **{identity.get('named_founder', 0)}**, naming convention only "
+        f"**{identity.get('convention_only', 0)}**.",
+        f"- On-domain addresses from Hacker News: **{off_site.get('hn', 0)}**; from archived company pages: "
+        f"**{off_site.get('wayback', 0)}**.",
         f"- On-domain addresses that came from DNS rather than pages: **{dns_addrs}**.",
         f"- Founders whose guesses are ordered by a staff-address convention hint: **{hinted}**. Founders at a",
         f"  company with a shared founders' inbox (`founders@`, `ceo@`): **{shared}**.",
@@ -120,6 +149,7 @@ def write_report(runs: list, results: list[dict], *, requests: int, elapsed: flo
         + (", ".join(f"`{k}` × {v}" for k, v in conventions.most_common()) if conventions else "none in this sample")
         + ".",
         "",
+        *_hand_check(),
         "### Per company (redacted)",
         "",
         "| Company | Pages read / skipped | On-domain addresses (role / other) | MX | Founders by level | Example |",

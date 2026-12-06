@@ -227,3 +227,53 @@ sources find more, and what do they cost?
 points DMARC reports at their own inbox and never thinks of it as publishing their address. Identity is still
 the weak link: most hits are first-name addresses, so the app says "likely", and checking the full name beside
 the address is the next improvement.
+
+### E8 round 2. Founders' own posts and the company's past pages (6 Dec, evening)
+**Question:** after DNS and Gravatar, 172 founders were still "domain OK". Do public places where founders
+write their own address, or older copies of the company's site, add more?
+
+| Source | Spike (first ~40 companies unless noted) | Kept? |
+|---|---|---|
+| Hacker News (official Algolia API) | Founder addresses at 5 companies in the first 45 | Yes |
+| Internet Archive CDX + raw snapshots of the company's own team/about/contact pages | 5 on-domain addresses at 2 of 9 companies; slow (10–30 s per index query, an outage mid-spike) | Yes, max 4 snapshots per company, 1.5 s between requests, 45 s timeout |
+| Common Crawl index | Same pages the archive gives, but needs byte-range WARC reads | No: duplicate of the archive |
+| arXiv search, podcast directory (iTunes Search) | 0 founder addresses | No |
+| MCA company master data (data.gov.in) | No email column; the MCA portal shows email only behind a captcha | No (won't bypass a captcha) |
+| PyPI / npm maintainer emails | Not run | No: terms not checked |
+
+**Result** (final cold run, 204 founders):
+- **Above "domain OK": 30 → 38 (15% → 19%).** Published 13 → 20 (Hacker News 6, archived page 1);
+  registered 6 → 5 (a Razorpay founder moved up from a Gravatar hit to his own 2015 HN post); pattern supported 11 → 13.
+- **Identity check, new:** of 20 published matches, the full name is beside the address for 2, first name and
+  a founder title for 2, and 16 rest on the naming convention.
+- **Cost:** 3,476 → 3,774 requests, 372 s → 566 s (the archive is slow). Per 1,000 founders with evidence:
+  ~116,000 → ~99,000 requests.
+- **Age matters:** two HN hits are from 2014 and 2015, so the dossier's best-route line flags evidence 3+ years
+  old and suggests a fallback.
+
+**What I learned.** The two new sources are where founders *chose* to share an address, which makes them better
+evidence than a guess but older than a DNS record. Recording the date with every hit turned out to matter as
+much as finding the hit.
+
+## E12. How good are the address guesses? (6 Dec)
+**Question:** for the 80% of founders without evidence, the app shows a ranked list of guesses. How often is
+the first one right?
+
+**Method:** `python -m scripts.email_guess_eval`. Leave-one-out on the 25 founders whose real address we know:
+hide it, rank guesses two ways (the fixed convention order, and the order a co-founder's known address would
+give), and record where the real address lands. Registered founders were found by checking guesses in order,
+so they favour the prior and are reported separately. Only aggregates are printed.
+
+| Ground truth | n | Top-1 (prior) | Top-1 (with co-founder evidence) | In list at all |
+|---|---|---|---|---|
+| Published | 20 | 18 (90%) | 18 (90%) | 20 |
+| Registered | 5 | 5 (100%) | 5 (100%) | 5 |
+
+The two misses use `last@` and `firstl@`; `first@` is the convention at 18 of 20. Co-founder evidence didn't
+change any rank here because every company that had one also used `first@`.
+
+**What I learned.** At Indian startups of this size, `first@` is so dominant that the guess itself is rarely the
+problem: the risk is a namesake or a dead mailbox. That is why the identity check and the evidence date get
+more space in the UI than the guess ranking. Caveat: 20 is small, and published founders may not represent the
+ones who keep their address private.
+

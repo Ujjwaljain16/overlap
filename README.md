@@ -93,6 +93,8 @@ For each company, with no paid tools, nothing sent and no mailbox probing:
 - **The company's own DNS:** the **DMARC** report mailbox (`_dmarc.<domain>`), the SOA contact, and MX.
 - **Gravatar:** the top guesses are hashed and looked up. Gravatar only shows an avatar for an address its
   owner verified, so a hit proves the mailbox is real.
+- **Hacker News:** founders' own posts ("email me at …" in *Who is hiring?* threads), via HN's official API.
+- **The company's own past pages:** the Internet Archive's oldest copies of its team and contact pages.
 
 Addresses are matched to founders by naming convention (one co-founder's address reveals it for the rest).
 Each founder gets the strongest honest label:
@@ -102,9 +104,11 @@ Each founder gets the strongest honest label:
 - domain OK
 - no mail routing
 
-**On all 204 founders, evidence above "domain OK" went from 8 (pages only) to 30 (15%)**: DMARC alone found 7
-founders. A cold run takes 6 minutes, because 8 companies run in parallel and each site still gets one request
-a second.
+**On all 204 founders, evidence above "domain OK" went from 8 (pages only) to 38 (19%)**: DMARC records found 7
+founders and founders' own Hacker News posts 6. Each match says how firmly it is tied to the person (full name
+beside it, first name plus a founder title, or naming convention only), and our first guess is right for 18 of
+20 founders whose real address we know. A cold run takes under 10 minutes (8 companies in parallel, each site
+still at one request a second), and a weekly GitHub Action keeps the redacted dataset fresh.
 
 Details, the hand check and the cost per 1,000 founders are in [docs/EMAIL_REPORT.md](docs/EMAIL_REPORT.md),
 METHODOLOGY §3 and §7, and EXPERIMENTS E8. Full addresses stay in the local, gitignored database; the repo
@@ -187,7 +191,7 @@ On Windows, use `.venv\Scripts\` where these say `.venv/bin/`.
 
 ```bash
 cd backend
-.venv/bin/python -m pytest -q        # 159 tests on SQLite; 2 Postgres isolation tests need TEST_DATABASE_URL
+.venv/bin/python -m pytest -q        # 166 tests on SQLite; 2 Postgres isolation tests need TEST_DATABASE_URL
 .venv/bin/ruff check .
 .venv/bin/python -m scripts.persona_eval    # ranking quality on three personas (EXPERIMENTS E6)
 .venv/bin/python -m scripts.ai_eval         # AI email quality on 30 pairs (EXPERIMENTS E7; needs GROQ_API_KEY)
@@ -206,6 +210,7 @@ database role the deployed app uses.
 cd backend
 .venv/bin/python -m pipeline.build --seed     # rebuild the snapshot from curated + imported data
 .venv/bin/python -m pipeline.emails --cold    # founder email discovery; writes docs/EMAIL_REPORT.md
+.venv/bin/python -m scripts.email_guess_eval  # address-guess accuracy, leave-one-out (EXPERIMENTS E12)
 ```
 
 ## Repository layout
