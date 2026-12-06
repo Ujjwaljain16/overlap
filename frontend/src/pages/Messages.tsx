@@ -200,8 +200,8 @@ function Editor({ id, onChange, nav }: { id: number; onChange: () => void; nav: 
         </button>
       </div>
       <p className="muted small">
-        Test sends go only to you (your test inbox locally, your confirmed sign-in email when hosted), never to the founder. Marking someone as contacted is a separate step on the
-        Outreach page.
+        Test sends go only to you (your test inbox locally, your confirmed sign-in email when hosted), never to the founder. Once you've sent it from your own mail, “I sent it” marks the
+        founder as contacted.
       </p>
 
       <section>
@@ -263,7 +263,15 @@ function Outbox() {
             </span>
             <span className="muted small">{new Date(d.at).toLocaleString()}</span>
           </button>
-          {open === d.id && <pre className="raw">{d.raw_message}</pre>}
+          {open === d.id && (
+            <>
+              <pre className="raw">{d.readable ?? d.raw_message}</pre>
+              <details className="raw-source">
+                <summary>Raw message source</summary>
+                <pre className="raw">{d.raw_message}</pre>
+              </details>
+            </>
+          )}
         </li>
       ))}
     </ul>
@@ -317,7 +325,8 @@ export default function Messages({ go, openId }: { go: Go; openId: number | null
                         <small className="muted">
                           {d.generator === 'ai' ? 'AI · ' : 'template · '}
                           {d.edited ? 'edited · ' : ''}
-                          {d.deliveries.length ? `${d.deliveries.length} test sent` : 'not sent'}
+                          {d.status && d.status !== 'drafted' ? STATUS_LABEL[d.status] ?? d.status : 'not sent yet'}
+                          {d.deliveries.length ? ` · ${d.deliveries.length} test` : ''}
                         </small>
                       </span>
                     </button>

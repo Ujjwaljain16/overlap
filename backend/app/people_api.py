@@ -60,9 +60,9 @@ def connections(scored: dict) -> list[dict]:
             "employer": f"Ex-{them}",
             "interest": them,
             "city": them,
-            "stack": f"{you} · {tag_label(them)}",
-            "domain": f"{you} ↔ {tag_label(them)}",
-            "sector": sector_label(them),
+            "stack": you if you.lower() == tag_label(them).lower() else f"{you} · {tag_label(them)}",
+            "domain": you if you.lower() == tag_label(them).lower() else f"{you} ↔ {tag_label(them)}",
+            "sector": sector_label(them)[:1].upper() + sector_label(them)[1:],
             "stage": f"{them.title()} stage",
             "hiring": "Hiring",
         }.get(s["key"], s["label"])

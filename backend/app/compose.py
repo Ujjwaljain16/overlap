@@ -86,6 +86,27 @@ def _first_name(name: str) -> str:
     return name.split()[0]
 
 
+def _indef(phrase: str) -> str:
+    """'a' or 'an' by sound: 'an SDE internship', 'an ML role', 'a backend role'."""
+    word = phrase.split()[0] if phrase.split() else ""
+    if word.isupper() and len(word) > 1:  # acronym, read letter by letter
+        return "an" if word[0] in "AEFHILMNORSX" else "a"
+    return "an" if word[:1].lower() in "aeio" else "a"
+
+
+NOUN_HEADS = ("student", "engineer", "developer", "graduate", "intern", "designer", "scientist", "researcher")
+
+
+def _headline_article(headline: str) -> str:
+    """'final-year CS student at X' reads as 'a final-year CS student at X'; leave anything else as written."""
+    words = headline.split()
+    if not words or words[0].lower() in ("a", "an", "the", "my", "currently", "now"):
+        return headline
+    if any(w.lower().strip(",") in NOUN_HEADS for w in words[:5]):
+        return f"{_indef(headline)} {headline}"
+    return headline
+
+
 def _lower_first(text: str) -> str:
     """Lowercase a leading common word ('Open-source platform'), never a name ('Kubernetes', 'AI', 'Rocket')."""
     first = text.split(" ", 1)[0]
@@ -115,8 +136,10 @@ SUBJECTS = {
     "interest": ["{role} at {company} (and {v})", "{company}: {role}"],
     "community": ["{v} connection: {role} at {company}?", "{v} and {company}"],
     "city": ["{role} at {company}? (also in {v})", "{company}: {role}"],
-    "stack": ["{u} engineer interested in {company}", "{role} at {company}: {u} background"],
-    "domain": ["Built {u}: {role} at {company}?", "{company} and my {u} project"],
+    # {u} can be a skill or a project, so no verb that only fits one ("Built Kubernetes") and no job title the
+    # user may not hold ("Kubernetes engineer").
+    "stack": ["{u} and {company}: {role}?", "{role} at {company}: {u} background"],
+    "domain": ["{u} and {company}: {role}?", "{company} and my {u} work"],
     "company": ["{role} at {company}?", "Interested in {company}"],
 }
 
@@ -156,7 +179,8 @@ def compose(user: User, founder: Founder, angle: dict, profile: dict, variant: i
     if school and key in ("institution", "community"):
         school = None
     if headline:
-        intro = say(f"I'm {name}, {_lower_first(headline['value']).rstrip('.')}.", user_fact(headline))
+        intro = say(f"I'm {name}, {_headline_article(_lower_first(headline['value']).rstrip('.'))}.",
+                    user_fact(headline))
     elif employer:
         intro = say(f"I'm {name}; most recently I worked at {employer['value']}.", user_fact(employer))
     elif school:
@@ -195,7 +219,8 @@ def compose(user: User, founder: Founder, angle: dict, profile: dict, variant: i
 
     ask = say(_pick([f"I'm looking for {role} roles and would love to help at {company}. Would you be open to a "
                      "15-minute call, or could you point me to the right person?",
-                     f"Is {company} open to a {role} hire? If so, I'd be glad to share more or have a quick call."],
+                     f"Is {company} open to {_indef(role)} {role} hire? If so, I'd be glad to share more or have a "
+                     "quick call."],
                     variant), [])
 
     def render(extra: list[str]) -> str:

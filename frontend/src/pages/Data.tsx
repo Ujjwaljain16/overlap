@@ -14,6 +14,16 @@ function Stat({ label, value, of }: { label: string; value: number; of?: number 
   )
 }
 
+const SECTOR_NAME: Record<string, string> = { ai: 'AI', devtools: 'Developer tools', saas: 'B2B SaaS', fintech: 'Fintech' }
+const LEVEL_ORDER = ['published', 'pattern_supported', 'domain_ok', 'no_mail_routing', 'unknown']
+const LEVEL_NAME: Record<string, string> = {
+  published: 'published',
+  pattern_supported: 'pattern supported',
+  domain_ok: 'domain OK (mailbox unknown)',
+  no_mail_routing: 'no mail routing',
+  unknown: 'unknown',
+}
+
 export default function Data() {
   const cov = useLoad(() => api.coverage(), [])
   const companies = useLoad(() => api.companies(), [])
@@ -31,8 +41,8 @@ export default function Data() {
         <div>
           <h1>The startup database</h1>
           <p className="muted">
-            Hand-curated from each company's own pages and public directories. Every fact links to where it can be checked, with the
-            date it was retrieved. Anything not listed is unknown.
+            10 companies researched by hand from their own pages; 80 imported from open accelerator, YC and funding datasets.
+            Every fact links to where it can be checked, with the date it was retrieved. Anything not listed is unknown.
           </p>
         </div>
       </header>
@@ -48,7 +58,7 @@ export default function Data() {
         <Stat label="companies with a hiring signal" value={c.companies_with.hiring} of={all} />
       </div>
       <p className="muted small">
-        Sectors: {Object.entries(c.sectors).map(([k, v]) => `${k} ${v}`).join(' · ')} — Sources:{' '}
+        Sectors: {Object.entries(c.sectors).map(([k, v]) => `${SECTOR_NAME[k] ?? k} ${v}`).join(' · ')} — Sources:{' '}
         {Object.entries(c.sources_by_kind).map(([k, v]) => `${k.replace('_', ' ')} ${v}`).join(' · ')}
       </p>
 
@@ -59,7 +69,9 @@ export default function Data() {
         ) : (
           <p>
             {c.email_discovery.researched} founders researched:{' '}
-            {Object.entries(c.email_discovery.by_label).map(([k, v]) => `${k} ${v}`).join(' · ')}
+            {LEVEL_ORDER.filter((k) => c.email_discovery.by_label[k])
+              .map((k) => `${LEVEL_NAME[k]} ${c.email_discovery.by_label[k]}`)
+              .join(' · ')}
           </p>
         )}
       </section>
@@ -86,7 +98,7 @@ export default function Data() {
                     <a href={co.website} target="_blank" rel="noreferrer noopener" onClick={(e) => e.stopPropagation()}>
                       {co.name}
                     </a>
-                    <small className="muted block">{sectors.join(', ')}</small>
+                    <small className="muted block">{sectors.map((x) => SECTOR_NAME[x] ?? x).join(', ')}</small>
                   </td>
                   <td className="small">
                     {co.why_selected}

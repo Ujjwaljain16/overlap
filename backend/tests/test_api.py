@@ -2,6 +2,7 @@ import dataclasses
 import json
 import os
 import uuid
+from datetime import date
 
 import pytest
 from fastapi.testclient import TestClient
@@ -134,8 +135,11 @@ def test_full_flow(client, tmp_path):
 
     pid = top["id"]
     assert client.post(f"/api/outreach/{pid}/status", json={"to": "call_booked"}).status_code == 409
-    for step in ("sent", "replied", "call_booked"):
-        assert client.post(f"/api/outreach/{pid}/status", json={"to": step}).status_code == 200
+    sent_status = client.post(f"/api/outreach/{pid}/status", json={"to": "sent"}).json()
+    assert sent_status["follow_up_on"] > date.today().isoformat()  # "sent" sets a nudge reminder
+    assert client.post(f"/api/outreach/{pid}/status", json={"to": "replied"}).status_code == 200
+    assert client.get("/api/outreach").json()["people"][0]["follow_up_on"] is None  # a reply clears it
+    assert client.post(f"/api/outreach/{pid}/status", json={"to": "call_booked"}).status_code == 200
     client.patch(f"/api/outreach/{pid}", json={"notes": "Call on Tuesday", "follow_up_on": "2026-12-01"})
     pipeline = client.get("/api/outreach").json()
     assert pipeline["funnel"] == {"drafted": 1, "sent": 1, "replied": 1, "call_booked": 1}

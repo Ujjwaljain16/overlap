@@ -7,7 +7,9 @@ from __future__ import annotations
 
 import json
 import sqlite3
-from datetime import UTC, date, datetime
+from datetime import UTC, date, datetime, timedelta
+from email import message_from_string
+from email import policy as email_policy
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Response
@@ -26,6 +28,7 @@ from app.people_api import current_alpha
 from app.profile_api import read_profile
 
 router = APIRouter(tags=["outreach"])
+FOLLOW_UP_DAYS = 5
 
 Status = Literal["drafted", "sent", "replied", "call_booked", "closed", "no_reply"]
 TRANSITIONS: dict[str | None, set[str]] = {
@@ -37,6 +40,8 @@ TRANSITIONS: dict[str | None, set[str]] = {
     "call_booked": {"closed"},
     "closed": set(),
 }
+# Menus list the next steps in pipeline order ("Sent" before "Closed"), not alphabetically.
+PIPELINE_ORDER = ["drafted", "sent", "replied", "no_reply", "call_booked", "closed"]
 
 
 class DraftIn(BaseModel):
@@ -267,9 +272,22 @@ def export_eml(draft_id: int, conn: sqlite3.Connection = Depends(get_conn),  # n
 
 @router.get("/outbox")
 def outbox(conn: sqlite3.Connection = Depends(get_conn)) -> list[dict]:  # noqa: B008
-    return [dict(r) for r in conn.execute(
+    rows = [dict(r) for r in conn.execute(
         "SELECT d.id, d.draft_id, d.transport, d.delivered_to, d.intended_for, d.status, d.error, d.raw_message, "
         "d.at FROM deliveries d ORDER BY d.id DESC")]
+    for r in rows:
+        r["readable"] = _readable(r["raw_message"])
+    return rows
+
+
+def _readable(raw: str | None) -> str | None:
+    """The message as a person reads it: key headers plus the decoded body (no quoted-printable soft breaks)."""
+    if not raw:
+        return None
+    msg = message_from_string(raw, policy=email_policy.default)
+    head = "\n".join(f"{k}: {msg[k]}" for k in ("To", "From", "Subject", "Date") if msg[k])
+    part = msg.get_body(preferencelist=("plain",)) if msg.is_multipart() else msg
+    return f"{head}\n\n{part.get_content() if part else ''}"
 
 
 @router.get("/outreach")
@@ -300,7 +318,22 @@ def change_status(person_id: int, body: StatusIn, conn: sqlite3.Connection = Dep
                      "DO UPDATE SET status = excluded.status, updated_at = excluded.updated_at",
                      (person_id, body.to, now()))
         log_event(conn, person_id, "status", body.to)
-    return {"person_id": person_id, "status": body.to, "allowed_next": sorted(TRANSITIONS[body.to])}
+        follow_up = None
+        if body.to == "sent":
+            # A first email usually needs one polite nudge; remind after FOLLOW_UP_DAYS unless a date is already set.
+            existing = conn.execute("SELECT follow_up_on FROM outreach WHERE person_id = ?", (person_id,)).fetchone()
+            follow_up = existing["follow_up_on"] if existing and existing["follow_up_on"] else None
+            if not follow_up:
+                follow_up = (date.today() + timedelta(days=FOLLOW_UP_DAYS)).isoformat()
+                conn.execute("UPDATE outreach SET follow_up_on = ? WHERE person_id = ?", (follow_up, person_id))
+                log_event(conn, person_id, "follow_up", follow_up)
+        elif body.to in ("replied", "closed"):
+            # They answered (or it's over): a "send a nudge" reminder would now be wrong.
+            if conn.execute("UPDATE outreach SET follow_up_on = NULL WHERE person_id = ? AND follow_up_on IS NOT NULL",
+                            (person_id,)).rowcount:
+                log_event(conn, person_id, "follow_up", "cleared")
+    return {"person_id": person_id, "status": body.to,
+            "allowed_next": sorted(TRANSITIONS[body.to], key=PIPELINE_ORDER.index), "follow_up_on": follow_up}
 
 
 @router.patch("/outreach/{person_id}")
@@ -329,4 +362,4 @@ def events(person_id: int, conn: sqlite3.Connection = Depends(get_conn)) -> list
 
 @router.get("/transitions")
 def transitions() -> dict:
-    return {k or "none": sorted(v) for k, v in TRANSITIONS.items()}
+    return {k or "none": sorted(v, key=PIPELINE_ORDER.index) for k, v in TRANSITIONS.items()}

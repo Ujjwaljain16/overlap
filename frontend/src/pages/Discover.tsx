@@ -36,7 +36,7 @@ function FactTable({ facts, skip = [] }: { facts: Fact[]; skip?: string[] }) {
           <tr key={`${f.kind}-${f.id}`}>
             <th>{FACT_LABEL[f.kind] ?? f.kind}</th>
             <td>
-              {f.value}
+              {f.kind === 'sector' ? SECTOR(f.value) : f.value}
               {f.detail && <span className="muted"> · {f.detail}</span>}
             </td>
             <td>
@@ -172,6 +172,13 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
             <>
               <strong>{EMAIL_LABEL[d.email.label]?.[0] ?? d.email.label}</strong>
               {d.email.redacted && <> · {d.email.redacted}</>}. {EMAIL_LABEL[d.email.label]?.[1]}
+              {emailSource(d.email.summary) && <> Found in: {emailSource(d.email.summary)}.</>}
+              {typeof d.email.summary.convention_hint === 'string' && (
+                <> Staff addresses at this domain use the <code>{d.email.summary.convention_hint}</code> convention, so that guess is listed first.</>
+              )}
+              {typeof d.email.summary.shared_inbox === 'string' && (
+                <> The company also has a shared founders' inbox ({d.email.summary.shared_inbox}).</>
+              )}
             </>
           )}{' '}
           Overlap never emails founders; drafts go only to your own test inbox.
@@ -190,11 +197,20 @@ function DossierPanel({ id, alpha, go, onChange }: { id: number; alpha: number; 
 }
 
 const EMAIL_LABEL: Record<string, [string, string]> = {
-  published: ['Published', "Their own address is on an official company page. That doesn't prove they still read it."],
+  published: ['Published', "Their own address is on an official company page or in the company's own DNS records. That doesn't prove they still read it."],
   pattern_supported: ['Pattern supported', "A co-founder's published address shows the naming convention; this mailbox itself isn't confirmed."],
   domain_ok: ['Domain OK, mailbox unknown', 'The domain receives mail, but this address is a guess from common conventions.'],
   no_mail_routing: ['No mail routing', 'The company domain has no mail (MX) records.'],
   unknown: ['Unknown', "We couldn't check the domain."],
+}
+
+function emailSource(summary: Record<string, unknown>): string | null {
+  const src = summary.source as { url?: string } | null | undefined
+  const url = src?.url
+  if (!url) return null
+  if (url.startsWith('dns:_dmarc')) return "the company's DMARC DNS record (where it gets mail reports)"
+  if (url.startsWith('dns:')) return "the company's DNS zone contact (SOA record)"
+  return url
 }
 
 const PAGE = 25
@@ -257,7 +273,16 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
   }
 
   const people: PersonRow[] = data?.people ?? []
-  const next = people.filter((p) => !p.below_floor && !p.status && !p.draft_id).slice(0, 10)
+  // One founder per company: three cold emails to co-founders of the same startup on the same day reads as spam.
+  // Companies where you've already drafted for or contacted someone are skipped too.
+  const touched = new Set(people.filter((p) => p.status || p.draft_id).map((p) => p.company.slug))
+  const next: PersonRow[] = []
+  for (const p of people) {
+    if (next.length === 10) break
+    if (p.below_floor || touched.has(p.company.slug)) continue
+    touched.add(p.company.slug)
+    next.push(p)
+  }
   const visible = people.slice(0, shown)
   const toggle = (id: number) =>
     setSelected((s) => {
@@ -285,7 +310,7 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
           <section className="next-up" aria-label="Your next founders to contact">
             <div>
               <h2>Your next {next.length}</h2>
-              <p className="muted small">The highest-ranked founders you haven't drafted for yet. One draft each, built from your strongest shared angle.</p>
+              <p className="muted small">The highest-ranked founders you haven't written to yet, one per company. One draft each, built from your strongest shared angle.</p>
             </div>
             <ol>
               {next.map((p) => (
@@ -350,10 +375,10 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
                 <th aria-label="Select" />
                 <th>#</th>
                 <th>Founder</th>
-                {!openId && <th>Company</th>}
+                {!openId && <th className="wide">Company</th>}
                 {!openId && <th>What connects you</th>}
-                <th>Career fit</th>
-                <th>Shared</th>
+                <th className="wide">Career fit</th>
+                <th className="wide">Shared</th>
               </tr>
             </thead>
             <tbody>
@@ -373,12 +398,13 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
                       <div>
                         <strong>{p.name}</strong>
                         <small>{openId ? `${p.company.name} · ${p.role}` : p.role}</small>
+                        {!openId && <small className="narrow-only">{p.company.name}</small>}
                         {p.status && <span className="badge tiny">{STATUS_LABEL[p.status]}</span>}
                       </div>
                     </div>
                   </td>
                   {!openId && (
-                    <td>
+                    <td className="wide">
                       {p.company.name}
                       <small className="muted block">
                         {p.sectors.map(SECTOR).join(', ')}
@@ -394,10 +420,10 @@ export default function Discover({ go, openId }: { go: Go; openId: number | null
                       </small>
                     </td>
                   )}
-                  <td>
+                  <td className="wide">
                     <ScoreBar value={p.career_fit} label="Career fit" />
                   </td>
-                  <td>
+                  <td className="wide">
                     <ScoreBar value={p.shared_background} label="Shared background" />
                   </td>
                 </tr>

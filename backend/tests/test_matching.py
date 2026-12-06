@@ -146,3 +146,12 @@ def test_generic_api_skill_is_not_a_stack_match():
                       company_facts=[{"id": 9, "kind": "domain", "value": "apis", "sources": []}])
     stack = next(s for s in career_fit(user, founder) if s.key == "stack")
     assert stack.state != "match"
+
+
+def test_headline_and_role_get_the_right_article():
+    from app.compose import _headline_article, _indef
+    assert _headline_article("final-year CS student at IIT Delhi") == "a final-year CS student at IIT Delhi"
+    assert _headline_article("an engineer at Acme") == "an engineer at Acme"
+    assert _headline_article("building tools for developers") == "building tools for developers"
+    assert (_indef("SDE internship"), _indef("ML role"), _indef("backend intern"), _indef("analyst")) == \
+        ("an", "an", "a", "an")

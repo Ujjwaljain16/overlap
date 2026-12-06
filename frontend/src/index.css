@@ -226,3 +226,11 @@ details.why summary { cursor: pointer; font-weight: 600; }
 @media (max-width: 900px) { .next-up { grid-template-columns: 1fr; } }
 .review-bar { display: flex; align-items: center; gap: 10px; padding: 6px 8px; margin: -4px 0 12px; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; font-size: 13px; }
 .next-action { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; background: var(--accent-soft); border-radius: 6px; padding: 8px 12px; margin: 0 0 14px; }
+
+/* Phones: the founders table keeps founder, chips and selection; company moves under the name, scores go to the dossier */
+.narrow-only { display: none; }
+@media (max-width: 700px) {
+  .people .wide { display: none; }
+  .people .narrow-only { display: block; }
+  .people .conn { max-width: 160px; }
+}

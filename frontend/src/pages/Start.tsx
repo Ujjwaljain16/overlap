@@ -154,7 +154,15 @@ export default function Start() {
     setFacts((f) => [...f, { kind: adding.kind, value: adding.value.trim(), origin: 'manual', excerpt: null }])
     setAdding({ ...adding, value: '' })
   }
-  const remove = (i: number) => setFacts((f) => f.filter((_, j) => j !== i))
+  const remove = (i: number) => {
+    const gone = facts[i]
+    setFacts((f) => f.filter((_, j) => j !== i))
+    // Interests also live in the "Outside work" answer, which is saved as facts: drop it there too, or it comes back.
+    if (gone?.kind === 'interest') {
+      const drop = gone.value.trim().toLowerCase()
+      setInterests((v) => list(v).filter((x) => x.toLowerCase() !== drop).join(', '))
+    }
+  }
 
   const aiOn = health && health.llm !== 'off'
   const returning = loaded?.exists && loaded.facts.length > 0

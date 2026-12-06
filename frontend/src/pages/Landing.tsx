@@ -250,7 +250,7 @@ export default function Landing() {
         <div className="lp-band-stats">
           <div>
             <strong>{cov ? cov.companies : '—'}</strong>
-            <span>startups, hand-curated</span>
+            <span>Indian startups</span>
           </div>
           <div>
             <strong>{cov ? cov.founders : '—'}</strong>

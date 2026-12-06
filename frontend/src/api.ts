@@ -111,6 +111,7 @@ export type Delivery = {
   status: string
   error: string | null
   raw_message?: string | null
+  readable?: string | null
   at: string
   duplicate?: boolean
   recipient_note?: string
@@ -277,8 +278,8 @@ export const api = {
 
 export const STATUS_LABEL: Record<string, string> = {
   drafted: 'Drafted',
-  sent: 'Sent (simulated)',
-  replied: 'Replied (simulated)',
+  sent: 'Sent',
+  replied: 'Replied',
   call_booked: 'Call booked',
   closed: 'Closed',
   no_reply: 'No reply',
