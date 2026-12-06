@@ -25,6 +25,24 @@ const KIND_LABEL: Record<string, string> = {
   skill: 'Skill',
   interest: 'Interest',
 }
+// An invented person, for reviewers and anyone who wants to see the flow before sharing their own CV.
+const SAMPLE_CV = `Asha Verma
+asha.verma@example.com | Bengaluru
+Education
+Indian Institute of Technology Delhi
+B.Tech, Computer Science and Engineering, 2021 - 2025
+Experience
+Software Engineering Intern, Razorpay | May 2024 - Jul 2024
+- Built an internal API for payout reconciliation in Go and PostgreSQL
+Projects
+DocChat - retrieval-augmented chatbot over PDFs
+- LangChain, FAISS and an open LLM; answers cite the page they came from
+Skills
+Languages: Python, Go, TypeScript
+Frameworks: FastAPI, React, Docker, PostgreSQL
+Interests
+Badminton, music, open source`
+
 const EMPTY: Answers = { target_roles: [], target_sectors: [], stages: [], city: '', headline: '', interests: [] }
 const list = (s: string) =>
   s
@@ -89,6 +107,11 @@ export default function Start() {
     }
   }
   const upload = (f: File | undefined) => f && read(() => api.uploadCv(f))
+  const trySample = () => {
+    setAnswers((a) => ({ ...a, target_sectors: ['ai', 'devtools'], stages: ['early'] }))
+    if (!roles.trim()) setRoles('SDE internship, full-stack intern')
+    read(() => api.pasteProfile(SAMPLE_CV))
+  }
   const onDrop = (e: DragEvent) => {
     e.preventDefault()
     setDragging(false)
@@ -214,6 +237,10 @@ export default function Start() {
                   <span>·</span>
                   <button type="button" className="ob-link" onClick={() => setStep(1)}>
                     {returning ? 'Keep my saved facts' : 'No CV? Fill it in by hand'}
+                  </button>
+                  <span>·</span>
+                  <button type="button" className="ob-link" disabled={busy} onClick={trySample}>
+                    Try a sample profile
                   </button>
                 </p>
               )}
