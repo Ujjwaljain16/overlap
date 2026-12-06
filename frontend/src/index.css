@@ -192,7 +192,11 @@ pre { white-space: pre-wrap; }
 @media (max-width: 900px) {
   .layout { grid-template-columns: 1fr; }
   .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; }
-  .tagline, .nav small, .sidebar-foot { display: none; }
+  .tagline, .nav small { display: none; }
+  /* Keep sign-out and delete-account reachable on small screens; the status badges can go. */
+  .sidebar-foot { margin-top: 0; width: 100%; }
+  .sidebar-foot > :not(.account) { display: none; }
+  .account { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
   .discover.split, .split-2, .grid2 { grid-template-columns: 1fr; }
   .span2 { grid-column: auto; }
   .funnel { grid-template-columns: repeat(2, 1fr); }
