@@ -262,7 +262,8 @@ def _company_part(line: str) -> tuple[str | None, bool]:
     parts = [p.strip() for p in PARTS.split(_strip_dates(line)) if p and p.strip()]
     has_role = any(ROLE_WORDS.search(p) for p in parts)
     for p in parts:
-        if not ROLE_WORDS.search(p) and not _is_location(p) and len(p) <= 60 and re.search(r"[A-Za-z]", p):
+        p = re.sub(r"\s*\(.*$", "", p).strip()  # "Apache Superset (75k+ GitHub stars)" -> "Apache Superset"
+        if p and not ROLE_WORDS.search(p) and not _is_location(p) and len(p) <= 60 and re.search(r"[A-Za-z]", p):
             return p, has_role
     return None, has_role
 
@@ -314,23 +315,42 @@ def extract_education(lines: list[str], section: str = "education") -> list[dict
     return facts
 
 
+SKILL_LABEL = re.compile(r"^(?:programming languages|languages|frontend|backend|databases?|systems|cloud\s*&\s*devops|"
+                         r"devops|ai\s*(?:&|and)\s*[a-z]+|ai/ml|security|testing|tools|frameworks|libraries|"
+                         r"others?|misc)\s+(?=\S)", re.I)
+SHORT_PAIR = re.compile(r"\b([A-Z]{1,3})/([A-Z]{1,3})\b")  # CI/CD, UI/UX, AI/ML stay one skill
+
+
 def _split_list(lines: list[str]) -> list[tuple[str, str]]:
     items = []
+    labelled = sum(1 for ln in lines if "," in ln and SKILL_LABEL.match(BULLET.sub("", ln)))
     for line in lines:
         body = BULLET.sub("", line)
         body = body.split(":", 1)[1] if re.match(r"^[\w /&+-]{2,30}:", body) else body
+        # "Languages Python, TypeScript": a category label whose colon or bold styling was lost in PDF extraction.
+        # Only trusted when several lines share that layout, so a lone "Systems Design, ..." keeps its first word.
+        if labelled >= 2 and "," in body:
+            body = SKILL_LABEL.sub("", body.strip(), count=1)
+        body = SHORT_PAIR.sub("\\1\u2044\\2", body)
         for token in re.split(r"[,;|•·/]|\s{2,}", body):
-            token = token.strip(" .")
+            token = token.replace("\u2044", "/").strip(" .")
             if 1 <= len(token) <= 40 and len(token.split()) <= 4:
                 items.append((token, line))
     return items
+
+
+def _is_continuation(line: str) -> bool:
+    """A wrapped bullet ("unique indexes.", "and crash recovery.") or a detail line ("Tech: Python, Flask")."""
+    body = line.strip()
+    return bool(re.match(r"^[a-z0-9]", body)) or body.endswith((".", ",")) \
+        or bool(re.match(r"^[A-Za-z][\w &/+-]{1,24}:\s", body))
 
 
 def extract_projects(lines: list[str]) -> list[dict]:
     facts: list[dict] = []
     current: dict | None = None
     for line in lines:
-        if (BULLET.match(line) or _is_sentence(line)) and current is not None:
+        if current is not None and (BULLET.match(line) or _is_sentence(line) or _is_continuation(line)):
             current["excerpt"] = (current["excerpt"] + " · " + BULLET.sub("", line))[:300]
             continue
         title = re.split(r"\s+[–—|-]\s+|:\s", _strip_dates(BULLET.sub("", line)), maxsplit=1)[0].strip()

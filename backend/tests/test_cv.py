@@ -128,3 +128,44 @@ def test_contact_details_come_from_the_cv_header(cvs):
 ])
 def test_contact_details_are_only_what_the_header_says(header, expected):
     assert extract_facts(header + "\nEducation\nIIT Delhi, B.Tech 2020 - 2024\n")["suggested"] == expected
+
+
+ONE_COLUMN_PDF_TEXT = """RIYA MENON
++91-90000 00000 | riya@example.edu | LinkedIn | GitHub
+Experience
+Apache Airflow (40k+ GitHub stars) Jan 2026 – Present
+Open Source Contributor Remote
+• Fixed a scheduler race that dropped retries for tasks with long-running sensors and added regression
+coverage for the retry path.
+Projects
+Ledgerly
+Tech: Python, FastAPI, PostgreSQL, Redis
+• Built a double-entry bookkeeping API with idempotent writes, partitioned journal tables and partial
+unique indexes.
+• Cut month-end close time 6x by batching reconciliation queries and adding covering indexes.
+TinyKV
+Tech: Go, Raft
+• Implemented a replicated key-value store with Raft leader election, log compaction
+and crash recovery.
+Technical Skills
+Languages Python, Go, SQL
+Backend FastAPI, Flask, REST APIs
+Cloud & DevOps AWS, Docker, CI/CD, Git
+"""
+
+
+def test_pdf_layout_with_wrapped_bullets_and_unlabelled_skill_groups():
+    facts = extract_facts(ONE_COLUMN_PDF_TEXT)["facts"]
+
+    def of(kind):
+        return [f["value"] for f in facts if f["kind"] == kind]
+
+    assert of("employer") == ["Apache Airflow"]
+    assert of("project") == ["Ledgerly", "TinyKV"]
+    assert set(of("skill")) == {"Python", "Go", "SQL", "FastAPI", "Flask", "REST APIs", "AWS", "Docker", "CI/CD",
+                                "Git"}
+
+
+def test_a_lone_skill_line_keeps_its_first_word():
+    facts = extract_facts("Jane Doe\nSkills\nSystems Design, Distributed Systems, Kafka\n")["facts"]
+    assert "Systems Design" in {f["value"] for f in facts if f["kind"] == "skill"}
